@@ -14,7 +14,7 @@ _Проверка объявления по реестру разрешений 
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
 ![TESTS](https://img.shields.io/badge/TESTS-61%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-[![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)![VIDEO](https://img.shields.io/badge/VIDEO%20DEMO-2%3A04%20%C2%B7%20SOON-cf3a2c?style=for-the-badge&logo=youtube&logoColor=white)![SLIDES](https://img.shields.io/badge/SLIDES-SOON-2430ff?style=for-the-badge&logo=googleslides&logoColor=white)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
+[![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)![SLIDES](https://img.shields.io/badge/SLIDES-SOON-2430ff?style=for-the-badge&logo=googleslides&logoColor=white)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 **[🌐 Живая версия](https://adal-baspana-zerolatency.netlify.app)** · [**💡 Суть**](#-суть) · [**🏗 Архитектура**](#-архитектура) · [**🔌 API**](#-api) · [**🧾 Акт и Solana**](#-акт-выявления-и-отметка-времени-в-solana) · [**📊 Метрики**](#-метрики-на-валидации) · [**🗂 Реестр**](#-реестр-и-его-актуализация) · [**🚀 Запуск**](#-запуск-и-развёртывание) · [**📝 SUBMISSION**](SUBMISSION.md)
 
@@ -31,7 +31,7 @@ _Проверка объявления по реестру разрешений 
 | | |
 |---|---|
 | 🌐 **Живой сайт** | <https://adal-baspana-zerolatency.netlify.app> · код специалиста `123` |
-| 🎥 **Видео-демо (2:04, с озвучкой)** | _ссылка появится здесь_ |
+| 🎥 **Видео-демо (2:04, с озвучкой)** | [смотреть на YouTube](https://www.youtube.com/watch?v=UpUv7N83_sA) |
 | 📊 **Презентация** | _ссылка появится здесь_ |
 | 🔊 **Озвучка видео** | ElevenLabs, голос **Marusya G**; текст: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
