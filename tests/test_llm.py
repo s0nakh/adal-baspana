@@ -26,3 +26,17 @@ def test_sends_bearer_key_and_returns_content():
 def test_malformed_response_is_unavailable():
     with pytest.raises(LlmUnavailable):
         chat(LlmConfig(api_key="k"), [], transport=lambda *a: {"oops": 1})
+
+
+def test_rate_limit_is_retried_then_succeeds():
+    from adal.llm import LlmBusy
+    calls = {"n": 0}
+
+    def flaky(url, headers, payload, timeout):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise LlmBusy("http 429")
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    assert chat(LlmConfig(api_key="k"), [], transport=flaky, sleep=lambda s: None) == "ok"
+    assert calls["n"] == 3

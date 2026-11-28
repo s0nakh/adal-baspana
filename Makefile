@@ -1,0 +1,22 @@
+INPUT  ?= data/listings.jsonl
+OUTPUT ?= predictions.jsonl
+
+.PHONY: predict predict-local test eval serve
+
+# Clean-container run required by the brief: no network, no key, rules only.
+predict:
+	docker build -t adal-baspana .
+	docker run --rm -v "$(CURDIR)":/work -w /work adal-baspana \
+		python -m adal.predict --input $(INPUT) --output $(OUTPUT)
+
+predict-local:
+	python3 -m adal.predict --input $(INPUT) --output $(OUTPUT)
+
+test:
+	python3 -m pytest -q
+
+eval:
+	python3 -m adal.evaluate
+
+serve:
+	python3 -m adal.web

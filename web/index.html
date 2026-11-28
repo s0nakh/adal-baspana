@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adal Baspana — проверка ЖК</title>
+<style>
+:root{
+  --bg:#f4f1ea; --bg2:#ebe6db; --card:#fffdf9; --ink:#14201c; --muted:#5f6b66; --line:#ddd6c8;
+  --brand:#0f766e; --brand2:#14b8a6; --gold:#b7791f;
+  --red:#c2362f; --red-bg:#fbe9e7; --yellow:#b7791f; --yellow-bg:#fdf3dc; --green:#1b7f4b; --green-bg:#e3f4ea;
+  --gray:#5f6b66; --gray-bg:#ece9e1; --shadow:0 1px 2px rgba(20,32,28,.06),0 12px 32px rgba(20,32,28,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1311; --bg2:#101a17; --card:#14201c; --ink:#eaf1ee; --muted:#94a39d; --line:#243430;
+  --brand:#2dd4bf; --brand2:#14b8a6; --gold:#e3b04b;
+  --red:#ff7b72; --red-bg:#3a1714; --yellow:#e3b04b; --yellow-bg:#352a10; --green:#5fd39a; --green-bg:#12301f;
+  --gray:#94a39d; --gray-bg:#1b2925; --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.35); color-scheme:dark;}}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--brand2) 14%,transparent),transparent),var(--bg);
+  color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1120px;margin-inline:auto;padding-block:20px 64px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:8px 28px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em;font-size:20px}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:19px;box-shadow:var(--shadow)}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.tab,.lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lang{display:flex;gap:4px}.lang button{padding:9px 12px;font-size:13px}.lang button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.035em;margin:12px 0 14px;max-width:16ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:60ch;margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:1.05fr .95fr}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+label{font-weight:600;font-size:13px;color:var(--muted);display:block;margin-bottom:8px}
+textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2);color:var(--ink);font:inherit;resize:vertical;outline:0}
+textarea:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+input[type=date]{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2);color:var(--ink);font:inherit}
+.btn{border:0;border-radius:14px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 22px color-mix(in srgb,var(--brand) 35%,transparent);transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.6;transform:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px dashed var(--line);background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--brand)}
+.check{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.verdict{border-radius:18px;padding:20px;display:flex;gap:16px;align-items:center}
+.dot{width:56px;height:56px;border-radius:50%;flex:none;box-shadow:0 0 0 8px color-mix(in srgb,currentColor 16%,transparent)}
+.v-red{background:var(--red-bg);color:var(--red)}.v-red .dot{background:var(--red)}
+.v-yellow{background:var(--yellow-bg);color:var(--yellow)}.v-yellow .dot{background:var(--yellow)}
+.v-green{background:var(--green-bg);color:var(--green)}.v-green .dot{background:var(--green)}
+.v-insufficient_data,.v-not_applicable{background:var(--gray-bg);color:var(--gray)}.v-insufficient_data .dot,.v-not_applicable .dot{background:var(--gray)}
+.verdict b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--ink)}.verdict span{color:var(--muted);font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:48px 12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.flags{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.flag{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:var(--yellow-bg);color:var(--yellow)}
+.flag.bad{background:var(--red-bg);color:var(--red)}.flag.ok{background:var(--green-bg);color:var(--green)}.flag.neutral{background:var(--gray-bg);color:var(--gray)}
+h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.quote{background:var(--bg2);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:14px;border-left:3px solid var(--brand);margin-bottom:8px}
+.src{font-size:12px;color:var(--muted)}
+.advice{border-radius:14px;background:var(--bg2);padding:14px;margin-top:8px}.advice p{margin:0 0 8px}
+.how{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-top:26px}@media(max-width:860px){.how{grid-template-columns:1fr}}
+.how .card{padding:18px}.how b{display:block;margin-bottom:6px}.how span{color:var(--muted);font-size:14px}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px}
+.stat{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.stat b{font-size:30px;letter-spacing:-.03em;display:block}.stat span{color:var(--muted);font-size:13px}
+.bars{display:grid;gap:8px;margin:6px 0 18px}.bar{display:grid;grid-template-columns:190px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.bar i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input[type=search],.tools select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);font:inherit}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg2);position:sticky;top:0;cursor:pointer;white-space:nowrap}
+tr:last-child td{border-bottom:0}tr.row-click{cursor:pointer}tr.row-click:hover td{background:var(--bg2)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.b-red{background:var(--red-bg);color:var(--red)}.b-yellow{background:var(--yellow-bg);color:var(--yellow)}.b-green{background:var(--green-bg);color:var(--green)}.b-insufficient_data,.b-not_applicable{background:var(--gray-bg);color:var(--gray)}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+footer{margin-top:36px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><i>⌂</i><div>Adal Baspana<small id="t-sub"></small></div></div>
+  <nav>
+    <button class="tab" id="tab-buyer" aria-selected="true"></button>
+    <button class="tab" id="tab-spec" aria-selected="false"></button>
+    <span class="lang"><button data-l="ru" aria-pressed="true">RU</button><button data-l="kk" aria-pressed="false">ҚАЗ</button></span>
+  </nav>
+</header>
+
+<section id="buyer">
+  <h1 id="t-h1"></h1>
+  <p class="lead" id="t-lead"></p>
+  <div class="grid">
+    <div class="card">
+      <label id="t-examples"></label>
+      <div class="chips" id="examples"></div>
+      <label for="text" id="t-text"></label>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="row">
+        <input type="date" id="date" aria-label="date">
+        <label class="check"><input type="checkbox" id="llm"> <span id="t-llm"></span></label>
+        <button class="btn" id="go"></button>
+      </div>
+    </div>
+    <div class="card" id="result"><div class="empty" id="t-empty"></div></div>
+  </div>
+  <div class="how">
+    <div class="card"><b id="h1b"></b><span id="h1s"></span></div>
+    <div class="card"><b id="h2b"></b><span id="h2s"></span></div>
+    <div class="card"><b id="h3b"></b><span id="h3s"></span></div>
+  </div>
+</section>
+
+<section id="spec" hidden>
+  <h1 id="s-h1"></h1>
+  <p class="lead" id="s-lead"></p>
+  <div class="stats" id="stats"></div>
+  <div class="card"><h3 id="s-flags" style="margin-top:0"></h3><div class="bars" id="bars"></div></div>
+  <div class="tools" style="margin-top:18px">
+    <input type="search" id="q"><select id="risk"></select>
+    <button class="btn ghost" id="csv"></button>
+  </div>
+  <div class="tablewrap"><table id="tbl"></table></div>
+  <p class="note" id="s-note"></p>
+  <h3 id="s-reg"></h3>
+  <div class="tablewrap"><table id="regtbl"></table></div>
+</section>
+
+<footer><span id="f1"></span><span id="f2"></span></footer>
+</div>
+
+<script>
+const T={
+ru:{sub:"Проверка ЖК перед покупкой · Актау",buyer:"Проверка объявления",spec:"Для специалиста",
+h1:"Проверьте ЖК <em>до</em> того, как отдадите деньги",lead:"Вставьте текст объявления. Мы найдём ЖК, сверим его с реестром разрешений Актау, найдём схемы оплаты без защиты и покажем доказательства дословными цитатами.",
+examples:"Реальные примеры из Instagram (обезличены)",text:"Текст объявления",llm:"Использовать KazLLM",go:"Проверить",empty:"Результат появится здесь",
+risk:{red:"Высокий риск",yellow:"Есть риски",green:"Явных рисков нет",insufficient_data:"Недостаточно данных",not_applicable:"Дом сдан"},
+riskSub:{red:"Нет разрешения и опасная схема оплаты",yellow:"Проверьте документы перед сделкой",green:"Основание продажи подтверждено",insufficient_data:"ЖК не найден или период не покрыт",not_applicable:"Долевое строительство не применимо"},
+complex:"ЖК",developer:"Застройщик",bin:"БИН",addr:"Адрес",status:"Статус в реестре",basis:"Основание",engine:"Движок",
+quotes:"Доказательства в тексте",regev:"Данные реестра",advice:"Рекомендация",unknown:"не определён",
+flag:{no_permit:"Нет разрешения",unknown_object:"ЖК нет в реестре",preliminary_contract:"Предварительный договор",early_booking:"Бронь",direct_installment:"Рассрочка от застройщика",share_scheme:"Долевая/инвестиционная схема",developer_mismatch:"Застройщик не совпадает",price_anomaly:"Цена ниже 75% медианы",completed:"Дом сдан"},
+st:{building:"строится",completed:"сдан",problem:"проблемный",unknown:"неизвестно"},ba:{confirmed_absent:"разрешения нет (подтверждено)",permit:"разрешение акимата",guarantee:"гарантия КЖК",unknown:"неизвестно"},
+how:[["1. Найдём ЖК","Названия на русском, казахском и латиницей сводятся к одной записи реестра."],["2. Языковая модель предлагает","KazLLM и правила ищут схемы оплаты и приводят цитаты."],["3. Код решает","Цитата должна дословно быть в тексте, риск считают правила закона, не модель."]],
+sh1:"Рабочий стол специалиста",slead:"Все проверенные объявления, фильтры по риску и выгрузка для Excel. Каждая строка подтверждена цитатой и записью реестра.",
+total:"объявлений",flagsTitle:"Какие схемы встречаются",search:"Поиск по тексту или ЖК",all:"Все уровни риска",csv:"Выгрузить для Excel",
+cols:["ID","Дата","ЖК","Риск","Флаги","Текст"],reg:"Реестр ЖК Актау",regcols:["ЖК","Застройщик","Адрес","Статус","Основание","С даты"],
+note:"Реестр собран из официальных сообщений управления строительства Мангистауской области (02.09.2026), реестра КЖК и открытых каталогов; у каждой записи указан источник. Метки объявлений — предварительные.",
+f1:"Данные: gov.kz, homeportal.kz, публичные посты. Телефоны и имена удалены.",f2:"Разработка: zerolatency · при участии ИИ-помощника Claude (Anthropic)"},
+kk:{sub:"Тұрғын үй кешенін сатып алар алдында тексеру · Ақтау",buyer:"Хабарландыруды тексеру",spec:"Маман үшін",
+h1:"Ақшаңызды бермес <em>бұрын</em> ТК-ны тексеріңіз",lead:"Хабарландыру мәтінін қойыңыз. Біз ТК-ны табамыз, Ақтау рұқсаттар реестрімен салыстырамыз, қорғалмаған төлем схемаларын тауып, дәлелдерді сөзбе-сөз дәйексөзбен көрсетеміз.",
+examples:"Instagram-дағы нақты мысалдар (жеке деректер жойылған)",text:"Хабарландыру мәтіні",llm:"KazLLM қолдану",go:"Тексеру",empty:"Нәтиже осы жерде шығады",
+risk:{red:"Жоғары қауіп",yellow:"Тәуекелдер бар",green:"Айқын тәуекел жоқ",insufficient_data:"Деректер жеткіліксіз",not_applicable:"Үй пайдалануға берілген"},
+riskSub:{red:"Рұқсат жоқ және қауіпті төлем схемасы",yellow:"Мәміле алдында құжаттарды тексеріңіз",green:"Сату негіздемесі расталған",insufficient_data:"ТК табылмады немесе кезең қамтылмаған",not_applicable:"Үлестік құрылыс қолданылмайды"},
+complex:"ТК",developer:"Құрылысшы",bin:"БСН",addr:"Мекенжай",status:"Реестрдегі мәртебе",basis:"Негіздеме",engine:"Қозғалтқыш",
+quotes:"Мәтіндегі дәлелдер",regev:"Реестр деректері",advice:"Ұсыныс",unknown:"анықталмады",
+flag:{no_permit:"Рұқсат жоқ",unknown_object:"ТК реестрде жоқ",preliminary_contract:"Алдын ала шарт",early_booking:"Бронь",direct_installment:"Құрылысшыдан бөліп төлеу",share_scheme:"Үлестік/инвестициялық схема",developer_mismatch:"Құрылысшы сәйкес емес",price_anomaly:"Баға медианың 75%-дан төмен",completed:"Үй пайдалануға берілген"},
+st:{building:"салынып жатыр",completed:"пайдалануға берілген",problem:"проблемалық",unknown:"белгісіз"},ba:{confirmed_absent:"рұқсат жоқ (расталған)",permit:"әкімдік рұқсаты",guarantee:"ТҮК кепілдігі",unknown:"белгісіз"},
+how:[["1. ТК-ны табамыз","Орыс, қазақ және латын жазуындағы атаулар реестрдегі бір жазбаға келтіріледі."],["2. Тіл моделі ұсынады","KazLLM мен ережелер төлем схемаларын іздеп, дәйексөз келтіреді."],["3. Код шешеді","Дәйексөз мәтінде сөзбе-сөз болуы тиіс, қауіпті заң ережелері есептейді, модель емес."]],
+sh1:"Маманның жұмыс үстелі",slead:"Тексерілген барлық хабарландыру, қауіп бойынша сүзгі және Excel-ге жүктеу. Әр жол дәйексөзбен және реестр жазбасымен расталған.",
+total:"хабарландыру",flagsTitle:"Қандай схемалар кездеседі",search:"Мәтін немесе ТК бойынша іздеу",all:"Барлық қауіп деңгейі",csv:"Excel үшін жүктеу",
+cols:["ID","Күні","ТК","Қауіп","Белгілер","Мәтін"],reg:"Ақтау ТК реестрі",regcols:["ТК","Құрылысшы","Мекенжай","Мәртебе","Негіздеме","Күнінен"],
+note:"Реестр Маңғыстау облысы құрылыс басқармасының ресми хабарламаларынан (02.09.2026), ТҮК реестрінен және ашық каталогтардан жиналған; әр жазбаның дереккөзі көрсетілген. Хабарландыру белгілері алдын ала.",
+f1:"Дерек: gov.kz, homeportal.kz, ашық жазбалар. Телефондар мен аттар жойылған.",f2:"Әзірлеген: zerolatency · Claude (Anthropic) ЖИ-көмекшісінің қатысуымен"}};
+let L="ru",DATA=[],REG=[],sortKey="listing_id",sortDir=1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=()=>T[L];
+const flagClass=f=>({no_permit:"bad",unknown_object:"bad",price_anomaly:"bad",developer_mismatch:"bad",completed:"ok"}[f]||"");
+function mark(text,quotes){let h=esc(text);quotes.forEach(q=>{const e=esc(q);if(e)h=h.split(e).join("<mark>"+e+"</mark>")});return h}
+
+function applyLang(){const x=t();document.documentElement.lang=L;
+ $("t-sub").textContent=x.sub;$("tab-buyer").textContent=x.buyer;$("tab-spec").textContent=x.spec;
+ $("t-h1").innerHTML=x.h1;$("t-lead").textContent=x.lead;$("t-examples").textContent=x.examples;$("t-text").textContent=x.text;
+ $("t-llm").textContent=x.llm;$("go").textContent=x.go;$("t-empty").textContent=x.empty;
+ [0,1,2].forEach(i=>{$("h"+(i+1)+"b").textContent=x.how[i][0];$("h"+(i+1)+"s").textContent=x.how[i][1]});
+ $("s-h1").textContent=x.sh1;$("s-lead").textContent=x.slead;$("s-flags").textContent=x.flagsTitle;$("q").placeholder=x.search;
+ $("csv").textContent=x.csv;$("s-note").textContent=x.note;$("s-reg").textContent=x.reg;$("f1").textContent=x.f1;$("f2").textContent=x.f2;
+ const r=$("risk"),cur=r.value;r.innerHTML='<option value="">'+esc(x.all)+'</option>'+Object.keys(x.risk).map(k=>'<option value="'+k+'">'+esc(x.risk[k])+'</option>').join("");r.value=cur;
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ renderExamples();renderSpec();if(LAST)renderResult(LAST)}
+
+let LAST=null;
+function renderExamples(){const ids=["AKT-R-011","AKT-R-013","AKT-R-017","AKT-R-016"];
+ $("examples").innerHTML="";ids.map(id=>DATA.find(d=>d.listing_id===id)).filter(Boolean).forEach(d=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=(d.prediction.complex_id||"").replace("AKT-","").replace(/-/g," ")||d.listing_id;
+  b.onclick=()=>{$("text").value=d.text;$("date").value=d.published_at||"";run()};$("examples").appendChild(b)})}
+
+function renderResult(p){const x=t();LAST=p;const c=REG.find(r=>r.complex_id===p.complex_id);
+ const q=p.evidence.filter(e=>e.type==="text");const text=$("text").value;
+ let h='<div class="verdict v-'+p.risk+'"><div class="dot"></div><div><b>'+esc(x.risk[p.risk])+'</b><span>'+esc(x.riskSub[p.risk])+'</span></div></div>';
+ h+='<dl class="kv"><dt>'+x.complex+'</dt><dd>'+esc(c?c.names[0]:x.unknown)+'</dd>';
+ if(c){h+='<dt>'+x.developer+'</dt><dd>'+esc(c.developer)+'</dd><dt>'+x.bin+'</dt><dd>'+esc(c.developer_bin)+'</dd><dt>'+x.addr+'</dt><dd>'+esc(c.address)+'</dd>'
+  +'<dt>'+x.status+'</dt><dd>'+esc(x.st[c.construction_status]||c.construction_status)+' · '+esc(x.ba[c.basis_status]||c.basis_status)+'</dd>'}
+ h+='<dt>'+x.engine+'</dt><dd>'+esc(p._engine)+'</dd></dl>';
+ h+='<div class="flags">'+p.flags.map(f=>'<span class="flag '+flagClass(f)+'">'+esc(x.flag[f]||f)+'</span>').join("")+'</div>';
+ if(q.length){h+='<h3>'+x.quotes+'</h3>'+q.map(e=>'<div class="quote">'+mark(e.quote,[e.quote])+'</div>').join("")}
+ if(c){h+='<h3>'+x.regev+'</h3><div class="src">'+esc(c.source_ref.split(";")[0])+'</div>'}
+ h+='<h3>'+x.advice+'</h3><div class="advice"><p>'+esc(L==="kk"?p.advice_kk:p.advice_ru)+'</p></div>';
+ $("result").innerHTML=h}
+
+async function run(){const text=$("text").value.trim();if(!text)return;$("go").disabled=true;
+ try{const r=await fetch("/api/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,date:$("date").value||null,llm:$("llm").checked})});
+  const p=await r.json();if(p.error){$("result").innerHTML='<div class="empty">'+esc(p.error)+'</div>'}else renderResult(p)}
+ finally{$("go").disabled=false}}
+
+function rows(){const q=$("q").value.toLowerCase(),rk=$("risk").value;
+ return DATA.filter(d=>(!rk||d.prediction.risk===rk)&&(!q||(d.text+" "+(d.prediction.complex_id||"")).toLowerCase().includes(q)))
+  .sort((a,b)=>{const g=d=>sortKey==="risk"?d.prediction.risk:sortKey==="complex"?(d.prediction.complex_id||""):d[sortKey]||"";return (g(a)>g(b)?1:-1)*sortDir})}
+function renderSpec(){const x=t();if(!DATA.length)return;
+ const cnt={};DATA.forEach(d=>cnt[d.prediction.risk]=(cnt[d.prediction.risk]||0)+1);
+ $("stats").innerHTML='<div class="stat"><b>'+DATA.length+'</b><span>'+x.total+'</span></div>'+Object.keys(x.risk).map(k=>'<div class="stat"><b class="'+'">'+(cnt[k]||0)+'</b><span>'+esc(x.risk[k])+'</span></div>').join("");
+ const fc={};DATA.forEach(d=>d.prediction.flags.forEach(f=>fc[f]=(fc[f]||0)+1));const mx=Math.max(1,...Object.values(fc));
+ $("bars").innerHTML=Object.entries(fc).sort((a,b)=>b[1]-a[1]).map(([f,n])=>'<div class="bar"><span>'+esc(x.flag[f]||f)+'</span><i style="width:'+Math.round(n/mx*100)+'%"></i><b>'+n+'</b></div>').join("");
+ $("tbl").innerHTML='<thead><tr>'+["listing_id","published_at","complex","risk","flags","text"].map((k,i)=>'<th data-k="'+k+'">'+esc(x.cols[i])+'</th>').join("")+'</tr></thead><tbody>'+
+  rows().map(d=>{const p=d.prediction;return '<tr class="row-click" data-id="'+esc(d.listing_id)+'"><td>'+esc(d.listing_id)+'</td><td>'+esc(d.published_at||"—")+'</td><td>'+esc((p.complex_id||"—").replace("AKT-",""))+'</td><td><span class="badge b-'+p.risk+'">'+esc(x.risk[p.risk])+'</span></td><td>'+p.flags.map(f=>esc(x.flag[f]||f)).join(", ")+'</td><td>'+esc(d.text.slice(0,90))+'…</td></tr>'}).join("")+'</tbody>';
+ $("tbl").querySelectorAll("th").forEach(th=>th.onclick=()=>{sortDir=sortKey===th.dataset.k?-sortDir:1;sortKey=th.dataset.k;renderSpec()});
+ $("tbl").querySelectorAll("tr.row-click").forEach(tr=>tr.onclick=()=>{const d=DATA.find(z=>z.listing_id===tr.dataset.id);setTab("buyer");$("text").value=d.text;$("date").value=d.published_at||"";run();scrollTo({top:0,behavior:"smooth"})});
+ $("regtbl").innerHTML='<thead><tr>'+x.regcols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+REG.map(c=>'<tr><td><b>'+esc(c.names[0])+'</b></td><td>'+esc(c.developer)+'</td><td>'+esc(c.address)+'</td><td>'+esc(x.st[c.construction_status]||c.construction_status)+'</td><td>'+esc(x.ba[c.basis_status]||c.basis_status)+'</td><td>'+esc(c.valid_from)+'</td></tr>').join("")+'</tbody>'}
+
+function exportCsv(){const x=t();const head=["listing_id","date","complex","risk","flags","scheme_quotes","text"];
+ const esc2=v=>'"'+String(v??"").replace(/"/g,'""').replace(/\n/g," ")+'"';
+ const body=rows().map(d=>{const p=d.prediction;return [d.listing_id,d.published_at||"",p.complex_id||"",x.risk[p.risk],p.flags.map(f=>x.flag[f]||f).join("; "),p.evidence.filter(e=>e.type==="text").map(e=>e.quote).join(" | "),d.text].map(esc2).join(",")});
+ const blob=new Blob(["﻿"+head.join(",")+"\n"+body.join("\n")],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="adal-baspana-aktau.csv";a.click()}
+
+function setTab(n){$("buyer").hidden=n!=="buyer";$("spec").hidden=n!=="spec";
+ $("tab-buyer").setAttribute("aria-selected",n==="buyer");$("tab-spec").setAttribute("aria-selected",n==="spec")}
+$("tab-buyer").onclick=()=>setTab("buyer");$("tab-spec").onclick=()=>setTab("spec");
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;applyLang()});
+$("go").onclick=run;$("csv").onclick=exportCsv;$("q").oninput=renderSpec;$("risk").onchange=renderSpec;
+(async()=>{[DATA,REG]=await Promise.all([fetch("/api/dataset").then(r=>r.json()),fetch("/api/registry").then(r=>r.json())]);
+ const h=await fetch("/api/health").then(r=>r.json());if(!h.llm)$("llm").parentElement.hidden=true;applyLang()})();
+</script>
+</body>
+</html>

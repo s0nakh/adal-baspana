@@ -5,6 +5,7 @@ caller gets LlmUnavailable and falls back to the rule-based path, so the demo ru
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
@@ -19,6 +20,10 @@ Transport = Callable[[str, dict, dict, int], dict]
 
 class LlmUnavailable(Exception):
     """No key configured, or the service did not answer usefully."""
+
+
+class LlmBusy(LlmUnavailable):
+    """Rate limit or temporary server error: worth retrying."""
 
 
 @dataclass(frozen=True)
@@ -44,6 +49,10 @@ def _http_post(url: str, headers: dict, payload: dict, timeout_s: int) -> dict:
     try:
         with urllib.request.urlopen(request, timeout=timeout_s) as response:
             return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        if error.code == 429 or error.code >= 500:
+            raise LlmBusy(f"http {error.code}") from error
+        raise LlmUnavailable(f"http {error.code}") from error
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
         raise LlmUnavailable(f"request failed: {type(error).__name__}") from error
 
@@ -54,12 +63,21 @@ def chat(
     *,
     temperature: float = 0.0,
     transport: Transport = _http_post,
+    retries: int = 5,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> str:
     if not config.api_key:
         raise LlmUnavailable("ALEM_API_KEY is not set")
     headers = {"Authorization": f"Bearer {config.api_key}", "Content-Type": "application/json"}
     payload = {"model": config.model, "messages": messages, "temperature": temperature}
-    body = transport(config.url, headers, payload, config.timeout_s)
+    for attempt in range(retries + 1):
+        try:
+            body = transport(config.url, headers, payload, config.timeout_s)
+            break
+        except LlmBusy:
+            if attempt == retries:
+                raise
+            sleep(min(30.0, 2.0 * 2**attempt))
     try:
         return body["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError) as error:
