@@ -1,99 +1,182 @@
-"""Local web app: `python -m adal.web` -> http://127.0.0.1:8000 (stdlib only, no secrets exposed)."""
+"""Web app: `python -m adal.web` -> http://127.0.0.1:8000 (stdlib only).
+
+Public: site, registry, visitor chat. Specialist only (X-Token from the access code): feed, scan, exports, briefing.
+"""
+import hmac
 import json
 import os
+import secrets
+import threading
+import time
+import urllib.parse
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from adal.chat import respond
 from adal.llm import LlmConfig
-import threading
-
 from adal.match import load_registry
 from adal.monitor import Scan, load_feed
-from adal.pipeline import check
-from adal.predict import load_env, public
+from adal.pipeline import check, public_prediction
+from adal.predict import load_env
+from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
+from adal.xlsx import build_xlsx
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "web" / "index.html"
 MAX_BODY = 20_000
 REGISTRY = load_registry()
 SCAN = Scan()
+TOKEN = secrets.token_urlsafe(24)
+PIN = ""
+_attempts: list[float] = []
+MAX_ATTEMPTS_PER_MIN = 6
+LOCKED_GET = ("/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
 
 
-def _dataset() -> list[dict]:
-    listings = [json.loads(l) for l in (ROOT / "data" / "listings.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    rows = []
-    for row in listings:
-        prediction = public(check(row["text"], listing_id=row["listing_id"], published_at=row["published_at"], registry=REGISTRY))
-        rows.append({**{k: row[k] for k in ("listing_id", "text", "lang", "published_at", "channel")}, "prediction": prediction})
-    return rows
+def _pin_ok(candidate: str) -> bool:
+    now = time.time()
+    _attempts[:] = [t for t in _attempts if now - t < 60]
+    if len(_attempts) >= MAX_ATTEMPTS_PER_MIN:
+        return False
+    _attempts.append(now)
+    return hmac.compare_digest(candidate.encode(), PIN.encode())
+
+
+def dashboard() -> dict:
+    feed = load_feed()
+    items = feed.get("items", [])
+    problems = problem_complexes(REGISTRY, feed)
+    return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
+            "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
+                       "high": sum(1 for i in items if i.get("priority") == "high"),
+                       "medium": sum(1 for i in items if i.get("priority") == "medium")}}
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "AdalBaspana/0.1"
+    server_version = "AdalBaspana/0.2"
 
-    def _send(self, status: int, body: bytes, content_type: str) -> None:
+    def _send(self, status: int, body: bytes, content_type: str, extra: dict | None = None) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        for key, value in (extra or {}).items():
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
 
     def _json(self, payload, status: int = 200) -> None:
         self._send(status, json.dumps(payload, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
+    def _specialist(self) -> bool:
+        return hmac.compare_digest(self.headers.get("X-Token", "").encode(), TOKEN.encode())
+
     def do_GET(self) -> None:  # noqa: N802
-        if self.path in ("/", "/index.html"):
+        parts = urllib.parse.urlsplit(self.path)
+        query = urllib.parse.parse_qs(parts.query)
+        lang = query.get("lang", ["ru"])[0]
+        lang = lang if lang in ("ru", "kk") else "ru"
+        path = parts.path
+        if path in LOCKED_GET and not self._specialist():
+            self._json({"error": "specialist access only"}, 401)
+        elif path in ("/", "/index.html"):
             self._send(200, INDEX.read_bytes(), "text/html; charset=utf-8")
-        elif self.path == "/api/registry":
-            self._json([{k: v for k, v in asdict(c).items()} for c in REGISTRY])
-        elif self.path == "/api/dataset":
-            self._json(_dataset())
-        elif self.path == "/api/feed":
-            self._json(load_feed())
-        elif self.path == "/api/scan/status":
-            self._json(SCAN.state())
-        elif self.path == "/api/health":
+        elif path == "/api/registry":
+            self._json([{k: v for k, v in asdict(c).items() if k != "document_ref"} | {"conflict": "КОНФЛИКТ" in c.document_ref} for c in REGISTRY])
+        elif path == "/api/gallery":
+            self._json([{"title": i["title"], "image": i["image"], "url": i["url"], "developer": i.get("developer", "")}
+                        for i in load_feed().get("items", []) if i.get("kind") == "catalog" and i.get("image")][:14])
+        elif path == "/api/health":
             self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key)})
+        elif path == "/api/dashboard":
+            self._json(dashboard())
+        elif path == "/api/scan/status":
+            self._json(SCAN.state())
+        elif path == "/api/export/xlsx":
+            self._send(200, build_xlsx(workbook(REGISTRY, load_feed(), lang)), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                       {"Content-Disposition": 'attachment; filename="adal-baspana.xlsx"'})
+        elif path == "/api/export/json":
+            self._send(200, export_json(REGISTRY, load_feed()), "application/json; charset=utf-8",
+                       {"Content-Disposition": 'attachment; filename="adal-baspana.json"'})
+        elif path == "/api/report":
+            report = briefing(REGISTRY, load_feed(), lang)
+            if query.get("format", ["html"])[0] == "md":
+                self._send(200, briefing_markdown(report).encode("utf-8"), "text/markdown; charset=utf-8",
+                           {"Content-Disposition": 'attachment; filename="briefing.md"'})
+            else:
+                self._send(200, briefing_html(report).encode("utf-8"), "text/html; charset=utf-8")
         else:
             self._json({"error": "not found"}, 404)
 
-    def do_POST(self) -> None:  # noqa: N802
-        if self.path == "/api/scan":
-            started = not SCAN.running
-            if started:
-                threading.Thread(target=SCAN.run, daemon=True).start()
-            self._json({"started": started})
-            return
-        if self.path != "/api/check":
-            self._json({"error": "not found"}, 404)
-            return
+    def _body(self) -> dict | None:
         length = int(self.headers.get("Content-Length", "0"))
         if length <= 0 or length > MAX_BODY:
             self._json({"error": "body must be 1..20000 bytes"}, 400)
-            return
+            return None
         try:
-            body = json.loads(self.rfile.read(length).decode("utf-8"))
-            text = str(body.get("text", "")).strip()
-            published_at = body.get("date") or None
-            if not text:
-                raise ValueError("text is empty")
-            config = LlmConfig.from_env() if body.get("llm") else None
-            self._json(check(text, listing_id="web", published_at=published_at, registry=REGISTRY, llm=config))
-        except (ValueError, json.JSONDecodeError) as error:
-            self._json({"error": str(error)}, 400)
+            data = json.loads(self.rfile.read(length).decode("utf-8"))
+            return data if isinstance(data, dict) else {}
+        except (ValueError, UnicodeDecodeError):
+            self._json({"error": "invalid json"}, 400)
+            return None
 
-    def log_message(self, fmt: str, *args) -> None:  # keep request bodies and keys out of logs
+    def _start_scan(self) -> bool:
+        started = not SCAN.running
+        if started:
+            threading.Thread(target=SCAN.run, daemon=True).start()
+        return started
+
+    def do_POST(self) -> None:  # noqa: N802
+        if self.path == "/api/auth":
+            body = self._body()
+            if body is not None:
+                if _pin_ok(str(body.get("pin", ""))):
+                    self._json({"token": TOKEN})
+                else:
+                    self._json({"error": "wrong code or too many attempts"}, 401)
+        elif self.path == "/api/scan":
+            if not self._specialist():
+                self._json({"error": "specialist access only"}, 401)
+            else:
+                self._json({"started": self._start_scan()})
+        elif self.path == "/api/chat":
+            body = self._body()
+            if body is None:
+                return
+            message = str(body.get("message", "")).strip()
+            if not message:
+                self._json({"error": "message is empty"}, 400)
+                return
+            config = LlmConfig.from_env() if os.environ.get("ADAL_CHAT_LLM") == "1" else None
+            specialist = self._specialist()
+            answer = respond(message, lang=str(body.get("lang", "ru")), specialist=specialist, registry=REGISTRY,
+                             feed=load_feed(), scan_running=SCAN.running, llm=config)
+            if answer.get("action") == "scan" and specialist:
+                self._start_scan()
+            self._json(answer)
+        elif self.path == "/api/check":
+            body = self._body()
+            if body is not None:
+                text = str(body.get("text", "")).strip()
+                self._json(public_prediction(check(text, listing_id="web", published_at=body.get("date") or None, registry=REGISTRY))
+                           if text else {"error": "text is empty"})
+        else:
+            self._json({"error": "not found"}, 404)
+
+    def log_message(self, fmt: str, *args) -> None:  # keep request bodies, codes and keys out of logs
         return
 
 
 def main() -> None:
+    global PIN
     load_env()
+    PIN = os.environ.get("SPECIALIST_PIN") or f"{secrets.randbelow(10**6):06d}"
     port = int(os.environ.get("PORT", "8000"))
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Adal Baspana: http://127.0.0.1:{port}")
+    print(f"Код специалиста: {PIN}" + ("" if os.environ.get("SPECIALIST_PIN") else "  (случайный; постоянный задаётся SPECIALIST_PIN в .env)"))
     server.serve_forever()
 
 
