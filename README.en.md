@@ -75,7 +75,7 @@ The organizers provided no data, so the set was built from open sources.
 | Listing texts | 28 real (18 Kazakh, 7 mixed, 3 Russian) | public Instagram posts of developers and agents; phones and names replaced with `<phone>`, `<name>` |
 | Developer BIN | 1 confirmed | KZhK registry and the open `adata.kz` registry |
 
-A finding that was not in any ready-made data: **Aqbosaga** is listed as unfinished by the akimat, while two catalogues say the building is commissioned. The conflict is recorded in the registry, not hidden. Files: `data/registry.csv`, `data/listings.jsonl`, `data/labels_proposed.jsonl`, schemas in `schemas/`.
+A finding that was not in any ready-made data: **Aqbosaga** is listed as unfinished by the akimat, while two catalogues say the building is commissioned. The conflict is recorded in the registry, not hidden. Same for **TaRas**: the akimat lists it as unfinished while Korter says "4 houses delivered", so its status is marked undetermined and it does not get a red risk. Files: `data/registry.csv`, `data/listings.jsonl`, `data/labels_proposed.jsonl`, schemas in `schemas/`.
 
 ## Limitations (honestly)
 
