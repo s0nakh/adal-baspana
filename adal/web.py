@@ -18,6 +18,7 @@ from adal.images import load_images
 from adal.llm import LlmConfig
 from adal.match import load_registry
 from adal.monitor import Scan, load_feed
+from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
 from adal.predict import load_env
 from adal.upload import parse_jsonl
@@ -57,12 +58,36 @@ def _with_photos(items: list[dict]) -> list[dict]:
     return items
 
 
+EXAMPLE_ID = "AKT-R-017"
+
+
+def example_listing() -> dict:
+    """One real public Instagram post from the organisers' validation set (phones already masked), for the 'try it' button."""
+    path = Path(__file__).resolve().parent.parent / "data" / "listings_val.jsonl"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        if row["listing_id"] == EXAMPLE_ID:
+            return {"text": row["text"], "id": EXAMPLE_ID}
+    return {"text": ""}
+
+
+def _with_ad23(items: list[dict]) -> list[dict]:
+    """Per-item article 23 checklist, computed on the fly from the stored text (never stored, so the rule can evolve)."""
+    return [{**entry, "ad23": check_ad(entry.get("text", ""), REGISTRY) if applies(entry.get("kind", ""), entry.get("text", "")) else None} for entry in items]
+
+
+def _ad23_counts(items: list[dict]) -> dict:
+    checked = [i["ad23"] for i in items if i.get("ad23")]
+    missing = lambda key: sum(1 for c in checked if next(r for r in c if r["id"] == key)["state"] != "found")  # noqa: E731
+    return {"checked": len(checked), "no_permit": missing("permit"), "no_developer": missing("developer")}
+
+
 def dashboard() -> dict:
     feed = load_feed()
-    items = UPLOADS + _with_photos(feed.get("items", []))
+    items = _with_ad23(UPLOADS + _with_photos(feed.get("items", [])))
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
-            "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
+            "ad23": _ad23_counts(items), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
                        "high": sum(1 for i in items if i.get("priority") == "high"),
                        "medium": sum(1 for i in items if i.get("priority") == "medium")}}
 
@@ -110,6 +135,8 @@ class Handler(BaseHTTPRequestHandler):
             shown += [{"title": i["title"], "image": i["image"], "url": i["url"], "developer": i.get("developer", "")}
                       for i in load_feed().get("items", []) if i.get("kind") == "catalog" and i.get("image") and i["image"] not in known]
             self._json(shown[:20])
+        elif path == "/api/example":
+            self._json(example_listing())
         elif path == "/api/health":
             self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key)})
         elif path == "/api/dashboard":

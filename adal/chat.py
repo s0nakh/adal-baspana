@@ -8,8 +8,9 @@ import re
 
 from adal.knowledge import SOURCES, answer as knowledge_answer, topic_for
 from adal.llm import LlmConfig, LlmUnavailable, chat as llm_chat
+from adal.ad_law import check_ad, labels as ad_labels
 from adal.match import Complex, match_complex
-from adal.pipeline import check
+from adal.pipeline import EXPLAIN, QUESTIONS, check
 from adal.reports import LABELS, briefing, catalog_candidates, problem_complexes
 from adal.risk import assess
 
@@ -209,6 +210,8 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         blocks.append({"type": "verdict", "risk": pred["risk"], "title": item.names[0] if item else "—", "sub": lab["risk"][pred["risk"]], "rows": rows,
                        "flags": [lab["flag"].get(f, f) for f in pred["flags"]], "quotes": quotes, "text": pred["advice_kk" if lang == "kk" else "advice_ru"],
                        "note": t["conflict"] if item and "КОНФЛИКТ" in item.document_ref else "",
+                       "ad23": check_ad(text, registry), "ad23_labels": ad_labels(lang),
+                       "explain": EXPLAIN[pred["risk"]][lang == "kk"], "questions": QUESTIONS["kk" if lang == "kk" else "ru"][:5 if pred["risk"] in ("red", "yellow", "insufficient_data") else 3],
                        "link": {"label": t["source"], "url": _first_url(item.source_ref)} if item else None})
     elif intent.startswith("howto:"):
         data = knowledge_answer(intent.split(":", 1)[1], lang)
