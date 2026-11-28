@@ -5,6 +5,7 @@ Public: site, registry, visitor chat. Specialist only (X-Token from the access c
 import hmac
 import json
 import os
+import re
 import secrets
 import threading
 import time
@@ -18,7 +19,11 @@ from adal.images import load_images
 from adal.llm import LlmConfig
 from adal.match import load_registry
 from adal.monitor import Scan, load_feed
-from adal.act import build as build_act, fingerprint
+from datetime import datetime, timezone
+
+from adal import audit
+from adal.act import build as build_act, fingerprint, manifest
+from adal.solana import anchor as anchor_hash
 from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
 from adal.predict import load_env
@@ -38,7 +43,7 @@ MAX_UPLOAD = 2_000_000
 DEFAULT_PIN = "123"
 _attempts: list[float] = []
 MAX_ATTEMPTS_PER_MIN = 6
-LOCKED_GET = ("/api/act", "/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
+LOCKED_GET = ("/api/audit", "/api/act", "/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
 
 
 def _pin_ok(candidate: str) -> bool:
@@ -72,6 +77,61 @@ def example_listing() -> dict:
     return {"text": ""}
 
 
+QUEUE = Path(__file__).resolve().parent.parent / "data" / "unknown_queue.json"
+QUEUE_LOCK = threading.Lock()
+DIGITS = re.compile(r"\+?\d[\d\s()-]{4,}")
+
+
+def note_unknown(mention: str) -> None:
+    """Count a complex that residents asked about and the registry lacks: the specialist's queue for extending the registry.
+    Only the short name is kept (digit runs such as phone numbers are dropped), never the advertisement text."""
+    name = " ".join(DIGITS.sub("", mention).split())[:60]
+    if len(name) < 3:
+        return
+    with QUEUE_LOCK:
+        queue = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {}
+        row = queue.get(name.lower(), {"name": name, "count": 0})
+        queue[name.lower()] = {**row, "count": row["count"] + 1, "last_seen": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        try:
+            QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=1), encoding="utf-8")
+        except OSError:  # read-only file system (static mode): the queue is simply not kept
+            pass
+
+
+def unknown_queue() -> list[dict]:
+    with QUEUE_LOCK:
+        rows = list(json.loads(QUEUE.read_text(encoding="utf-8")).values()) if QUEUE.exists() else []
+    return sorted(rows, key=lambda r: (-r["count"], r["name"]))[:20]
+
+
+ANCHORS = Path(__file__).resolve().parent.parent / "data" / "anchors.jsonl"
+
+
+def act_entries(wanted: str) -> list[dict]:
+    return [i for i in load_feed().get("items", []) + UPLOADS if (i.get("id") == wanted if wanted else i.get("priority") == "high")]
+
+
+def act_manifest(entries: list[dict]) -> str:
+    return manifest([fingerprint(e.get("text", "")) for e in entries])
+
+
+def latest_anchor(root: str) -> dict | None:
+    if not ANCHORS.exists():
+        return None
+    rows = [json.loads(line) for line in ANCHORS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return next((r for r in reversed(rows) if r.get("manifest") == root), None)
+
+
+def record_anchor(root: str, cluster: str) -> dict:
+    existing = latest_anchor(root)
+    if existing and existing.get("cluster") == cluster:
+        return existing
+    result = {**anchor_hash(root, cluster), "manifest": root, "anchored_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    with open(ANCHORS, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(result, ensure_ascii=False) + "\n")
+    return result
+
+
 def _with_ad23(items: list[dict]) -> list[dict]:
     """Per-item article 23 checklist, computed on the fly from the stored text (never stored, so the rule can evolve)."""
     return [{**entry, "ad23": check_ad(entry.get("text", ""), REGISTRY) if applies(entry.get("kind", ""), entry.get("text", "")) else None} for entry in items]
@@ -88,7 +148,7 @@ def dashboard() -> dict:
     items = _with_ad23(UPLOADS + _with_photos(feed.get("items", [])))
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
-            "ad23": _ad23_counts(items), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
+            "ad23": _ad23_counts(items), "unknown_queue": unknown_queue(), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
                        "high": sum(1 for i in items if i.get("priority") == "high"),
                        "medium": sum(1 for i in items if i.get("priority") == "medium")}}
 
@@ -145,16 +205,22 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/scan/status":
             self._json(SCAN.state())
         elif path == "/api/export/xlsx":
+            audit.log("export_xlsx")
             self._send(200, build_xlsx(workbook(REGISTRY, load_feed(), lang)), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                        {"Content-Disposition": 'attachment; filename="adal-baspana.xlsx"'})
         elif path == "/api/export/json":
+            audit.log("export_json")
             self._send(200, export_json(REGISTRY, load_feed()), "application/json; charset=utf-8",
                        {"Content-Disposition": 'attachment; filename="adal-baspana.json"'})
+        elif path == "/api/audit":
+            self._json(audit.recent())
         elif path == "/api/act":
-            wanted = query.get("id", [""])[0]
-            entries = [i for i in load_feed().get("items", []) + UPLOADS if (i.get("id") == wanted if wanted else i.get("priority") == "high")]
-            self._send(200, build_act(entries, REGISTRY, lang).encode("utf-8"), "text/html; charset=utf-8")
+            entries = act_entries(query.get("id", [""])[0])
+            audit.log("act", {"records": len(entries), "single": bool(query.get("id", [""])[0])})
+            root = act_manifest(entries)
+            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root)).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/report":
+            audit.log("report", {"format": query.get("format", ["html"])[0]})
             report = briefing(REGISTRY, load_feed(), lang)
             if query.get("format", ["html"])[0] == "md":
                 self._send(200, briefing_markdown(report).encode("utf-8"), "text/markdown; charset=utf-8",
@@ -187,15 +253,19 @@ class Handler(BaseHTTPRequestHandler):
             body = self._body()
             if body is not None:
                 if _pin_ok(str(body.get("pin", ""))):
+                    audit.log("login")
                     self._json({"token": TOKEN})
                 else:
+                    audit.log("login_fail", actor="unknown")
                     self._json({"error": "wrong code or too many attempts"}, 401)
         elif self.path == "/api/scan":
             if not self._specialist():
                 self._json({"error": "specialist access only"}, 401)
             else:
-                self._json({"started": self._start_scan()})
-        elif self.path == "/api/upload":
+                started = self._start_scan()
+                audit.log("scan", {"started": started})
+                self._json({"started": started})
+        elif self.path.split("?", 1)[0] == "/api/upload":
             if not self._specialist():
                 self._json({"error": "specialist access only"}, 401)
                 return
@@ -206,7 +276,11 @@ class Handler(BaseHTTPRequestHandler):
             from datetime import datetime, timezone
             items, errors = parse_jsonl(self.rfile.read(length).decode("utf-8", errors="replace"), REGISTRY,
                                         now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
-            UPLOADS[:] = items
+            if "append=1" in self.path:
+                UPLOADS.extend(items)
+            else:
+                UPLOADS[:] = items
+            audit.log("upload", {"records": len(items), "errors": len(errors), "append": "append=1" in self.path})
             self._json({"added": len(items), "errors": errors[:5]})
         elif self.path == "/api/chat":
             body = self._body()
@@ -221,9 +295,25 @@ class Handler(BaseHTTPRequestHandler):
             answer = respond(message, lang=str(body.get("lang", "ru")), specialist=specialist, registry=REGISTRY,
                              feed=load_feed(), scan_running=SCAN.running, llm=config,
                              qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None, strict_lang=bool(body.get("strict")))
+            if answer.get("unknown_mention"):
+                note_unknown(answer["unknown_mention"])
+                audit.log("unknown", {"name": answer["unknown_mention"][:60]}, actor="resident")
             if answer.get("action") == "scan" and specialist:
                 self._start_scan()
             self._json(answer)
+        elif self.path == "/api/anchor":
+            if not self._specialist():
+                self._json({"error": "specialist access only"}, 401)
+                return
+            body = self._body() or {}
+            cluster = "mainnet" if body.get("cluster") == "mainnet" else "devnet"
+            entries = act_entries(str(body.get("id", "")))
+            try:
+                result = record_anchor(act_manifest(entries), cluster)
+                audit.log("anchor", {"cluster": cluster, "signature": result["signature"], "records": len(entries)})
+                self._json(result)
+            except Exception as error:  # network, faucet limits, rpc errors: report, never crash the server
+                self._json({"error": f"{type(error).__name__}: {error}"}, 502)
         elif self.path == "/api/verify":
             body = self._body()
             if body is not None:
@@ -248,8 +338,9 @@ def main() -> None:
     load_env()
     PIN = os.environ.get("SPECIALIST_PIN") or DEFAULT_PIN
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Adal Baspana: http://127.0.0.1:{port}")
+    host = os.environ.get("HOST", "127.0.0.1")
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"Adal Baspana: http://{host}:{port}")
     print(f"Код специалиста: {PIN}" + ("  (демо-код по умолчанию; задать свой: SPECIALIST_PIN в .env)" if PIN == DEFAULT_PIN else ""))
     server.serve_forever()
 

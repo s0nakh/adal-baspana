@@ -19,13 +19,13 @@ TEXT = {
            "how": "Как проверить: сожмите пробелы и переводы строк в тексте записи до одиночных пробелов и вычислите SHA-256; значение должно совпасть. Контрольная сумма акта это SHA-256 от отсортированных контрольных сумм записей, соединённых переводом строки.",
            "found": "найдено", "missing": "в тексте не найдено", "partial": "номер без даты", "none": "нет цитат", "disc": "Документ подготовлен автоматически, носит справочный характер и требует оценки специалиста и юриста. Отсутствие сведений в тексте не доказывает нарушения: они могут быть на изображении.",
            "law": ["Ст. 7 Закона РК № 486-V: деньги дольщиков можно привлекать только способами, перечисленными в законе; иные способы запрещены.", "Ст. 23: реклама должна содержать номер и дату разрешения акимата или договора гарантии, сведения о застройщике и об уполномоченной компании.", "Ст. 41: ответственность за нарушение законодательства о долевом участии."],
-           "nolink": "ссылки на источник нет (запись из загруженного файла)"},
+           "nolink": "ссылки на источник нет (запись из загруженного файла)", "chain": "Отметка времени в блокчейне Solana", "chainhow": "В транзакции (программа Memo) записана контрольная сумма акта в виде:"},
     "kk": {"title": "ТК жарнамасын анықтау актісі", "sub": "Ашық көздерді автоматты бақылау анықтамасы", "when": "Жасалған уақыты", "n": "Жазба саны", "src": "Дереккөз", "cap": "Тіркелген уақыты",
            "hash": "SHA-256 бақылау сомасы", "quotes": "Дәйексөздер", "art23": "Жарнамаға қойылатын 23-бап талаптары", "reg": "Реестр", "basis": "Құқықтық негіз", "manifest": "Акт бақылау сомасы",
            "how": "Тексеру: жазба мәтініндегі бос орындар мен жол үзілімдерін жалғыз бос орынға келтіріп, SHA-256 есептеңіз; мән сәйкес келуі тиіс. Акт бақылау сомасы жазбалар бақылау сомаларының сұрыпталған тізімінен (жол үзілімімен біріктірілген) алынған SHA-256.",
            "found": "табылды", "missing": "мәтінде табылмады", "partial": "нөмір бар, күні жоқ", "none": "дәйексөз жоқ", "disc": "Құжат автоматты түрде жасалған, анықтамалық сипатта және маман мен заңгердің бағалауын қажет етеді. Мәтінде мәліметтің болмауы бұзушылықты дәлелдемейді: олар суретте болуы мүмкін.",
            "law": ["ҚР № 486-V Заңының 7-бабы: үлескерлердің ақшасын тек заңда көрсетілген тәсілдермен тартуға болады; басқа тәсілдерге тыйым салынған.", "23-бап: жарнамада әкімдік рұқсатының немесе кепілдік шартының нөмірі мен күні, құрылысшы және уәкілетті компания туралы мәліметтер болуы тиіс.", "41-бап: үлестік қатысу туралы заңнаманы бұзғаны үшін жауапкершілік."],
-           "nolink": "дереккөзге сілтеме жоқ (жүктелген файлдағы жазба)"},
+           "nolink": "дереккөзге сілтеме жоқ (жүктелген файлдағы жазба)", "chain": "Solana блокчейніндегі уақыт белгісі", "chainhow": "Транзакцияда (Memo бағдарламасы) акт бақылау сомасы мына түрде жазылған:"},
 }
 STYLE = ("body{font:14px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#15171c;max-width:820px;margin:32px auto;padding:0 20px}h1{font-size:26px;letter-spacing:-.02em;margin:0}"
          ".sub{color:#5a5e69;margin:4px 0 18px}.rec{border-top:1.5px solid #15171c;padding:16px 0;break-inside:avoid}.rec h2{font-size:17px;margin:0 0 6px}dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin:8px 0}"
@@ -50,7 +50,7 @@ def _registry_line(entry: dict, registry: list[Complex], lang: str) -> str:
     return f"{item.names[0]}: {lab['stage'].get(item.construction_status, '')}, {lab['basis'].get(item.basis_status, '')} ({item.valid_from})"
 
 
-def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime | None = None) -> str:
+def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime | None = None, anchor: dict | None = None) -> str:
     lang = lang if lang in TEXT else "ru"
     t, lab, req = TEXT[lang], LABELS[lang], labels(lang)
     now = now or datetime.now(timezone.utc)
@@ -74,8 +74,13 @@ def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime
             f"<dt>{esc(t['reg'])}</dt><dd>{esc(_registry_line(entry, registry, lang))}</dd><dt>{esc(t['hash'])}</dt><dd><code>{digest}</code></dd></dl>"
             f"<div><b>{esc(t['quotes'])}</b></div>" + ("".join(f"<p><q>{esc(q)}</q></p>" for q in quotes) or f"<p>{esc(t['none'])}</p>")
             + (f"<div><b>{esc(t['art23'])}</b></div><ul>{ad_rows}</ul>" if ad_rows else "") + "</section>")
+    root = manifest(hashes)
+    note = ""
+    if anchor and anchor.get("manifest") == root:
+        note = (f"<p><b>{esc(t['chain'])}</b>: {esc(anchor['cluster'])} · <a href=\"{esc(anchor['explorer'])}\">{esc(anchor['signature'][:24])}…</a> · {esc(str(anchor.get('anchored_at', ''))[:19].replace('T', ' '))} UTC. "
+                f"{esc(t['chainhow'])} <code>{esc(anchor['memo'])}</code></p>")
     law = "".join(f"<li>{esc(x)}</li>" for x in t["law"])
     return (f"<!doctype html><html lang=\"{lang}\"><meta charset=\"utf-8\"><title>{esc(t['title'])}</title><style>{STYLE}</style><body>"
             f"<h1>{esc(t['title'])}</h1><div class=\"sub\">{esc(t['sub'])} · {esc(t['when'])}: {now.strftime('%Y-%m-%d %H:%M')} UTC · {esc(t['n'])}: {len(entries)}</div>"
             f"<div><b>{esc(t['basis'])}</b></div><ul>{law}</ul>{''.join(parts)}"
-            f"<div class=\"foot\"><div><b>{esc(t['manifest'])}</b>: <code>{manifest(hashes)}</code></div><p>{esc(t['how'])}</p><p>{esc(t['disc'])}</p></div></body></html>")
+            f"<div class=\"foot\"><div><b>{esc(t['manifest'])}</b>: <code>{root}</code></div>{note}<p>{esc(t['how'])}</p><p>{esc(t['disc'])}</p></div></body></html>")

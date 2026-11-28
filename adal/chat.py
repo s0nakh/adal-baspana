@@ -10,7 +10,7 @@ from adal.knowledge import SOURCES, answer as knowledge_answer, topic_for
 from adal.llm import LlmConfig, LlmUnavailable, chat as llm_chat
 from adal.ad_law import check_ad, labels as ad_labels
 from adal.match import Complex, match_complex
-from adal.pipeline import EXPLAIN, QUESTIONS, check
+from adal.pipeline import EXPLAIN, QUESTIONS, _lookup_key, check
 from adal.qa import answer as qa_answer
 from adal.reports import LABELS, briefing, catalog_candidates, problem_complexes
 from adal.risk import assess
@@ -47,6 +47,8 @@ T = {
         "buyer_unknown": "Статус ЖК не определён из-за расхождения источников. Запросите у продавца документ-основание и номер объекта в реестре.",
         "buyer_permit": "Основание продажи подтверждено в реестре. Сверьте реквизиты договора с реестром.",
         "ask": "Что спросить у продавца: номер разрешения акимата или договора гарантии КЖК, застройщика и его БИН, объект в реестре на homeportal.kz.",
+        "unk_title": "ЖК нет в нашем реестре",
+        "unk_text": "Это не значит, что объект безопасен. В реестре {n} ЖК Актау из официальных списков и открытых каталогов, а этого комплекса среди них нет. Проверьте его на портале КЖК и запросите у продавца документы. Название (без текста объявления и телефонов) попадёт в очередь специалиста для проверки и добавления в реестр.",
         "ask_title": "Что спросить у продавца",
         "ask_items": ["Номер и дату разрешения акимата или договора гарантии КЖК", "Полное название застройщика и его БИН", "Найдите объект в разделе «Объекты долевого строительства» на портале КЖК", "Договор долевого участия и подтверждение, что он учтён в акимате"],
         "howto": ["Законных способов привлекать деньги дольщиков три: гарантия Единого оператора (КЖК), решение банка второго уровня плюс разрешение акимата, либо готовый каркас дома плюс разрешение акимата.",
@@ -83,6 +85,8 @@ T = {
         "buyer_unknown": "Дереккөздер сәйкес келмегендіктен ТК мәртебесі анықталмаған. Сатушыдан негіздеме құжатын және реестрдегі нысан нөмірін сұраңыз.",
         "buyer_permit": "Сату негіздемесі реестрде расталған. Шарт деректемелерін реестрмен салыстырыңыз.",
         "ask": "Сатушыдан не сұрау керек: әкімдік рұқсатының немесе ТҮК кепілдік шартының нөмірі, құрылысшы және оның БСН-і, homeportal.kz сайтындағы реестрдегі нысан.",
+        "unk_title": "ТК біздің реестрде жоқ",
+        "unk_text": "Бұл нысанның қауіпсіз екенін білдірмейді. Реестрде ресми тізімдер мен ашық каталогтардағы {n} Ақтау ТК бар, ал бұл кешен олардың арасында жоқ. Оны ТҮК порталында тексеріп, сатушыдан құжаттарды сұраңыз. Атауы (хабарландыру мәтінінсіз және телефондарсыз) маманның тексеру және реестрге қосу кезегіне түседі.",
         "ask_title": "Сатушыдан не сұрау керек",
         "ask_items": ["Әкімдік рұқсатының немесе ТҮК кепілдік шартының нөмірі мен күні", "Құрылысшының толық атауы және БСН-і", "Нысанды ТҮК порталындағы «Үлестік құрылыс объектілері» бөлімінен табыңыз", "Үлестік қатысу шарты және оның әкімдікте есепке алынғанын растау"],
         "howto": ["Үлескерлердің ақшасын тартудың заңды жолы үшеу: Бірыңғай оператордың (ТҮК) кепілдігі, екінші деңгейдегі банктің шешімі мен әкімдік рұқсаты, не үйдің дайын каркасы мен әкімдік рұқсаты.",
@@ -170,6 +174,11 @@ def _first_url(ref: str) -> str:
     return match.group(0) if match else ""
 
 
+def _unknown_blocks(t: dict, lang: str, count: int) -> list[dict]:
+    return [{"type": "callout", "tone": "amber", "title": t["unk_title"], "text": t["unk_text"].format(n=count)},
+            {"type": "checklist", "title": t["ask_title"], "items": t["ask_items"], "links": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "bin")]}]
+
+
 def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex], feed: dict, scan_running: bool = False,
             llm: LlmConfig | None = None, qa_llm: LlmConfig | None = None, strict_lang: bool = False) -> dict:
     lang = (lang if lang in T else "ru") if strict_lang else detect_lang(message, lang)
@@ -177,7 +186,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
     text = message.strip()
     mention = match_complex(text, registry)
     intent = classify(text, specialist=specialist)
-    long_text = len(text) > 140 or text.count("\n") >= 2
+    long_text = len(text) > 140 or text.count("\n") >= 2 or (mention.status != "insufficient_data" and len(text) > 70)
 
     if long_text and intent not in ("export_excel", "export_json", "briefing"):
         intent = "check_text"
@@ -196,6 +205,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
 
     blocks: list[dict] = []
     action: str | None = None
+    unknown_mention: str | None = None
     if intent == "help":
         blocks.append({"type": "text", "text": t["hello_s"] if specialist else t["hello_v"]})
     elif intent in ("lookup", "complex_detail") and mention.complex:
@@ -206,6 +216,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
     elif intent == "lookup" or (intent == "complex_detail" and not mention.complex):
         blocks.append({"type": "text", "text": t["not_in_registry"] if text else t["unknown"]})
         blocks.append({"type": "sources", "items": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "law")]})
+        unknown_mention = text[:60] if text else None
     elif intent == "check_text":
         pred = check(text, registry=registry, llm=None)
         lab = LABELS[lang]
@@ -219,6 +230,9 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
                        "ad23": check_ad(text, registry), "ad23_labels": ad_labels(lang),
                        "explain": EXPLAIN[pred["risk"]][lang == "kk"], "questions": QUESTIONS["kk" if lang == "kk" else "ru"][:5 if pred["risk"] in ("red", "yellow", "insufficient_data") else 3],
                        "link": {"label": t["source"], "url": _first_url(item.source_ref)} if item else None})
+        if pred["match_status"] != "matched":
+            blocks += _unknown_blocks(t, lang, len(registry))
+            unknown_mention = (_lookup_key(text) or None) if pred["match_status"] == "not_found" else None
     elif intent.startswith("howto:"):
         data = knowledge_answer(intent.split(":", 1)[1], lang)
         blocks += [{"type": "heading", "text": data["title"]}] + [{"type": "text", "text": para} for para in data["paras"]]
@@ -272,7 +286,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
     else:
         grounded = qa_answer(text, lang, registry, qa_llm)
         blocks += grounded["blocks"] if grounded["found"] else [{"type": "text", "text": t["unknown"]}]
-    return {"blocks": blocks, "intent": intent, "action": action, "lang": lang, "suggestions": _suggestions(lang, specialist)}
+    return {"blocks": blocks, "intent": intent, "action": action, "lang": lang, "unknown_mention": unknown_mention, "suggestions": _suggestions(lang, specialist)}
 
 
 def _suggestions(lang: str, specialist: bool) -> list[str]:

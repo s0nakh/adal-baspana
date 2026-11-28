@@ -44,7 +44,9 @@ def parse_jsonl(text: str, registry: list[Complex], *, now: str) -> tuple[list[d
         except ValueError:
             prediction = public_prediction(check(body, listing_id=lid, registry=registry))
         matched = next((c.names[0] for c in registry if c.complex_id == prediction.get("complex_id")), "")
-        items.append({"id": "u:" + lid, "kind": "upload", "source": "JSONL", "url": "", "title": _title(body, lid, matched), "text": body,
+        url = str(row.get("url") or "").strip()
+        url = url if url.startswith(("https://", "http://")) else ""
+        items.append({"id": "u:" + lid, "kind": "upload", "source": "Instagram" if "instagram.com" in url else "JSONL", "url": url, "title": _title(body, lid, matched), "text": body,
                       "published_at": row.get("published_at"), "fetched_at": now, "prediction": prediction,
                       "priority": PRIORITY.get(prediction["risk"], "low")})
     return items, errors
