@@ -63,11 +63,12 @@ ul.list{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--ink)}ul.list
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .sec{padding-block:clamp(56px,9vw,120px) 0}.sec h2{font-weight:300;font-size:clamp(30px,4.4vw,60px);letter-spacing:-.03em;line-height:1.04;margin:14px 0 8px;text-wrap:balance}.sec h2 b{font-weight:600}
 .reg{margin-top:34px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(150px,1.1fr) 1.2fr 1fr 1.4fr auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding .3s var(--ease)}
+.row{display:grid;grid-template-columns:72px minmax(150px,1.1fr) 1.2fr 1fr 1.4fr auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding .3s var(--ease)}
 .row:hover{background:linear-gradient(90deg,var(--accentbg),transparent);padding-left:14px}
 .row b{font-weight:500;font-size:19px;letter-spacing:-.01em}.row span{color:var(--dim);font-size:14.5px}.sd{display:inline-flex;gap:8px;align-items:center}.sd i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .arr{color:var(--accent);transition:transform .3s var(--ease)}.row:hover .arr{transform:translateX(6px)}
-@media(max-width:900px){.row{grid-template-columns:1fr auto;gap:6px}.row>span:nth-child(2),.row>span:nth-child(3),.row>span:nth-child(4){grid-column:1}}
+@media(max-width:900px){.row{grid-template-columns:72px 1fr auto;gap:6px 14px}.row>span:nth-child(3),.row>span:nth-child(4),.row>span:nth-child(5){grid-column:2}}
+.rt{width:72px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--line2);overflow:hidden;display:grid;place-items:center;color:var(--accent);font-size:22px;font-weight:300}.rt img{width:100%;height:100%;object-fit:cover}
 .strip{margin-top:40px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite}.strip:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -270,7 +271,8 @@ const SUG={ru:{v:["Безопасно ли покупать в ЖК Terra Nova?"
 
 /* ---------- registry ---------- */
 function regRows(){const x=t();return REG.map(c=>{const cls=rcls(c.basis_status);const st=c.construction_status==="completed"?"r-insufficient_data":cls;
- return '<div class="row" data-name="'+esc(c.names[0])+'"><b>'+esc(c.names[0])+'</b><span>'+esc(c.developer==="unknown"?"—":c.developer)+'</span><span class="sd '+st+'"><i></i><span style="color:var(--ink)">'+esc(x.stage[c.construction_status]||"")+'</span></span><span>'+esc(x.basis[c.basis_status]||"")+(c.conflict?" · ⚠ "+esc(x.conflict):"")+' · '+esc(x.asof)+' '+esc(c.valid_from)+'</span><span class="arr">→</span></div>'}).join("")}
+ const ini=esc(c.names[0].replace(/^ЖК\s+/,"").charAt(0).toUpperCase());const ph='<div class="rt">'+ini+(c.image?'<img loading="lazy" referrerpolicy="no-referrer" src="'+esc(c.image)+'" alt="" onerror="this.remove()" style="position:absolute;width:72px;height:54px">':'')+'</div>';
+ return '<div class="row" data-name="'+esc(c.names[0])+'">'+ph.replace('class="rt"','class="rt" style="position:relative"')+'<b>'+esc(c.names[0])+'</b><span>'+esc(c.developer==="unknown"?"—":c.developer)+'</span><span class="sd '+st+'"><i></i><span style="color:var(--ink)">'+esc(x.stage[c.construction_status]||"")+'</span></span><span>'+esc(x.basis[c.basis_status]||"")+(c.conflict?" · ⚠ "+esc(x.conflict):"")+' · '+esc(x.asof)+' '+esc(c.valid_from)+'</span><span class="arr">→</span></div>'}).join("")}
 function renderReg(){const h=regRows();$("reglist").innerHTML=h;$("reglist2").innerHTML=h;
  document.querySelectorAll(".row").forEach(r=>r.onclick=()=>{setView("home");const q=(L==="kk"?"":"Безопасно ли покупать в ЖК ")+r.dataset.name+(L==="kk"?" ТК-да сатып алу қауіпсіз бе?":"?");$("vin").focus();ask(q,"vthread");$("vthread").scrollIntoView({behavior:"smooth"})})}
 async function loadGallery(){try{const g=await fetch("/api/gallery").then(r=>r.json());if(!g.length)return;const cards=g.map(i=>'<a class="ph" href="'+esc(i.url)+'" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.image)+'" alt="" onerror="this.parentNode.remove()"><span>'+esc(i.title)+'</span></a>').join("");

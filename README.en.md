@@ -34,7 +34,7 @@ A specialist at the city planning department monitors social media by hand: on 1
 | Real texts (no synthetic data) | **28**, **89%** Kazakh or mixed |
 | Radar sources | **3** (Korter, official Mangystau Telegram channel, public Instagram posts) |
 | KazLLM precision on payment schemes | **0.11 → 1.00** after two checks ([protocol](#-evaluation-and-protocol)) |
-| Tests | **42**, **0** dependencies (stdlib only) |
+| Tests | **43**, **0** dependencies (stdlib only) |
 | Processing 28 texts (rules, offline) | **0.13 s** including interpreter start |
 
 ### 🎯 Case criteria → evidence
@@ -42,7 +42,7 @@ A specialist at the city planning department monitors social media by hand: on 1
 | Criterion | Points | Evidence |
 |---|---|---|
 | Task solved | 25 | Risk ladder and flag taxonomy from the brief: [`adal/risk.py`](adal/risk.py), appendix examples in [`tests/`](tests/); output strictly per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); a specialist table with Excel and JSON export, an RU/KK assistant for residents |
-| Technical quality | 25 | [Architecture](#-architecture) and [decisions](#-decisions-and-rationale); 1,580 core lines, 42 tests, Dockerfile, `make predict`; crawler honours `robots.txt`; access-code gated desk |
+| Technical quality | 25 | [Architecture](#-architecture) and [decisions](#-decisions-and-rationale); 1,580 core lines, 43 tests, Dockerfile, `make predict`; crawler honours `robots.txt`; access-code gated desk |
 | Use of AI | 20 | KazLLM as a second reader and chat intent classifier behind a whitelist; **we measured where the model is weak and how we fixed it**; Claude Code as development assistant |
 | Applicability and scale | 15 | Automates a real department routine (social-media monitoring); sources plug in via [`adal/monitor.py`](adal/monitor.py); the same rules work for another region by swapping the registry |
 | Presentation | 15 | RU/ҚАЗ site, trilingual README, diagrams, [SUBMISSION](SUBMISSION.md) |
@@ -138,7 +138,7 @@ For a resident the assistant answers "Is it safe to buy in ЖК …?": status pe
 |---|---|---|
 | **Korter** (Aktau new-build catalogue) | automatic, public pages, `robots.txt`, 1 req/s | complex, developer, build stage, installments, photo |
 | **Telegram channel of the Mangystau communication center** | automatic, `t.me/s/` | official messages about shareholders and complexes (~190 posts checked) |
-| **Instagram** | public posts, collected by hand, anonymised | developers' ad texts |
+| **Instagram** | three lawful routes: (1) public posts via search-engine indexes, 27 records with direct links already in the feed; (2) the official Instagram Graph API, Business Discovery, with the operator's token ([`adal/instagram.py`](adal/instagram.py)); (3) a specialist pastes a link to a suspicious post | captions, post links, photos |
 | Krisha.kz, OLX, WhatsApp | **not read** | closed to robots or forbidden by terms |
 
 **"Check first"** priority: the complex is under construction, sells with an unprotected scheme and either is confirmed to have no permit or is absent from objects holding a guarantee or permit. Absence from the registry is a reason to check, not proof of a violation.
@@ -212,7 +212,7 @@ The organizers provided no data, so everything comes from open sources. **No syn
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web                 # site http://127.0.0.1:8000; specialist code is printed to the console
 python3 -m adal.predict --input data/listings.jsonl --output predictions.jsonl
-python3 -m pytest -q                # 42 passed
+python3 -m pytest -q                # 43 passed
 python3 tools/check_links.py        # README link check
 make predict                        # the same in clean Docker
 ```
@@ -223,7 +223,7 @@ No dependencies. A KazLLM key is only needed for `--llm`, evaluation and the opt
 
 ## ⚠️ Limitations and plan
 
-- 28 real texts, 15 of them marked "needs review". Instagram is collected by hand: feeds are behind a login.
+- 28 real texts, 15 of them marked "needs review". Instagram feeds behind a login are not read by robots (terms violation); a search index and the official API are used instead.
 - `price_anomaly` and `developer_mismatch` exist in the ladder but are off: no reliable per-district price median, most developer BINs unknown.
 - Kazakh template answers should be proofread by a native speaker; Alem Plus data-handling terms were not verified.
 - **Plan:** a Telegram bot for residents on the same tools, per-district price medians, a daily radar run with notifications about new red entries.

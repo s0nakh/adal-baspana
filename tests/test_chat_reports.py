@@ -63,3 +63,14 @@ def test_briefing_markdown_contains_summary_and_disclaimer():
 def test_classifier_routes_commands():
     assert classify("сделай выгрузку json", specialist=True) == "export_json"
     assert classify("приоритеты на сегодня", specialist=True) == "top"
+
+
+def test_instagram_graph_connector_parses_business_discovery_response():
+    from adal.instagram import GraphConfig, fetch_posts
+    fake = {"business_discovery": {"media": {"data": [
+        {"caption": "ЖК Test бронь открыта", "permalink": "https://www.instagram.com/p/ABC123/", "timestamp": "2026-11-20T10:00:00+0000", "media_url": "https://x/y.jpg"},
+        {"permalink": "https://www.instagram.com/p/NOCAP/", "timestamp": "2026-11-21T10:00:00+0000"}]}}}
+    seen = {}
+    posts = fetch_posts("some_dev", GraphConfig("tok", "123"), transport=lambda url: seen.setdefault("url", url) and fake)
+    assert len(posts) == 1 and posts[0]["url"].endswith("/ABC123/") and posts[0]["published_at"] == "2026-11-20"
+    assert "business_discovery.username(some_dev)" in seen["url"].replace("%28", "(").replace("%29", ")")

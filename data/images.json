@@ -1,0 +1,44 @@
+{
+ "AKT-MUNARA": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/39276.jpg",
+  "page": "https://korter.kz/жк-мунара-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-SK-TOWERS": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/37833.jpg",
+  "page": "https://korter.kz/жк-sk-towers-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-TARAS": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/29664.jpg",
+  "page": "https://korter.kz/жк-taras-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-DOSTYK": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/35465.jpg",
+  "page": "https://korter.kz/жк-достык-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-AKTAU-RIVIERA": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/23049.jpg",
+  "page": "https://korter.kz/жк-aktau-riviera-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-ADAL-TOWN": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/32239.jpg",
+  "page": "https://korter.kz/жк-adal-town-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-SAMAL-PARK": {
+  "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/27022.jpg",
+  "page": "https://korter.kz/жк-samal-park-актау",
+  "source": "Korter",
+  "checked_at": "2026-11-28T12:30:45+00:00"
+ }
+}

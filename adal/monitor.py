@@ -21,6 +21,7 @@ from adal.pipeline import check, public_prediction
 ROOT = Path(__file__).resolve().parent.parent
 FEED_PATH = ROOT / "data" / "feed.json"
 SOCIAL_PATH = ROOT / "data" / "social_sources.json"
+INSTAGRAM_PATH = ROOT / "data" / "instagram_posts.json"
 UA = "AdalBaspana-monitor/0.1 (hackathon research; public pages only)"
 DELAY_S = 1.0
 KORTER = "https://korter.kz"
@@ -221,6 +222,7 @@ class Scan:
                 if before is None:
                     break
             items += social_items(registry, now)
+            items += graph_items(registry, now, self.say)
             order = {"high": 0, "medium": 1, "info": 2, "low": 3}
             items.sort(key=lambda item: (order.get(item["priority"], 9), item.get("title", "")))
             FEED_PATH.write_text(json.dumps({"scanned_at": now, "sources": sources, "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -240,6 +242,36 @@ def social_items(registry, now: str) -> list[dict]:
         out.append({"id": "s:" + row["listing_id"], "kind": "social", "source": "Instagram", "url": row.get("source_url", ""),
                     "title": (row["text"].splitlines() or [""])[0][:110], "text": row["text"], "published_at": row.get("published_at"),
                     "fetched_at": now, "account": row.get("account", ""), "prediction": prediction, "priority": priority})
+    if INSTAGRAM_PATH.exists():
+        for row in json.loads(INSTAGRAM_PATH.read_text(encoding="utf-8")):
+            prediction = public_prediction(check(row["text"], listing_id=row["id"], published_at=row.get("published_at"), registry=registry))
+            priority = "high" if prediction["risk"] == "red" else "medium" if prediction["risk"] == "yellow" else "low"
+            out.append({"id": "s:" + row["id"], "kind": "social", "source": "Instagram", "url": row["url"], "title": row["text"][:110],
+                        "text": row["text"], "published_at": row.get("published_at"), "fetched_at": now, "account": row.get("account", ""),
+                        "truncated": True, "prediction": prediction, "priority": priority})
+    return out
+
+
+def graph_items(registry, now: str, say=lambda message: None) -> list[dict]:
+    """Official Instagram Graph API (Business Discovery); runs only when IG_ACCESS_TOKEN and IG_USER_ID are set."""
+    from adal.instagram import GraphConfig, accounts, fetch_posts
+    config = GraphConfig.from_env()
+    if not config:
+        return []
+    out = []
+    for handle in accounts():
+        try:
+            posts = fetch_posts(handle, config)
+        except (OSError, ValueError) as error:
+            say(f"Instagram API, @{handle}: {type(error).__name__}")
+            continue
+        for post in posts:
+            prediction = public_prediction(check(post["text"], listing_id=post["id"], published_at=post["published_at"], registry=registry))
+            priority = "high" if prediction["risk"] == "red" else "medium" if prediction["risk"] == "yellow" else "low"
+            out.append({"id": "g:" + post["id"], "kind": "social", "source": "Instagram API", "url": post["url"], "title": post["text"][:110],
+                        "text": post["text"], "published_at": post["published_at"], "fetched_at": now, "account": post["account"],
+                        "image": post["image"], "prediction": prediction, "priority": priority})
+        say(f"Instagram API, @{handle}: {len(posts)} постов")
     return out
 
 

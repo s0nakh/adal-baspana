@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from adal.chat import respond
+from adal.images import load_images
 from adal.llm import LlmConfig
 from adal.match import load_registry
 from adal.monitor import Scan, load_feed
@@ -43,9 +44,18 @@ def _pin_ok(candidate: str) -> bool:
     return hmac.compare_digest(candidate.encode(), PIN.encode())
 
 
+def _with_photos(items: list[dict]) -> list[dict]:
+    photos = load_images()
+    for entry in items:
+        cid = (entry.get("prediction") or {}).get("complex_id")
+        if not entry.get("image") and cid in photos:
+            entry["image"] = photos[cid]["image"]
+    return items
+
+
 def dashboard() -> dict:
     feed = load_feed()
-    items = feed.get("items", [])
+    items = _with_photos(feed.get("items", []))
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
             "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
@@ -84,10 +94,17 @@ class Handler(BaseHTTPRequestHandler):
         elif path in ("/", "/index.html"):
             self._send(200, INDEX.read_bytes(), "text/html; charset=utf-8")
         elif path == "/api/registry":
-            self._json([{k: v for k, v in asdict(c).items() if k != "document_ref"} | {"conflict": "КОНФЛИКТ" in c.document_ref} for c in REGISTRY])
+            photos = load_images()
+            self._json([{k: v for k, v in asdict(c).items() if k != "document_ref"} | {"conflict": "КОНФЛИКТ" in c.document_ref,
+                                                                                    "image": photos.get(c.complex_id, {}).get("image", "")} for c in REGISTRY])
         elif path == "/api/gallery":
-            self._json([{"title": i["title"], "image": i["image"], "url": i["url"], "developer": i.get("developer", "")}
-                        for i in load_feed().get("items", []) if i.get("kind") == "catalog" and i.get("image")][:14])
+            photos = load_images()
+            shown = [{"title": c.names[0], "image": photos[c.complex_id]["image"], "url": photos[c.complex_id]["page"], "developer": c.developer}
+                     for c in REGISTRY if c.complex_id in photos]
+            known = {g["image"] for g in shown}
+            shown += [{"title": i["title"], "image": i["image"], "url": i["url"], "developer": i.get("developer", "")}
+                      for i in load_feed().get("items", []) if i.get("kind") == "catalog" and i.get("image") and i["image"] not in known]
+            self._json(shown[:20])
         elif path == "/api/health":
             self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key)})
         elif path == "/api/dashboard":
