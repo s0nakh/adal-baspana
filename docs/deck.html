@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adal Baspana · ZeroLatency</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Source+Serif+4:ital,wght@1,400&display=swap">
+<style>
+:root{--paper:#f3f1ec;--ink:#15171c;--muted:#5a5e69;--line:#d9d6cc;--accent:#2430ff;--red:#cf3a2c;--green:#17805a;--amber:#e0a23a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:400 20px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+section{min-height:100vh;scroll-snap-align:start;display:grid;align-content:center;gap:22px;padding:6vh max(6vw,24px);position:relative;border-bottom:1px solid var(--line)}
+.k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2{margin:0;font-weight:600;letter-spacing:-.045em;line-height:1}h1{font-size:clamp(46px,8vw,120px)}h2{font-size:clamp(34px,5.4vw,76px)}
+.it{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+p{margin:0;max-width:60ch;color:var(--muted);font-size:clamp(17px,1.7vw,24px)}
+.big{font-size:clamp(90px,18vw,260px);font-weight:300;letter-spacing:-.07em;line-height:.85;color:var(--red)}.big small{font-size:.28em;color:var(--muted);letter-spacing:-.02em}
+.flow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:clamp(15px,1.5vw,22px)}.flow b{padding:12px 18px;border:1px solid var(--ink);border-radius:99px;font-weight:600;background:#fff}.flow i{font-style:normal;color:var(--muted)}
+.light{display:inline-grid;gap:8px;padding:10px;background:var(--ink);border-radius:99px}.light i{width:22px;height:22px;border-radius:50%;background:#3a3d46}.light i:first-child{background:#ff4a3a;box-shadow:0 0 18px 4px rgba(255,74,58,.7)}
+table{border-collapse:collapse;font-size:clamp(15px,1.6vw,22px)}td,th{border-bottom:1px solid var(--line);padding:10px 22px 10px 0;text-align:left}th{color:var(--muted);font-weight:600;font-size:.7em;letter-spacing:.1em;text-transform:uppercase}
+.row{display:flex;gap:6vw;flex-wrap:wrap;align-items:flex-end}a{color:var(--accent)}code{font:.8em ui-monospace,Menlo,monospace;background:#fff;padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.nav{position:fixed;right:20px;bottom:18px;font-size:13px;color:var(--muted)}
+@media print{section{min-height:auto;page-break-after:always}}
+</style></head><body><div class="deck" id="d">
+
+<section><div class="k">AI Hackathon 2026 · Актау · Кейс 1</div><h1>Проверьте <span class="it">ЖК</span><br>до первой оплаты</h1><p>Живая демонстрация: <a href="https://adal-baspana-zerolatency.netlify.app">adal-baspana-zerolatency.netlify.app</a>. Вставляем реальный пост, получаем светофор и цитаты.</p></section>
+
+<section><div class="k">Проблема</div><h2>13 ЖК без разрешения, а реклама висит <span class="it">в соцсетях</span></h2><p>Управление строительства Мангистауской области назвало 13 объектов (02.09.2026). Акимат Актау ловит рекламу вручную. Житель этого не видит: платит бронь и «рассрочку напрямую», которые закон не защищает (ст. 7).</p></section>
+
+<section><div class="k">Что делает сервис</div><h2>Текст объявления → <span class="it">решение с цитатами</span></h2><div class="flow"><b>текст ru · kk</b><i>→</i><b>ЖК</b><i>→</i><b>реестр на дату</b><i>→</i><b>схемы оплаты</b><i>→</i><b>светофор</b><span class="light"><i></i><i></i><i></i></span></div><p>Каждая цитата дословно есть в тексте и подсвечена прямо в объявлении. Неизвестный ЖК не объявляется безопасным.</p></section>
+
+<section><div class="k">Архитектура</div><h2>Модель предлагает, <span class="it">код решает</span></h2><div class="flow"><b>KazLLM</b><i>предлагает</i><b>2 проверки цитаты</b><i>→</i><b>лестница риска (чистая функция)</b></div><p>Правила и реестр дают вердикт без модели: 0 ₸ за 1 000 объявлений, 60 тестов, ноль зависимостей. Модель отвечает на вопросы только по найденным фрагментам, и код проверяет каждое предложение.</p></section>
+
+<section><div class="k">Чего нет у других</div><h2>Реклама против <span class="it">закона</span></h2><div class="row"><div class="big">0<small> / 42</small></div><p>публикаций застройщиков в Instagram содержат номер и дату разрешения, которые требует ст. 23 Закона № 486-V. Считается автоматически по всей ленте, у каждой записи ссылка на пост и цитаты.</p></div></section>
+
+<section><div class="k">Акт выявления</div><h2>Хеш в <span class="it">блокчейне Solana</span></h2><div class="flow"><b>пост</b><i>→</i><b>SHA-256</b><i>→</i><b>акт для прокуратуры</b><i>→</i><b>Memo в Solana</b></div><p>Посты удаляют. У нас остаётся датированная проверяемая копия, а время записи не контролирует даже оператор. Транзакция подтверждена в сети: <a href="https://explorer.solana.com/tx/5pLtUKzLdHr2aPXALZonBA1hM5GRfLobPBr5jt9rmq17dRWmRVZYTtsUouhP3KD8VBwBECqD2Z7TKLYamfvwQXYt?cluster=devnet">explorer</a>. Журнал действий специалиста ведётся хеш-цепочкой.</p></section>
+
+<section><div class="k">Честные метрики</div><h2>Два набора, <span class="it">без приукрашивания</span></h2><table><tr><th></th><th>28 текстов</th><th>55 постов радара</th><th>ключевые слова</th></tr><tr><td>точность сопоставления</td><td>0,964</td><td>0,982</td><td>0,04 / 0,06</td></tr><tr><td>FPR(red)</td><td>0,000</td><td>0,000</td><td>0,136 / 0,048</td></tr><tr><td>macro-F1 по признакам</td><td>0,933</td><td>0,933</td><td>0,400</td></tr></table><p>Разметчик не человек, правила писались по первому набору: это отмечено в README.</p></section>
+
+<section><div class="k">Масштаб и план</div><h2>Реестр ведёт <span class="it">специалист</span>, сервис помогает</h2><p>Очередь «жители искали, а в реестре нет», регламент обновления, временные записи с valid_from/valid_to. Дальше: Telegram-бот, распознавание текста на картинках, другие регионы. Команда ZeroLatency: София Ахметова, Актау.</p></section>
+
+</div><div class="nav">↑ ↓ / пробел</div>
+<script>addEventListener("keydown",e=>{const d=document.getElementById("d"),h=innerHeight;if(["ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();d.scrollBy({top:h,behavior:"smooth"})}if(["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();d.scrollBy({top:-h,behavior:"smooth"})}})</script>
+</body></html>

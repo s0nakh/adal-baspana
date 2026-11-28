@@ -1,6 +1,6 @@
 <div align="center">
 
-![Adal Baspana](docs/banner.svg)
+![Adal Baspana](docs/banner.en.svg)
 
 # Adal Baspana · a dossier on every Aktau residential complex
 
@@ -8,12 +8,13 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 </div>
 
-> **AI Hackathon 2026 · Aktau · Case 1 “Checking a residential complex before purchase”** (solo, team **zerolatency**). Customer: the State Institution “Department of Construction, Architecture and Urban Planning of Mangystau Region”. The customer has no data, so the registry, texts and sources were collected from open sources; no synthetic data.
+> **AI Hackathon 2026 · Aktau · Case 1 “Checking a residential complex before purchase”** (solo, team **ZeroLatency**). Customer: the State Institution “Department of Construction, Architecture and Urban Planning of Mangystau Region”. The customer has no data, so the registry, texts and sources were collected from open sources; no synthetic data.
 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-56%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-61%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+[![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)![VIDEO](https://img.shields.io/badge/VIDEO%20DEMO-2%3A04%20%C2%B7%20SOON-cf3a2c?style=for-the-badge&logo=youtube&logoColor=white)![SLIDES](https://img.shields.io/badge/SLIDES-SOON-2430ff?style=for-the-badge&logo=googleslides&logoColor=white)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
 
@@ -23,146 +24,171 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 ---
 
+## 🎬 Demo
+
+[![Adal Baspana: checking an ad on a laptop and a phone](docs/preview.png)](https://adal-baspana-zerolatency.netlify.app)
+
+| | |
+|---|---|
+| 🌐 **Live site** | <https://adal-baspana-zerolatency.netlify.app> · specialist code `123` |
+| 🎥 **Video demo (2:04, voiced)** | _link coming here_ |
+| 📊 **Slides** | _link coming here_ |
+| 🔊 **Voice-over** | ElevenLabs, voice **Marusya G**; script: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
+
+The video was recorded automatically: the system WebKit plays the script [`tools/demo_script.js`](tools/demo_script.js) on the live site ([`tools/record_demo.swift`](tools/record_demo.swift)); the sound was added by [`tools/merge_av.swift`](tools/merge_av.swift).
+
+---
+
 ## 💡 Idea
 
-A buyer sends the **text of an advertisement**. The service:
-
-1. identifies the **complex** (Russian, Kazakh and Latin names, diacritics);
-2. checks it against the **permit registry** as of the ad date (every record has a source and a validity period);
-3. finds **payment schemes without protection**: booking, preliminary contract, direct instalments, share scheme;
-4. assigns a **risk** (red, yellow, green, “insufficient data”, “completed”) using the ladder from the brief;
-5. **explains the decision with quotes**: every quote is verbatim in the text, and code, not the model, decides.
-
-For the construction department specialist the same works on a stream: a radar reads open sources, ranks records, exports Excel and JSON and drafts a briefing.
+Input: the text of an advertisement (ru, kk or mixed). Output: the complex from the registry, a risk (red, yellow, green, “insufficient data”, “completed”), payment schemes without protection, the art. 23 check of the advertisement and the verbatim quotes everything rests on. For the construction department specialist the same works on a stream: a radar, a table with a source for every record, exports and an evidence act.
 
 | Indicator | Value |
 |---|---|
-| Aktau registry | **18** records, each with a source and a date |
-| Real texts (no synthetic data) | **28**, 89% Kazakh or mixed |
-| Radar feed | **76** records: 55 public Instagram posts, 21 Korter catalogue pages |
-| Complex matching: system vs keyword baseline | **0.964** vs 0.036 |
-| False reds FPR(red) | **0.000** vs 0.136 |
+| Registry / radar feed | **18** Aktau complexes with source and date / **76** records (55 Instagram posts, 21 Korter pages) |
+| Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
+| FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| Tests / external dependencies | **56** / **0** (standard library only) |
+| Code / tests / dependencies | 2,700 lines of core / **61** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
-| Task solved | 25 | Risk ladder and flag taxonomy from the brief: [`adal/risk.py`](adal/risk.py), Appendix A examples in [`tests/`](tests/); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page in RU and KK, specialist table with Excel and JSON |
-| Technical implementation | 25 | [Architecture](#-architecture); 2,200 lines of core, 56 tests, `Dockerfile`, `make predict`; `robots.txt` respected; the desk is behind an access code |
-| Use of AI | 20 | “The model proposes, code decides”: KazLLM as a second reader with two quote checks, weak spots measured; Claude Code as a development assistant |
-| Applicability and scale | 15 | Automates the social-media ad monitoring that the department and akimat do by hand; the registry and sources are replaceable for another region; the art. 23 x-ray finds ads without a permit across the whole feed |
-| Presentation | 15 | RU/KK site, trilingual README, diagrams, [SUBMISSION](SUBMISSION.md) |
+| Task solved | 25 | Risk ladder and flags from the brief: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page RU/KK, specialist table with Excel and JSON |
+| Technical implementation | 25 | [Architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); 61 tests, `Dockerfile`, `make predict`, a static build |
+| Use of AI | 20 | KazLLM (Alem Plus) in three roles under code control: [second reader, intent classifier, answers over a corpus](#-use-of-alem-plus); weak spots measured |
+| Applicability and scale | 15 | Automates manual social-media monitoring; a [registry maintenance procedure](#-the-registry-and-how-to-keep-it-current); an evidence act with a blockchain timestamp |
+| Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, README in three languages, [SUBMISSION](SUBMISSION.md) |
 
 ---
-
-## 🖥 Site
-
-Run `python3 -m adal.web` and open <http://127.0.0.1:8000>. Demo specialist code: `123`.
-
-| Screen | Contents |
-|---|---|
-| **Buyer: check** | ad text field on the left; on the right a risk traffic light, the ad with highlighted quotes, a complex card (developer, stage, sale basis, source link), questions for the seller and the art. 23 check. “Insert example” loads a real public post |
-| **Buyer: registry** | large counters by status (no permit, basis exists, sources disagree, completed or no data); complex cards with photos from open catalogues (a complex without a photo gets a gradient tile with a letter, never an invented picture); each card has a “Where the data comes from” section with date, basis and links |
-| **Buyer: what to know** | four topics (ways to sell, akimat permit, checking a developer, where to report) open the chat; answers are assembled by code from the law and official pages, with links |
-| **Specialist** | art. 23 summary, counters, a record table with priority, quote and an “Open source” button (Instagram post, catalogue page); a record from an uploaded file without a link says so; filters by priority, date and “no permit number”; Excel, JSON, briefing, scan, JSONL upload |
-| **Chat on the right** | for buyer and specialist; answers are copyable; specialist commands: Excel, briefing, what to check first, source conflicts, scan, a draft letter to the developer |
-
-Everything works in RU and KK; the switch is in the header.
-
----
-
-## ⚖️ Article 23 ad x-ray
-
-Beyond “is the complex on the list”, the service checks **the advertisement itself against the law**. Article 23 of Law of the Republic of Kazakhstan No. 486-V “On shared participation in housing construction” requires an advertisement of flats in a house under construction to state the number and date of the akimat permit (or of the guarantee contract) and data about the developer and the authorized company ([adilet.zan.kz](https://adilet.zan.kz/rus/docs/Z1600000486), read on 28 Nov 2026).
-
-[`adal/ad_law.py`](adal/ad_law.py) turns the three requirements into a text check: “found” with a verbatim quote, “number without date”, or “not found in the text”. Result across the whole feed, for the specialist:
-
-> **0 of 42** developer posts on Instagram contain a permit number and date; 2 name the developer.
-
-This is a reason to request documents, not proof of a violation: the details may be in the picture, and only the text is checked. Numbers are computed on the fly from the stored feed and change after every scan. Catalogue pages (Korter) are not checked: that is platform text, not a developer's ad.
-
----
-
-## 🧾 Evidence act: a log of proofs
-
-Posts get deleted once they draw attention. So for every feed record the service keeps the capture time, the link, verbatim quotes, the art. 23 result, the registry status and a **SHA-256 fingerprint** of the normalised text. The “Evidence act” button (on the desk and in a record card) builds a printable document with the law references and a manifest fingerprint: changing a single character is detectable, and a deleted post still has a dated, verifiable copy of its text. Public check: `POST /api/verify` tells whether such a text was captured. The document is a reference and needs review by a specialist and a lawyer ([`adal/act.py`](adal/act.py), `tests/test_act_qa.py`).
-
-## 💬 Answers to any question, no training needed
-
-The assistant was not fine-tuned and does not need to be: for a question the rules do not route, [`adal/qa.py`](adal/qa.py) retrieves passages from a corpus (summaries of art. 7, 12, 12-1, 18, 23, 41 of Law No. 486-V, the reference topics, a fact card per registry complex; BM25). With a KazLLM key the model phrases the answer **from the retrieved passages only**, and code checks that every sentence is supported by them; otherwise the passage itself is shown. A question outside the corpus gets an honest refusal. Without a key plain passage retrieval works. The question text goes to Alem Plus only when a key is set.
 
 ## 🏗 Architecture
 
-> **The language model proposes, code decides.** The model writes no facts: every statement is verified by a program, and answers are assembled by code from the registry, the feed, the law and the check results.
+> **The language model proposes, code decides.** The model writes no facts: every statement is verified by a program; answers are assembled by code from the registry, the feed, the law and the check results.
 
 ```mermaid
 flowchart LR
-    subgraph SRC[Open sources]
-      K[Korter<br/>complex catalogue]
-      T[Telegram<br/>Mangystau channel]
-      I[Instagram<br/>public posts]
+    subgraph IN[Sources]
+      K[Korter] & T[Mangystau Telegram channel] & I[Instagram: public posts]
     end
-    SRC -->|robots.txt · 1 req/s| P[Parse → text]
-    P --> CK[check]
-    REG[(Aktau registry<br/>source · date)] --> CK
-    CK --> AD[Art. 23<br/>ad x-ray]
-    CK --> FEED[(Feed<br/>priorities)]
-    AD --> FEED
-    FEED --> DESK[Specialist desk<br/>table · Excel · JSON · briefing]
-    FEED --> BOT[Assistant RU/KK]
-    REG --> PUB[Buyer check]
+    IN -->|robots.txt · 1 запрос/с| MON[monitor.py<br/>parse → feed record]
+    MON --> CK[pipeline.check]
+    REG[(registry.csv<br/>valid_from · valid_to · source_ref)] --> CK
+    CK --> FEED[(feed.json)]
+    FEED --> AD[ad_law.py<br/>art. 23] --> API
+    FEED --> ACT[act.py<br/>SHA-256] --> SOL[(Solana Memo)]
+    CK --> API[web.py · HTTP API]
+    QA[qa.py<br/>BM25 + KazLLM] --> API
+    API --> UI[web/index.html<br/>buyer · specialist · chat]
 ```
 
 ```mermaid
-flowchart LR
-    A[Text<br/>ru · kk · mixed] --> B[Complex matching]
-    A --> C[Payment schemes<br/>rules + KazLLM]
-    C --> D{Check 1<br/>quote verbatim<br/>in the text?}
-    D -->|no| X[Discard]
-    D -->|yes| E{Check 2<br/>quote has words<br/>of this very scheme?}
-    E -->|no| X
-    E -->|yes| F[Risk ladder]
-    B --> F
-    F --> G[Risk + evidence<br/>advice in ru and kk]
+sequenceDiagram
+    participant U as Buyer
+    participant W as web.py
+    participant C as chat.respond
+    participant P as pipeline.check
+    participant L as KazLLM
+    U->>W: POST /api/chat {message, lang, strict}
+    W->>C: respond()
+    C->>C: intent rules (ru/kk) → howto · lookup · check_text · list_public
+    alt ad text
+        C->>P: check(text)
+        P->>P: match_complex → extract (rules [+ LLM]) → 2 quote checks → assess (лестница)
+        P-->>C: risk · flags · evidence
+        C->>C: ad_law.check_ad, if the complex is not in the registry: callout + specialist queue
+    else question outside the rules
+        C->>C: qa.retrieve (BM25)
+        C->>L: passages + question (if a key is set)
+        L-->>C: answer → check: every sentence is supported by the passages
+    end
+    C-->>W: blocks (verdict · checklist · callout · sources · text)
+    W-->>U: JSON
 ```
 
-| Module | Purpose |
+### 1. Complex matching ([`adal/match.py`](adal/match.py))
+
+`compact()` normalisation: lower case, Kazakh letters folded to Russian ones (ә→а, қ→к, ң→н, ү→у…), diacritics stripped (NFKD), `q→k`, everything but letters and digits removed. A registry name (at least 4 characters) is searched as a substring of the normalised text. One hit gives `matched`; several give `insufficient_data` (ambiguous); none but with a marker such as “ЖК”, “ТҮК”, “тұрғын үй кешені”, “Residence”, “Towers”, “Plaza” gives `not_found`. A registry record applies only if `valid_from ≤ ad date < valid_to`; otherwise the basis counts as unknown.
+
+### 2. Payment schemes ([`adal/extract.py`](adal/extract.py))
+
+Regular-expression rules (ru/kk) yield the flags `early_booking`, `direct_installment`, `preliminary_contract`, `share_scheme`; the quote is the whole text line around the trigger. Optionally KazLLM (`--llm`) proposes flags with quotes, and every proposal passes **two checks**: (1) the quote is verbatim in the text, (2) the quote contains words of that very flag. Only what passes enters `evidence`.
+
+### 3. Risk ladder ([`adal/risk.py`](adal/risk.py))
+
+A pure function with no I/O. `scope` = `completed` / `pre_completion` / `unknown` from the registry stage.
+
+| Condition | Risk |
 |---|---|
-| [`adal/match.py`](adal/match.py) | complex matching: names in three scripts, diacritics, record validity dates |
-| [`adal/extract.py`](adal/extract.py) | payment schemes: rules + KazLLM, two checks on the model's answer |
-| [`adal/risk.py`](adal/risk.py) | risk ladder from the brief |
-| [`adal/ad_law.py`](adal/ad_law.py) | art. 23 ad x-ray |
-| [`adal/qa.py`](adal/qa.py), [`adal/act.py`](adal/act.py) | grounded answers to any question; evidence act with fingerprints |
-| [`adal/pipeline.py`](adal/pipeline.py) | `check()`: text in, brief-schema answer out, `evidence` with quotes and registry data |
-| [`adal/knowledge.py`](adal/knowledge.py) | reference answers of the assistant: every topic cites a law article and official pages |
-| [`adal/chat.py`](adal/chat.py) | assistant: intents, tools, RU/KK answers |
-| [`adal/monitor.py`](adal/monitor.py), [`adal/instagram.py`](adal/instagram.py) | radar: crawling open pages, priorities, feed; official Graph API with the operator's token |
-| [`adal/images.py`](adal/images.py) | complex photos from open catalogues (og:image), with the source named |
-| [`adal/reports.py`](adal/reports.py), [`adal/xlsx.py`](adal/xlsx.py) | Excel (own .xlsx writer), JSON, briefing |
-| [`adal/web.py`](adal/web.py), [`web/index.html`](web/index.html) | server and site |
+| complex not identified | `yellow` if `price_anomaly`, else `insufficient_data` |
+| house completed | `not_applicable` (`yellow` with an independent mismatch); payment schemes are dropped |
+| under construction, **no permit and a payment scheme** | **`red`** |
+| developer mismatch / price / no permit / problem house / under construction with a scheme | `yellow` |
+| basis is neither `permit` nor `guarantee`, or scope unknown | `insufficient_data` |
+| otherwise | `green` |
 
-### 🧭 Decisions and rationale
+Conflicting sources give “undetermined”, never a confident verdict.
 
-| Decision | Why | Evidence |
+### 4. Article 23 x-ray ([`adal/ad_law.py`](adal/ad_law.py))
+
+Article 23 of Law No. 486-V ([adilet.zan.kz](https://adilet.zan.kz/rus/docs/Z1600000486)) requires an advertisement of a house under construction to state the number and date of the akimat permit or guarantee contract, and data about the developer and the authorized company. For each of the three: `found` with a quote, `partial` (number without date) or `missing`. It applies to developers' own posts (Instagram, uploaded files) that offer flats; catalogue pages are not checked. Across the feed: **0 of 42** carry a number and date. Only the text is checked and the details may be in the picture: a reason to request documents, not proof of a violation.
+
+### 5. Answers to any question ([`adal/qa.py`](adal/qa.py))
+
+No training is needed: a question the rules did not route goes to retrieval over a corpus (summaries of art. 7, 12, 12-1, 18, 23, 41; reference topics; a card per complex). BM25 (`k1=1.4`, `b=0.75`, 5-character stems, threshold 2.0): outside the corpus nothing is retrieved and the answer is an honest refusal. With a key KazLLM phrases the answer **from the retrieved passages only**; `verified_answer()` accepts it only if for every sentence ≥70% of the content words occur in the passages. Otherwise the passage itself is shown. Without a key retrieval works.
+
+### 6. Radar ([`adal/monitor.py`](adal/monitor.py), [`adal/instagram.py`](adal/instagram.py))
+
+| Source | How we read it |
+|---|---|
+| Korter | public pages, `robots.txt`, 1 request/s: complex, developer, stage, instalments, photo |
+| Telegram channel of the Mangystau Public Communications Centre | `t.me/s/`: official messages |
+| Instagram | public posts found through a search index (27 with direct links, kept in `data/instagram_posts.json`); the official Graph API with the operator's token; a specialist pastes a link by hand. The site does not discover new posts by itself without an API token |
+| Krisha.kz, OLX, WhatsApp | ads are not read; from Krisha only photos of complex pages and article links |
+
+Record priority: `high` (red risk, or the object not found while selling under an unprotected scheme), `medium`, `low`, `info` (official messages).
+
+---
+
+## 🔌 API
+
+| Method and path | Access | Purpose |
 |---|---|---|
-| Rules compute risk, not the model | The law is formalizable; a model must not change the verdict | brief ladder, Appendix A tests |
-| Two quote checks instead of one | A verbatim quote does not prove a scheme | measured: precision 0.11 → 1.00 ([Verifiable by Construction](https://arxiv.org/abs/2609.15964), [Show Your Work](https://pmc.ncbi.nlm.nih.gov/articles/PMC13252682/)) |
-| Standard library only | The jury runs it with no installation | a 7-line `Dockerfile` |
-| Registry records with `valid_from`/`valid_to` | A 2025 ad cannot be judged by a 2026 record | test `listing_older_than_registry_record` |
-| Conflicting sources give “undetermined” | A warning beats a confident mistake (Akbosaga, TaRas) | `document_ref` field, warning on the site |
-| Assistant answers are assembled by code | A law or a link must not be invented | [`adal/knowledge.py`](adal/knowledge.py), sources on every answer |
-| Closed platforms are not read | Site terms and bot protection | OLX and Homsters disallow robots, WhatsApp is closed |
-| Exports for specialists only | Different audiences and rights | access code, in-memory token, 401 without a token |
+| `GET /` · `/api/registry` · `/api/gallery` · `/api/example` · `/api/health` | public | site, registry with photos, a real post as an example, health |
+| `POST /api/chat` `{message, lang, strict}` | public | assistant: blocks `verdict`, `checklist`, `callout`, `sources`, `text`, `list`, `table`, `actions`; `strict` pins the answer language |
+| `POST /api/check` `{text, date}` | public | plain brief-schema answer |
+| `POST /api/verify` `{text}` | public | SHA-256 of the text and whether it is in the evidence log |
+| `POST /api/auth` `{pin}` | public | specialist token (6 attempts per minute) |
+| `GET /api/audit` · `/api/dashboard` · `/api/scan/status` · `/api/export/xlsx` · `/api/export/json` · `/api/report` · `/api/act` | `X-Token` | feed, exports, briefing, evidence act |
+| `POST /api/scan` · `/api/upload` · `/api/anchor` | token | scan, JSONL upload, Solana timestamp |
+
+Check response ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (types `text`, `registry`, `lookup`), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
+
+Configuration (environment or `.env`): `KAZLLM_API_KEY` (or `ALEM_API_KEY`), `ALEM_URL`, `ALEM_MODEL`, `ADAL_CHAT_LLM=1` (the model detects intent), `ADAL_QA_LLM=0` (turn model answers off), `SPECIALIST_PIN`, `SOLANA_KEY_FILE`.
+
+---
+
+## 🧾 Evidence act and a Solana timestamp
+
+Posts get deleted once they draw attention. For every feed record the service keeps the link, the capture time, the quotes, the art. 23 result, the registry status and a **SHA-256 of the normalised text** (whitespace collapsed). [`adal/act.py`](adal/act.py) turns them into a printable “Evidence act” with the law references and a fingerprint of the whole act (SHA-256 over the sorted record hashes). A hash proves integrity but not time: the operator could have recomputed it.
+
+So the act's fingerprint can be **written to the Solana blockchain** ([`adal/solana.py`](adal/solana.py)): a Memo-program transaction with the text `adal:v1:<sha256>` (only the hash goes on chain, never the text). The block time is not controlled by the operator and anyone can check the record in [Solana Explorer](https://explorer.solana.com/). Dependency-free: Ed25519 in pure Python, checked against the RFC 8032 test vector; base58 and the transaction format are our own, 3 tests. The signing key stays local (`.solana/`, outside git). Devnet is free (test SOL from [faucet.solana.com](https://faucet.solana.com)); on mainnet a signature costs 5,000 lamports, a fraction of a cent. Limits: devnet ledgers may be reset, so real use needs mainnet; the static Netlify version has no key and the button answers 501. The document is a reference and needs review by a specialist and a lawyer.
+
+**Live example:** an act over the 12 high-priority records, fingerprint `5d038a85069147d0d0c125e1b5573c793007ca45c55492c3123c7dae0468215d`, written to devnet: [transaction](https://explorer.solana.com/tx/5pLtUKzLdHr2aPXALZonBA1hM5GRfLobPBr5jt9rmq17dRWmRVZYTtsUouhP3KD8VBwBECqD2Z7TKLYamfvwQXYt?cluster=devnet). The record was confirmed by reading it back from the chain (`solana.verify`).
+
+### Audit log
+
+Every specialist action (login, failed login, scan, upload and adding a post, exports, briefing, act, Solana write) and residents' queries about unknown complexes are written by [`adal/audit.py`](adal/audit.py): an entry holds only the action code and counters (no texts or phones) and carries the hash of the previous one, so deleting or editing any line breaks the chain and the interface shows “Chain intact”. The log is shown to the specialist at the bottom of the page in Russian and Kazakh.
+
 
 ---
 
 ## 📊 Metrics on validation
 
-**Sample:** 28 real texts (25 Kazakh or mixed), labels set by the author and checked against the registry. **Honest warning:** the rules were written on these same texts, so this is a training-set estimate; there is no independent validation (at least 50 ads). Metrics follow the brief's formulas: `python3 -m adal.evaluate` (result in [`docs/metrics.json`](docs/metrics.json)).
+**Sample:** 28 real texts (25 Kazakh or mixed), labels set by the author and checked against the registry. **Honest warning:** the rules were written on these same texts, so this is a training-set estimate; there is no independent validation by humans; a second set of 55 posts is described below. Formulas of the brief: `python3 -m adal.evaluate` ([`docs/metrics.json`](docs/metrics.json)).
 
-| Metric (brief formulas) | System | Keyword baseline | kk and mixed |
+| Metric | System | Keyword baseline | kk and mixed |
 |---|---|---|---|
 | Matching accuracy (`match_status` + `complex_id`) | **0.964** | 0.036 | 0.960 |
 | recall(red) | 1.000 | 1.000 | 1.000 |
@@ -170,80 +196,120 @@ flowchart LR
 | macro-F1 over flags (5 of 9 defined) | **0.933** | 0.400 | 0.933 |
 | Weighted risk F1: brief formula / defined classes | **0.833 / 1.000** | 0.267 | 0.833 / 1.000 |
 
-- **Baseline:** keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000) and give complex matching (0.04 → 0.96).
-- **Undefined:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` and the `green` level have no example in the data.
-- **Where the system errs:** text `AKT-R-002` names “Aktau Terrassa Townhouse town” without the words “ЖК” or “Residence”; the system returns `insufficient_data` instead of `not_found`. Names outside the registry are found by markers, not by a model.
-- **Role of the model:** the main mode works without a model (0 ₸ per 1,000 ads, no network). KazLLM (`--llm`) as a second reader had precision 0.11 on the 28 texts, 1.00 with the two checks but recall 0.22 ([experiment](docs/llm_experiment.json)), so it does not replace the rules. KazLLM cost per 1,000 ads is not calculated; the Llama 3.1 licence the model is based on must be checked separately.
+- **Baseline:** keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000).
+- **Undefined:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` and `green` have no example in the data.
+- **Where the system errs:** `AKT-R-002` names “Aktau Terrassa Townhouse town” without the words “ЖК” or “Residence”; it returns `insufficient_data` instead of `not_found`. Names outside the registry are found by markers.
+- **Speed and cost:** the main mode has no model: 28 texts in 0.13 s including interpreter start, 0 ₸ per 1,000 ads, no network. KazLLM cost per 1,000 ads is not calculated.
+### Second set: 55 radar posts ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl))
+
+Public Instagram posts collected by the radar after the rules were written. Labels were set by reading each text without seeing the system output ([`tools/make_heldout.py`](tools/make_heldout.py): which complex is named and which schemes the text offers; status, flags and risk are derived with the brief's ladder). `python3 tools/heldout_eval.py` → [`docs/metrics_heldout.json`](docs/metrics_heldout.json).
+
+| Metric | System | Baseline |
+|---|---|---|
+| Matching accuracy | **0.982** | 0.055 |
+| recall(red) / FPR(red) | 1.000 / **0.000** | 1.000 / 0.048 |
+| macro-F1 over flags (5 defined) | **0.933** | 0.400 |
+| Weighted risk F1 (brief formula) | **0.833** (1.000 over defined classes) | 0.310 |
+
+The only error: a post with no complex name but with the words “тұрғын үй кешені” is treated by the system as “complex not found” while the label says “complex not named”. **Honest caveat:** the annotator is Claude Code, the same assistant that wrote the rules, and the source is the same; the set shows there is no overfitting to the 28 texts but does not replace independent labelling by humans.
+
+- **The model as a reader:** on the 28 texts precision 0.11, with the two checks 1.00, recall 0.22 ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
 
 ---
 
-## 🗂 Data and sources
+## 🗂 The registry and how to keep it current
 
-| File | Contents |
+[`data/registry.csv`](data/registry.csv): `complex_id`, `name_variants` (`|`-separated), `address_or_plot`, `developer`, `developer_bin`, `construction_status`, `basis_status`, `valid_from`, `valid_to`, `source_ref` (links and notes), `document_ref` (basis; the marker “КОНФЛИКТ ИСТОЧНИКОВ”). The data come from open sources: messages of the [Mangystau Construction Department](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru), the [KZhK portal](https://homeportal.kz/), the Aktau akimat, catalogues. Findings: Akbosaga and TaRas, where the akimat and catalogues disagree (recorded as a conflict); Park Side (developer TOO “Keys Group” per [inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), no permit per the [akimat's message](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)); Terra Nova (registry: ABK Stroy, Homsters: Aruana Qurylys, marked “to verify”).
+
+**What a buyer sees when the complex is not in the registry.** The result “insufficient data” or “not found”, an amber callout “The complex is not in our registry. This does not mean it is safe”, a “What to ask the seller” checklist with links to the KZhK portal and the BIN search. The name (without the ad text and phones; digit runs are stripped) goes to the **specialist queue** (“Residents searched for, not in the registry”, with a counter), which is the main source of new records.
+
+**Proposed procedure for the customer** (in the hackathon the author maintains the registry; this is the hand-over to the department):
+
+| What | Proposal |
 |---|---|
-| [`data/registry.csv`](data/registry.csv) | 18 Aktau complexes: names, developer, address, stage, basis, dates, sources |
-| [`data/listings_val.jsonl`](data/listings_val.jsonl) | 28 real texts in the brief's format; phones and names replaced with `<phone>`, `<name>` |
-| [`data/predictions_val.jsonl`](data/predictions_val.jsonl), [`data/labels_proposed.jsonl`](data/labels_proposed.jsonl) | run output and proposed labels with quotes |
-| [`data/feed.json`](data/feed.json), [`data/images.json`](data/images.json) | radar feed and complex photos (produced by scanning) |
-| [`data/market_prices.csv`](data/market_prices.csv) | official average new-build prices of Aktau, 13 months |
+| Who | a responsible specialist of the construction department; the service never edits the registry itself |
+| How often | at least weekly and after every official message of the department, the akimat or an update of the KZhK portal |
+| How | work through the residents' queue and the conflicts; verify the object at the primary source; add a row (`source_ref`, `valid_from`); when a status changes **close the previous record with `valid_to` and add a new one**, never overwrite, so past ads are judged by the record valid on their date; run `python3 -m pytest -q`; rebuild the static version if needed |
+| Control | the site shows the registry date; if it is older than 30 days a warning appears; source conflicts are visible to the specialist |
 
-**Official sources** (opened and read on 28 Nov 2026): [Law No. 486-V](https://adilet.zan.kz/rus/docs/Z1600000486) (art. 7, 12, 12-1, 18, 23, 41); housing portal [homeportal.kz](https://homeportal.kz/) (section “Shared-construction objects”); BIN search at [stat.gov.kz](https://stat.gov.kz/ru/juridical/by/bin/); [Mangystau Construction Department](https://www.gov.kz/memleket/entities/mangystau-str?lang=ru) and its [list of complexes without a permit of 2 Sep 2026](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru); [Committee for Construction and Housing Affairs](https://www.gov.kz/memleket/entities/kds?lang=ru).
+Scanning extends the feed, not the registry: a deliberate split, so that automation never declares a complex safe.
 
-**Krisha.kz articles for buyers** (links only, no copied text; in Russian): [How to check a developer](https://krisha.kz/content/articles/2023/kak-proverit-zastroyshchika), [How to check a developer online](https://krisha.kz/content/news/2025/2025-kak-proverit-zastroyschika-onlayn), [How to buy safely from a developer in 2026](https://krisha.kz/content/articles/2026/2026-kak-bezopasno-kupit-kvartiru-u-zastroyschika-v-2026-godu), [Shared-participation contract: what it must contain](https://krisha.kz/content/articles/2025/2025-dogovor-dolevogo-uchastiya-chto-v-nem-dolzhno-byt). They appear on the site and in assistant answers as “read also”.
+---
 
-**Findings that were not in any ready data:** Akbosaga is listed as unfinished by the akimat while two catalogues say the house is delivered; TaRas: the akimat treats it as unfinished, Korter says “4 houses delivered”. ЖК Park Side: developer TOO “Keys Group” ([inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), 2 Oct 2026), no permit to attract buyers' money ([Aktau akimat, 13 Oct 2026](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)). Terra Nova: the registry says ABK Stroy, Homsters says Aruana Qurylys; marked “to verify”. Conflicts are recorded, not hidden.
+## 🔒 Security and threat model
 
-### 🛰 Radar
-
-| Source | How we read it |
+| Threat | Measure |
 |---|---|
-| **Korter** | public pages, `robots.txt`, 1 request/s: complex, developer, stage, instalments, photo |
-| **Telegram channel of the Mangystau Public Communications Centre** | `t.me/s/`: official messages about share-holders and complexes |
-| **Instagram** | public posts through a search index (27 with direct links), the official Graph API with the operator's token; a specialist pastes a link to a suspicious post |
-| Krisha.kz, OLX, WhatsApp | ads are not read; from Krisha we take only photos from complex pages that `robots.txt` allows, and article links |
+| Guessing the specialist code | 6 attempts per minute, `hmac.compare_digest`, in-memory token; the demo code `123` is replaced with `SPECIALIST_PIN` |
+| Key leakage | `.env` and `.solana/` stay out of git; the server logs no request bodies; the static build was checked to contain no `.env` values |
+| People's data | phones and names in texts are replaced; only a short name without digit runs enters the registry queue |
+| XSS | all output is escaped; ad text is inserted only through `esc()`/`annotate()` |
+| Robot misuse | `robots.txt`, 1 request/s, an honest `User-Agent`, closed platforms are not read |
+| Model hallucination | quotes are checked as substrings, corpus answers are supported by passages; code computes the risk |
+| False accusation | wording “a reason to check”; the act is marked as a reference needing a lawyer's review |
 
 ---
 
-## 🔒 Security and ethics
+## 🧪 Use of Alem Plus
 
-- **People's data:** phones, names and personal accounts are removed; links only to public company accounts.
-- **Robots:** `robots.txt` is respected, one request per second, an honest `User-Agent`.
-- **Access:** exports, the feed and scanning only with a token issued for the access code; attempts are rate-limited; 401 without a token.
-- **Secrets:** only in a local `.env` that is not in git; the server log writes no request bodies or keys.
-- **Wording:** absence from the registry or from the text is a reason to check, not an accusation; the draft letter requires a lawyer's review.
+The key gives access to one model: `kazllm` (checked with a `/v1/models` request); there are no embeddings, speech or vision models on the key. KazLLM works in three places: (1) a second reader of the text (`--llm`), (2) the chat intent classifier when the rules fail (`ADAL_CHAT_LLM=1`), (3) phrasing an answer from retrieved passages, on by default when a key exists. In every case code verifies the result. A question text goes to Alem Plus only when a key is set; the static version has no key and uses passage retrieval. The model is based on Llama 3.1: its licence terms must be checked separately.
 
 ---
 
-## 🚀 Run
+## 🚀 Run and deploy
 
 ```bash
 git clone <repo> && cd hack-13240e65-zerolatency
-python3 -m adal.web            # site http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN in .env)
-python3 -m adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl
-python3 -m pytest -q           # 56 passed
+python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
+python3 -m adal.predict --input data/listings_val.jsonl --output predictions_val.jsonl
+python3 -m pytest -q           # 61 passed
+python3 -m adal.evaluate       # brief-formula metrics
 python3 tools/check_links.py   # README link check
-make predict                   # the same in a clean Docker (INPUT=… OUTPUT=…)
+make predict                   # the same in a clean Docker
+python3 tools/build_static.py  # dist/ for a static host
 ```
 
-No dependencies and no key needed. The KazLLM key is only for `--llm` and the model evaluation; it lives in `.env` (`KAZLLM_API_KEY=...`).
+**Live version:** <https://adal-baspana-zerolatency.netlify.app>. Netlify serves only static files, so there the checker runs on a JavaScript port of the core ([`web/static_api.js`](web/static_api.js), data built by `python3 tools/build_static.py`). `node tools/parity_static.js` compares it with Python: 83 text checks, 83 art. 23 checks and 33 chat answers, 0 mismatches. The page weighs about 1 MB, with no WebAssembly and no third-party CDN. In this mode scanning and the Solana write are unavailable (they need a server and a key), corpus answers come without the model, and uploaded posts live until the tab closes. Demo specialist code: `123`.
+
+**Full version on a server** (with the model, scanning and the Solana write): [`Dockerfile.web`](Dockerfile.web) and [`render.yaml`](render.yaml) for Render or any Docker host; `python3 tools/build_space.py` packs it for Hugging Face Spaces (upload the contents of `build/space/` to a new Space with the Docker SDK). Secrets (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) go into the host settings, never the repository.
+
+```
+adal/        core: match · extract · risk · pipeline · ad_law · qa · knowledge · chat · act · solana · monitor · images · reports · xlsx · web · audit
+web/         index.html (site), static_api.js (JS port for static hosting)
+data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
+schemas/     listing.schema.json · prediction.schema.json
+tests/       61 tests: brief Appendix A, matching, schemas, chat, act, QA, art. 23, Ed25519 (RFC 8032)
+tools/       check_links.py · build_static.py
+```
 
 ## ⚠️ Limitations and plan
 
-- 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample. The Instagram feed behind a login is not read by robots (it would break the terms).
-- Photos exist for 10 of 18 complexes: the rest have none in open sources available to robots; a gradient tile stands in.
-- The art. 23 x-ray checks only the text; details inside a picture are not seen.
-- `price_anomaly` and `developer_mismatch` are implemented but switched off: no reliable per-district price medians and no BINs for most developers.
+- 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample.
+- Photos exist for 10 of 18 complexes; for the rest there is no image in open sources available to robots, so a drawn illustration stands in, not a photo of the building.
+- The art. 23 x-ray sees only text, not images.
+- `price_anomaly` and `developer_mismatch` are implemented but switched off: no reliable per-district medians and no BINs for most developers.
+- Instagram behind a login is not read by robots; without a Graph API token a specialist adds new posts with the “Add post” button (link and text).
 - The Kazakh template answers should be proofread by a native speaker.
-- **Plan:** a Telegram bot on the same tools, text recognition on images, per-district price medians, a daily radar run with a notice about new red records.
+- **Plan:** a Telegram bot on the same tools, text recognition on images, price medians, a daily radar run with a notice, registry editing from the specialist interface.
 
-## 🤖 AI and third-party components · 👥 Team
+## 🤖 AI and third-party components
 
 | Component | Role |
 |---|---|
 | **Claude Code** (Anthropic, Claude Sonnet 5.5) | AI development assistant: code, tests, finding and checking sources. Decisions and result review stay with the author |
-| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader of the text and chat intent classifier, off by default |
-| ECC plugin for Claude Code; Firecrawl (MCP) | development and data-collection tools, not part of the repository |
+| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader, intent classifier, corpus answers under code control |
+| Solana RPC and the Memo program | a public timestamp |
+| ECC plugin for Claude Code; Firecrawl (MCP); Netlify | development, data-collection and hosting tools, not part of the repository |
+| **ElevenLabs**, voice Marusya G | video demo voice-over |
 | Inter and Source Serif 4 fonts (Google Fonts, OFL) | site typography |
 | Python (stdlib), pytest | runtime and tests |
 
-Team **zerolatency**: a solo participant, Aktau. Keys live only in a local `.env`.
+## 👥 Team
+
+| | |
+|---|---|
+| **Team** | ZeroLatency |
+| **Captain and only participant** | Sophia Akhmetova |
+| **Format** | solo participant |
+| **City** | Aktau |
+| **Case** | 1 “Checking a residential complex before purchase” |

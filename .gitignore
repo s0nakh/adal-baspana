@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
+.solana/
+data/unknown_queue.json
+docs/README_preview.html
+dist/
+vendor/
+build/
+.DS_Store
+data/audit.jsonl
