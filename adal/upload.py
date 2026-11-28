@@ -1,11 +1,23 @@
 """Specialist upload: a JSONL file of listings becomes a table 'ads for review' (brief: summary from an uploaded JSONL)."""
 import json
+import re
 
 from adal.match import Complex
 from adal.pipeline import check, public_prediction
 
 MAX_LINES = 2000
+PLACEHOLDER = re.compile(r"<[a-z_]+>")
+TITLE_LEN = 90
 PRIORITY = {"red": "high", "yellow": "medium"}
+
+
+def _title(body: str, listing_id: str, name: str) -> str:
+    """Readable headline: the matched complex, otherwise the first line with anonymisation placeholders removed."""
+    first = next((PLACEHOLDER.sub("", line).strip(" -–—|•·") for line in body.splitlines() if PLACEHOLDER.sub("", line).strip(" -–—|•·")), "")
+    first = re.sub(r"\s+", " ", first)[:TITLE_LEN]
+    if name:
+        return f"{name} · {listing_id}"
+    return f"{first} · {listing_id}" if first else listing_id
 
 
 def parse_jsonl(text: str, registry: list[Complex], *, now: str) -> tuple[list[dict], list[str]]:
@@ -29,7 +41,8 @@ def parse_jsonl(text: str, registry: list[Complex], *, now: str) -> tuple[list[d
             prediction = public_prediction(check(body, listing_id=lid, published_at=row.get("published_at") or None, registry=registry))
         except ValueError:
             prediction = public_prediction(check(body, listing_id=lid, registry=registry))
-        items.append({"id": "u:" + lid, "kind": "upload", "source": "JSONL", "url": "", "title": (body.splitlines() or [""])[0][:110], "text": body,
+        matched = next((c.names[0] for c in registry if c.complex_id == prediction.get("complex_id")), "")
+        items.append({"id": "u:" + lid, "kind": "upload", "source": "JSONL", "url": "", "title": _title(body, lid, matched), "text": body,
                       "published_at": row.get("published_at"), "fetched_at": now, "prediction": prediction,
                       "priority": PRIORITY.get(prediction["risk"], "low")})
     return items, errors

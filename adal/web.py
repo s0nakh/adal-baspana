@@ -99,8 +99,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, INDEX.read_bytes(), "text/html; charset=utf-8")
         elif path == "/api/registry":
             photos = load_images()
-            self._json([{k: v for k, v in asdict(c).items() if k != "document_ref"} | {"conflict": "КОНФЛИКТ" in c.document_ref,
-                                                                                    "image": photos.get(c.complex_id, {}).get("image", "")} for c in REGISTRY])
+            self._json([asdict(c) | {"conflict": "КОНФЛИКТ" in c.document_ref, "image": photos.get(c.complex_id, {}).get("image", ""),
+                                     "image_page": photos.get(c.complex_id, {}).get("page", ""), "image_source": photos.get(c.complex_id, {}).get("source", "")}
+                        for c in REGISTRY])
         elif path == "/api/gallery":
             photos = load_images()
             shown = [{"title": c.names[0], "image": photos[c.complex_id]["image"], "url": photos[c.complex_id]["page"], "developer": c.developer}

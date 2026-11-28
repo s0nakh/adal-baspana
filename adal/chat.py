@@ -6,6 +6,7 @@ checker, so numbers, sources and quotes are always real.
 """
 import re
 
+from adal.knowledge import SOURCES, answer as knowledge_answer, topic_for
 from adal.llm import LlmConfig, LlmUnavailable, chat as llm_chat
 from adal.match import Complex, match_complex
 from adal.pipeline import check
@@ -13,7 +14,7 @@ from adal.reports import LABELS, briefing, catalog_candidates, problem_complexes
 from adal.risk import assess
 
 KAZAKH_LETTERS = re.compile(r"[әғқңөұүһі]", re.IGNORECASE)
-PUBLIC_INTENTS = ("lookup", "check_text", "howto", "list_public", "help")
+PUBLIC_INTENTS = ("lookup", "check_text", "list_public", "help")
 SPECIALIST_INTENTS = ("export_excel", "export_json", "briefing", "scan", "top", "conflicts", "stats", "letter", "complex_detail")
 PATTERNS = {
     "export_excel": r"excel|эксель|xlsx|выгруз|таблиц|кесте|жүкте|экспорт",
@@ -25,10 +26,9 @@ PATTERNS = {
     "letter": r"письм|запрос застройщ|уведомлен|проект письма|хат",
     "stats": r"сколько|статистик|цифр|қанша|санақ",
     "list_public": r"какие жк|список жк|жк без разрешени|қандай тк|тізім|перечень",
-    "howto": r"как проверить|что такое|какие документы|гарант|разрешени|қалай тексер|не деген|құжат|кепілдік|рұқсат",
     "help": r"привет|здравств|салем|сәлем|помощь|что умеешь|что ты умеешь|көмек|не істей аласың|команды",
 }
-ORDER = ("export_json", "export_excel", "briefing", "scan", "conflicts", "letter", "top", "stats", "list_public", "howto", "help")
+ORDER = ("export_json", "export_excel", "briefing", "scan", "conflicts", "letter", "top", "stats", "list_public")
 
 T = {
     "ru": {
@@ -36,7 +36,7 @@ T = {
         "hello_s": "Готов к работе. Могу выгрузить таблицу, составить брифинг, показать приоритеты, запустить сканирование или разобрать любой ЖК.",
         "need_login": "Выгрузки и отчёты доступны специалистам. Войдите по коду доступа.",
         "unknown": "Не понял запрос. Назовите ЖК, вставьте текст объявления или спросите, как проверить застройщика.",
-        "not_in_registry": "Этого ЖК нет в нашем реестре. Это не значит, что он безопасен: проверьте его на homeportal.kz (реестр объектов долевого строительства).",
+        "not_in_registry": "Этого ЖК нет в нашем реестре. Это не значит, что он безопасен: проверьте его на портале КЖК, раздел «Объекты долевого строительства».",
         "safe_q": "Безопасно ли покупать",
         "stage": "Стадия", "basis": "Основание продажи", "dev": "Застройщик", "bin": "БИН", "addr": "Адрес", "asof": "Статус по источнику от", "source": "Источник",
         "conflict": "Источники расходятся: статус ЖК требует проверки.",
@@ -48,8 +48,8 @@ T = {
         "howto": ["Законных способов привлекать деньги дольщиков три: гарантия Единого оператора (КЖК), решение банка второго уровня плюс разрешение акимата, либо готовый каркас дома плюс разрешение акимата.",
                   "Бронь, предварительный договор, инвестиционное соглашение и «рассрочка напрямую» до ввода дома законной защиты не дают.",
                   "Проверить объект можно на homeportal.kz (реестр объектов долевого строительства) или в eGov mobile."],
-        "list_public": "ЖК Актау, по которым в нашем реестре нет подтверждённого основания продажи (официальный список от 02.09.2026 и каталоги):",
-        "list_note": "Это справочная информация. Перед сделкой проверьте объект на homeportal.kz.",
+        "list_public": "В нашем реестре {n} ЖК Актау без подтверждённого разрешения или гарантии (по официальному списку Управления от 02.09.2026 и открытым каталогам):",
+        "list_note": "Это справочная информация, она может устареть. Перед сделкой проверьте объект на портале КЖК.",
         "text_hint": "Вставьте текст объявления целиком, и я найду ЖК, схемы оплаты и приведу цитаты.",
         "scan_started": "Запустил сканирование открытых источников. Через минуту обновлю данные: спросите «приоритеты» или «брифинг».",
         "scan_busy": "Сканирование уже идёт. Подождите несколько секунд.",
@@ -70,7 +70,7 @@ T = {
         "hello_s": "Жұмысқа дайынмын. Кестені жүктей аламын, брифинг жасай аламын, басымдықтарды көрсете аламын, сканерлеуді іске қоса аламын немесе кез келген ТК-ны талдай аламын.",
         "need_login": "Жүктеулер мен есептер мамандарға қолжетімді. Қол жеткізу коды арқылы кіріңіз.",
         "unknown": "Сұрауды түсінбедім. ТК атауын жазыңыз, хабарландыру мәтінін қойыңыз немесе құрылысшыны қалай тексеру керегін сұраңыз.",
-        "not_in_registry": "Бұл ТК біздің реестрде жоқ. Бұл оның қауіпсіз екенін білдірмейді: homeportal.kz сайтында (үлестік құрылыс нысандарының реестрі) тексеріңіз.",
+        "not_in_registry": "Бұл ТК біздің реестрде жоқ. Бұл оның қауіпсіз екенін білдірмейді: ТҮК порталында, «Үлестік құрылыс объектілері» бөлімінде тексеріңіз.",
         "safe_q": "Сатып алу қауіпсіз бе",
         "stage": "Кезең", "basis": "Сату негіздемесі", "dev": "Құрылысшы", "bin": "БСН", "addr": "Мекенжай", "asof": "Дереккөз күні бойынша мәртебе", "source": "Дереккөз",
         "conflict": "Дереккөздер сәйкес келмейді: ТК мәртебесін тексеру керек.",
@@ -82,8 +82,8 @@ T = {
         "howto": ["Үлескерлердің ақшасын тартудың заңды жолы үшеу: Бірыңғай оператордың (ТҮК) кепілдігі, екінші деңгейдегі банктің шешімі мен әкімдік рұқсаты, не үйдің дайын каркасы мен әкімдік рұқсаты.",
                   "Бронь, алдын ала шарт, инвестициялық келісім және «құрылысшыдан тікелей бөліп төлеу» үй пайдалануға берілгенге дейін заңды қорғау бермейді.",
                   "Нысанды homeportal.kz сайтында (үлестік құрылыс нысандарының реестрі) немесе eGov mobile-да тексеруге болады."],
-        "list_public": "Біздің реестрде сату негіздемесі расталмаған Ақтау ТК (ресми тізім 02.09.2026 және каталогтар):",
-        "list_note": "Бұл анықтамалық ақпарат. Мәміле алдында нысанды homeportal.kz сайтында тексеріңіз.",
+        "list_public": "Біздің реестрде рұқсаты немесе кепілдігі расталмаған {n} Ақтау ТК (Басқармының 02.09.2026 ресми тізімі және ашық каталогтар бойынша):",
+        "list_note": "Бұл анықтамалық ақпарат, ол ескіруі мүмкін. Мәміле алдында нысанды ТҮК порталында тексеріңіз.",
         "text_hint": "Хабарландыру мәтінін толық қойыңыз, мен ТК-ны, төлем схемаларын тауып, дәйексөз келтіремін.",
         "scan_started": "Ашық дереккөздерді сканерлеуді іске қостым. Бір минуттан кейін деректерді жаңартамын: «басымдықтар» немесе «брифинг» деп сұраңыз.",
         "scan_busy": "Сканерлеу жүріп жатыр. Бірнеше секунд күтіңіз.",
@@ -110,10 +110,11 @@ def classify(message: str, *, specialist: bool) -> str | None:
     text = message.lower()
     for intent in ORDER:
         if re.search(PATTERNS[intent], text):
-            if intent in SPECIALIST_INTENTS and not specialist and intent not in ("howto", "list_public", "help"):
-                return intent  # handled with a login hint
-            return intent
-    return None
+            return intent  # specialist intents without a login are answered with a hint in respond()
+    topic = topic_for(text)
+    if topic:
+        return "howto:" + topic
+    return "help" if re.search(PATTERNS["help"], text) else None
 
 
 def _llm_intent(message: str, config: LlmConfig | None, allowed: tuple[str, ...]) -> str | None:
@@ -174,9 +175,9 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
 
     if long_text and intent not in ("export_excel", "export_json", "briefing"):
         intent = "check_text"
-    elif mention.complex and intent in (None, "howto", "stats", "list_public"):
+    elif mention.complex and intent in (None, "stats", "howto:ways"):
         intent = "complex_detail" if specialist else "lookup"
-    elif mention.status == "not_found" and intent in (None, "howto", "stats", "list_public"):
+    elif mention.status == "not_found" and intent in (None, "stats"):
         intent = "lookup"
     elif intent is None:
         allowed = PUBLIC_INTENTS + (SPECIALIST_INTENTS if specialist else ())
@@ -197,6 +198,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
             blocks.append({"type": "text", "text": t["ask"]})
     elif intent == "lookup" or (intent == "complex_detail" and not mention.complex):
         blocks.append({"type": "text", "text": t["not_in_registry"] if text else t["unknown"]})
+        blocks.append({"type": "sources", "items": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "law")]})
     elif intent == "check_text":
         pred = check(text, registry=registry, llm=None)
         lab = LABELS[lang]
@@ -208,11 +210,16 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
                        "flags": [lab["flag"].get(f, f) for f in pred["flags"]], "quotes": quotes, "text": pred["advice_kk" if lang == "kk" else "advice_ru"],
                        "note": t["conflict"] if item and "КОНФЛИКТ" in item.document_ref else "",
                        "link": {"label": t["source"], "url": _first_url(item.source_ref)} if item else None})
-    elif intent == "howto":
-        blocks.append({"type": "list", "items": t["howto"]})
+    elif intent.startswith("howto:"):
+        data = knowledge_answer(intent.split(":", 1)[1], lang)
+        blocks += [{"type": "heading", "text": data["title"]}] + [{"type": "text", "text": para} for para in data["paras"]]
+        blocks.append({"type": "sources", "items": data["sources"]})
     elif intent == "list_public":
-        names = [r["name"] for r in problem_complexes(registry, feed)]
-        blocks += [{"type": "text", "text": t["list_public"]}, {"type": "list", "items": names}, {"type": "text", "text": t["list_note"]}]
+        rows = problem_complexes(registry, feed)
+        unknown = "—"
+        lines = [f"{r['name']} · {r['developer'] if r['developer'] != 'unknown' else unknown}" + (f" · {r['address']}" if r["address"] != "unknown" else "") for r in rows]
+        blocks += [{"type": "text", "text": t["list_public"].format(n=len(rows))}, {"type": "list", "items": lines}, {"type": "text", "text": t["list_note"]},
+                   {"type": "sources", "items": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("list", "homeportal")]}]
     elif intent in ("export_excel", "export_json", "briefing"):
         links = []
         if intent in ("export_excel", "briefing"):

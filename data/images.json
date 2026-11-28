@@ -40,5 +40,23 @@
   "page": "https://korter.kz/жк-samal-park-актау",
   "source": "Korter",
   "checked_at": "2026-11-28T12:30:45+00:00"
+ },
+ "AKT-CENTRIUM": {
+  "image": "https://centrium.kz/wp-content/uploads/2023/07/Centrium-open-graph.png",
+  "page": "https://centrium.kz/",
+  "source": "Сайт застройщика",
+  "checked_at": "2026-11-28T13:19:41+00:00"
+ },
+ "AKT-NOYA": {
+  "image": "https://krisha-photos.kcdn.online/03/c4de9497b9e1a0b21c5632a687a6632944f25e/photo-750x470.png",
+  "page": "https://m.krisha.kz/complex/show/aktau/noya/",
+  "source": "Krisha",
+  "checked_at": "2026-11-28T13:21:27+00:00"
+ },
+ "AKT-ESG-PLAZA": {
+  "image": "https://krisha-photos.kcdn.online/00/1ff490267dce1d7992c69dd87747a6c9cd02b9/photo-750x470.jpg",
+  "page": "https://m.krisha.kz/complex/show/aktau/esgplaza/",
+  "source": "Krisha",
+  "checked_at": "2026-11-28T13:21:27+00:00"
  }
 }
