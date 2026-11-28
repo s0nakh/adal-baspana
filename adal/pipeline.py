@@ -99,3 +99,7 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
         "_engine": engine,
         "_evidence_problems": problems,
     }
+
+
+def public_prediction(prediction: dict) -> dict:
+    return {k: v for k, v in prediction.items() if not k.startswith("_")}

@@ -1,0 +1,2142 @@
+{
+ "scanned_at": "2026-11-28T11:46:36+00:00",
+ "sources": {
+  "catalog": 21,
+  "tg_posts": 191
+ },
+ "items": [
+  {
+   "id": "s:AKT-R-017",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/alan.development/",
+   "title": "CENTRIUM — Ақтау орталығындағы бизнес-класс",
+   "text": "CENTRIUM — Ақтау орталығындағы бизнес-класс\n\n1, 2 немесе 3 бөлмелі пәтерлер\nБастапқы жарна — 30%-дан\nПайызсыз, артық төлемсіз бөліп төлеу\n\nCENTRIUM — жай пәтер емес, жайлы өмірге арналған кеңістік.\n\nЖоспарлар мен баға үшін Direct-ке жазыңыз!\n\n—\n\nCENTRIUM — бизнес-класс в центре Актау\n\n1-, 2- и 3-комнатные квартиры\n\n[текст на изображении] Первоначальный взнос от 30%",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@alan.development",
+   "prediction": {
+    "listing_id": "AKT-R-017",
+    "complex_id": "AKT-CENTRIUM",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "deposit",
+    "flags": [
+     "direct_installment",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Бастапқы жарна — 30%-дан"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-CENTRIUM",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-CENTRIUM",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Centrium'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "s:AKT-R-022",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/abzal_stroy_group/",
+   "title": "Енді ЖК NŌYA-дан пәтер алу бұрынғыдан да қолжетімді.",
+   "text": "Енді ЖК NŌYA-дан пәтер алу бұрынғыдан да қолжетімді.\n\nБастапқы жарна - небәрі 15% 😳\nАл пәтерді 1 400 000 тг-ден бастап ала аласыз.\n\nЕгер “кейін аламын” деп жүрсеңіз, бәлкім дәл қазір бастайтын уақыт келген шығар.\n\n📍 ЖК NŌYA\n— комфорт класс\n— заманауи архитектура\n— ыңғайлы локация\n— болашаққа инвестиция\n\n[текст на изображении] Первоначальный взнос от 15% г. Актау, 42 мкр, рядом с Президентским парком",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@abzal_stroy_group",
+   "prediction": {
+    "listing_id": "AKT-R-022",
+    "complex_id": "AKT-NOYA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "deposit",
+    "flags": [
+     "direct_installment",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Бастапқы жарна - небәрі 15% 😳"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-NOYA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-NOYA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Noya'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-sk-towers-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-sk-towers-актау",
+   "title": "ЖК SK Towers",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/37833.jpg",
+   "developer": "Sk Stroy",
+   "address": "мкрн 14-й, 14/1",
+   "built": 0,
+   "building": 2,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК SK Towers\nЗастройщик: Sk Stroy\nмкрн 14-й, 14/1\nДомов строится: 2, сдано: 0\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖК SK Towers в Актау – расположенная на берегу Каспийского моря стильная новостройка с престижными квартирами современной планировки. Преимущества элитная недвижимость; в шаговой доступности школа и детский сад; удобная транспортная развязка; современная архитектура;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-sk-towers-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": "AKT-SK-TOWERS",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-SK-TOWERS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-SK-TOWERS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'SK Towers'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "s:AKT-R-016",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/esg.develop/",
+   "title": "Неліктен “ESG Plaza” тұрғындар мен инвесторлар арасында жоғары сұранысқа ие екенін білу үшін каруселді соңына ",
+   "text": "Неліктен “ESG Plaza” тұрғындар мен инвесторлар арасында жоғары сұранысқа ие екенін білу үшін каруселді соңына дейін қарап шығыңыз.\n\nПәтерлердің 80%-ы сатылып кетті — бизнес-класс тұрғын үй кешенінің ерекше ететін артықшылықтарымен танысыңыз.\n\n📲 Толық ақпарат пен брондау үшін: <phone>\n\n📍 Сату бөлімі: 19А ш/а, Әбіш Кекілбайұлы мұражайының қасында\n\n——\nЛистайте карусель до конца, чтобы узнать, почему \"ESG Plaza\" выбирают для жизни и…",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@esg.develop",
+   "prediction": {
+    "listing_id": "AKT-R-016",
+    "complex_id": "AKT-ESG-PLAZA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "early_booking",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "early_booking",
+      "type": "text",
+      "quote": "📲 Толық ақпарат пен брондау үшін: <phone>"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ESG-PLAZA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ESG-PLAZA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'ESG Plaza'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "s:AKT-R-013",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/7hills_aktau/",
+   "title": "🌊 AQTAS HILLS — арманыңыздағы үйге бір қадам жақындаңыз!",
+   "text": "🌊 AQTAS HILLS — арманыңыздағы үйге бір қадам жақындаңыз!\n\nТеңіз жағасындағы жайлы өмір енді бұрынғыдан да қолжетімді.\n\n✨ 30% алғашқы жарна\n✨ 18 айға дейін пайызсыз бөліп төлеу\n✨ 20%-ға дейін жеңілдік\n\nНемесе:\n\n✅ 15% алғашқы жарна\n✅ 24 айға дейін пайызсыз бөліп төлеу\n✅ 7% жеңілдік",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@7hills_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-013",
+    "complex_id": "AKT-AQTAS-HILLS",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "✨ 18 айға дейін пайызсыз бөліп төлеу"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AQTAS-HILLS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AQTAS-HILLS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Aqtas Hills'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "s:AKT-R-021",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/kazelitstroi_aktau/",
+   "title": "🍂 Күз — жаңа баспана туралы ойланатын тамаша уақыт!",
+   "text": "🍂 Күз — жаңа баспана туралы ойланатын тамаша уақыт!\n\n🏡 BATYS PARK тұрғын үй кешені — 41-шағынауданда!\n\nСіз бен отбасыңызға арналған заманауи әрі жайлы тұрғын үй.\n\nНеліктен BATYS PARK?\n\n✨ Заманауи сәулет\n🌳 Абаттандырылған аула\n📍 Қолайлы орналасу\n\nЕң бастысы — пәтер сатып алудың тиімді шарттары:\n\n[текст на изображении] ЖК БАТЫС ПАРК в 41 микрорайоне РАССРОЧКА ДО 2 ЛЕТ ПЕРВОНАЧАЛЬНЫЙ ВЗНОС ОТ 3 МЛН ТГ",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@kazelitstroi_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-021",
+    "complex_id": "AKT-BATYS-PARK",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "deposit",
+    "flags": [
+     "direct_installment",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "[текст на изображении] ЖК БАТЫС ПАРК в 41 микрорайоне РАССРОЧКА ДО 2 ЛЕТ ПЕРВОНАЧАЛЬНЫЙ ВЗНОС ОТ 3 МЛН ТГ"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-BATYS-PARK",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-BATYS-PARK",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Batys Park'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "s:AKT-R-001",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/ess_aqtau/",
+   "title": "😍 «Rich House» ТҮК",
+   "text": "😍 «Rich House» ТҮК\n\nСатылымда санаулы пәтерлер!\n\n📲 <phone>\n📍Сату бөлімі: Нұр-Плаза БО, 10каб.\n\n#пәтерақтау #ипотека #рассрочкаактау…",
+   "published_at": "2026-10-01",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@ess_aqtau",
+   "prediction": {
+    "listing_id": "AKT-R-001",
+    "complex_id": "AKT-RICH-HOUSE",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "no_permit"
+    ],
+    "risk": "red",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "#пәтерақтау #ипотека #рассрочкаактау…"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-RICH-HOUSE",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-RICH-HOUSE",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Rich House'"
+     }
+    ],
+    "advice_ru": "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
+    "advice_kk": "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз."
+   },
+   "priority": "high"
+  },
+  {
+   "id": "s:AKT-R-014",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "",
+   "title": "19а микрорайон",
+   "text": "19а микрорайон\nЖК ESG PLAZA😍🔥\nСенің арманыңдағы пәтер!\nБизнес санатындағы тұрғын үй кешені🔥\nESG Plaza заманауи қала өмірінің қарқынын сезініп, өзіңізге жайлы мекен қалыптастыруға мүмкіндік беретін тұрғын үй кешені.\n\nСатылымда 3-4 бөлмелі пәтерлер!\nБағасы:\nЗастройщикте:380мың за м2\nБізде:300.000 за м2\nҚолма қол төлем",
+   "published_at": "2026-11-24",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "",
+   "prediction": {
+    "listing_id": "AKT-R-014",
+    "complex_id": "AKT-ESG-PLAZA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "full",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ESG-PLAZA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ESG-PLAZA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'ESG Plaza'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-018",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "",
+   "title": "<handle>",
+   "text": "<handle>\n\n[текст на изображении] ЖК Yrys Евро 3-х комн 72 кВ м 6/9 этаж 35.900.000🔥",
+   "published_at": "2026-10-10",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "",
+   "prediction": {
+    "listing_id": "AKT-R-018",
+    "complex_id": "AKT-YRYS",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-YRYS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-YRYS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Yrys'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-028",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/aruana.qurylys/",
+   "title": "<handle>",
+   "text": "<handle>\n\nABK Stroy құрылыс компаниясы.\nБүгін сіздерге 39-шағынауданда салынып жатқан, бизнес санатындағы 7 қабатты “Terra Nova” тұрғын үй кешенін ұсынады.🔥🔥🔥🔥🔥\n\nТұрғын үй кешенінің ерекшеліктері:\n– Бизнес-класс деңгейіндегі сапа\n– Кірпіштен салынған, 7 қабатты\n– Жоғары сапалы фасад материалдары\n– Дыбыссыз лифтер\n– Балаларға арналған ойын алаңдары\n– Ақылды құлыптар\n– Өтпелі кіреберістер\n– Дизайнерлік холлдар",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@aruana.qurylys",
+   "prediction": {
+    "listing_id": "AKT-R-028",
+    "complex_id": "AKT-TERRA-NOVA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TERRA-NOVA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TERRA-NOVA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Terra Nova'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-008",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "",
+   "title": "<phone>",
+   "text": "<phone>\n<phone>\n\n[текст на изображении] Жк Мунара 2 ком 74м2 8/8этаж Отопление келип тур 10🍋 Торг✅ Авто+доплата бар",
+   "published_at": "2026-10-31",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "",
+   "prediction": {
+    "listing_id": "AKT-R-008",
+    "complex_id": "AKT-MUNARA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-MUNARA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-MUNARA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Мұнара'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-024",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/abzal_stroy_group/",
+   "title": "SUPER SALE ЖК NŌYA-да тиімді бағадағы соңғы пәтерлер!",
+   "text": "SUPER SALE ЖК NŌYA-да тиімді бағадағы соңғы пәтерлер!\n\nЖК NŌYA-да 1 м² бағасы 250 000 ₸-ден бастап!\n\nКомфорт+ санатындағы тұрғын үй кешенінен тиімді бағамен пәтер алып, болашақ баспанаңызға бүгіннен бастап қадам жасаңыз.\n\nМаңыздысы - арнайы ұсыныс барлық пәтерге емес, саны шектеулі таңдаулы пәтерлерге ғана қолданылады. Қазір тиімді бағамен ұсынылған соңғы нұсқалар қалды!\n\nМүмкіндікті жіберіп алмаңыз. Өз пәтеріңізді дәл қазір таңдаңыз!",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@abzal_stroy_group",
+   "prediction": {
+    "listing_id": "AKT-R-024",
+    "complex_id": "AKT-NOYA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-NOYA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-NOYA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Noya'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-family-home-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-family-home-актау",
+   "title": "ЖК Family Home",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/28790.jpg",
+   "developer": "",
+   "address": "микрорайон 32в",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Family Home\nмикрорайон 32в\nДомов строится: 0, сдано: 0\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖК Family Home - новый уровень комфорт класса. Проект создан по современным стандартам качества застройки. Расположен в перспективном районе г. Актау, всего 10 минутах от центра города. Стильный фасад дома, дизайнерские холлы, продуманные планировки, учтено все для максимального комфорта и качества. Преимущества: Монолитный железобетонный дом Малоэтажный (5 этажей) с лифтом Потолки 3.10 м Собственная система отопления",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-family-home-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-versailles-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-versailles-актау",
+   "title": "ЖК Versailles",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/16178.jpg",
+   "developer": "ТОО Aktau Development Plaza",
+   "address": "мкрн 4а, 60",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Versailles\nЗастройщик: ТОО Aktau Development Plaza\nмкрн 4а, 60\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс Versailles – новостройка премиум-класса, расположенная на берегу Каспийского моря. Локация новостройки ЖК Versailles в Актау сооружается по адресу микрорайон 4А, 60 рядом с парком «Акбота» и в 370 метрах от яхт-клуба. Оживленная автотрасса проходит в 200 метрах от новостройки. В полукилометре находится пляж. Местная инфраструктура Поблизости есть спортивный комплекс «Каспий», кафе, ресторан и бар, магазин, строймаркет. В радиусе километра находится почта, банковские отделения, торговый центры «Атлант», «Маяк», «Казахстан», «Алатау» и «Радуга», филармония, множество разнообразных магазинов и супермаркетов, кофейни и пабы, центр восточной медицины, аптеки. В пятнадцати минутах х",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-versailles-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%B1%D0%B5%D1%80%D0%B5%D0%BA%D0%B5%D0%BB%D0%B8-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-берекели-актау",
+   "title": "ЖК Берекели",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/26461.jpg",
+   "developer": "ТОО Хайсар",
+   "address": "мкрн 29а, уч., 74",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Берекели\nЗастройщик: ТОО Хайсар\nмкрн 29а, уч., 74\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Берекели» – сочетает в себе экологичность, прочность, комфорт и небольшую стоимость обслуживания. ЖК Берекели – красивый дом с просторными квартирами. Преимущества ЖК хорошее расположение; удобная транспортная доступность; классические технологии; площадь территории застройки 1 га;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%B1%D0%B5%D1%80%D0%B5%D0%BA%D0%B5%D0%BB%D0%B8-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%B1%D0%BE%D0%B7%D0%B6%D1%8B%D1%80%D0%B0-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-бозжыра-актау",
+   "title": "ЖК Бозжыра",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/23595.jpg",
+   "developer": "Grand Stroy Group",
+   "address": "​16 мкрн, 15/15",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Бозжыра\nЗастройщик: Grand Stroy Group\n​16 мкрн, 15/15\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Бозжыра» – спроектированный в европейском стиле многоквартирный дом, строящиеся с применением передовых технологий. Где расположен Сооружение новостройки ведется по адресу 16 мкрн, 15/15. Отсюда всего 2,5 км до берега моря и около четырех километров до городского акимата. Комплекс находится в хорошо развитом районе, рядом проходит довольно оживленная автомагистраль. Инфраструктура Рядом с новостройкой имеется крупный торгово-развлекательный центр «Актау», заведения быстрого питания, различные кафе и рестораны, магазины, сетевые супермаркеты, общеобразовательная школа №16, ТЦ «Каспий», «Сити Центр» и Abdi. В радиусе полуторка километров Актауский технологический колледж сервис",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%B1%D0%BE%D0%B7%D0%B6%D1%8B%D1%80%D0%B0-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%BA%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BB-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-капитал-актау",
+   "title": "ЖК Капитал",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/25763.jpg",
+   "developer": "АА-Стройинжиниринг",
+   "address": "​11-й микрорайон, 58/1",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Капитал\nЗастройщик: АА-Стройинжиниринг\n​11-й микрорайон, 58/1\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Капитал» – многоквартирное здание, облик которого сочетает в себе современный и классический стили, а также традиционные мотивы Казахстана. Где находится ЖК «Капитал» в Актау расположен в 11-м микрорайоне всего в полутора километрах от берега моря. До городского акимата 2,5 км. В 120 метрах проходит оживленная дорога. Здесь отсутствуют крупные промышленные предприятия, поблизости имеются зеленые зоны. Транспортная доступность Практически рядом с ЖК находится остановка общественного транспорта – по проспекту Нурсултана Назарбаева пролегает несколько автобусных маршрутов.",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%BA%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BB-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-premier-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-premier-актау",
+   "title": "ЖК Премьер",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/26352.jpg",
+   "developer": "СМК Атамекен , Yupiter Stroy Service",
+   "address": "мкрн 14-й, 87",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Премьер\nЗастройщик: СМК Атамекен , Yupiter Stroy Service\nмкрн 14-й, 87\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖК Premier Tower — современная новостройка в центральном районе Актау. Благоустроенная территория, широкий спектр планировочных решений и выгодная локация в 4 минутах ходьбы от набережной привлекают внимание разных групп инвесторов. Локация жилого комплекса Место строительства ЖК Premier Tower находится в деловом центре Актау по адресу: 14 мкрн, 84. Вокруг новостройки сосредоточено множество активной инфраструктуры. Из квартир комплекса будет открываться живописный вид на Каспийское море. Внешняя инфраструктура В пешей доступности от жилого комплекса находится множество активной социальной, коммерческой и развлекательной инфраструктуры: учебные заведения: средние школы №1, №11, №15, детские ",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-premier-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-023",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/abzal_stroy_group/",
+   "title": "⏳ Акциялық бағамен пәтер саны шектеулі!",
+   "text": "⏳ Акциялық бағамен пәтер саны шектеулі!\nҰсыныс 30 қарашаға дейін ғана.\n\nNŌYA тұрғын үй кешенінде пәтерлердің бағасы 250 000 ₸/м²-ден басталады!\n\nСізді тиімді ұсыныстар күтеді:\n— Ыңғайлы төлем шарттары;\n— Comfort+ санатындағы заманауи тұрғын үй;\n— Жайлы жоспарлау және жабық аула.\n\nӨз пәтеріңізді тиімді бағамен алып үлгеріңіз!\n\n📲 Толық ақпарат алу үшін <phone> нөміріне хабарласыңыз.",
+   "published_at": "2026-11-06",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@abzal_stroy_group",
+   "prediction": {
+    "listing_id": "AKT-R-023",
+    "complex_id": "AKT-NOYA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "full",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-NOYA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-NOYA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Noya'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-027",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/aruana.qurylys/",
+   "title": "🏗 23 қараша | TERRA NOVA тұрғын үй кешенінің құрылыс барысы",
+   "text": "🏗 23 қараша | TERRA NOVA тұрғын үй кешенінің құрылыс барысы\nАқтау қаласы, 39-шағынауданда орналасқан TERRA NOVA бизнес-класс тұрғын үй кешенінің құрылыс жұмыстарынан кезекті бейнешолу!\nКүн сайын болашақ тұрғындарымыздың жайлы өміріне бір қадам жақындап келеміз. 🏡\n\nARUANA QYRYLYS — сенімді құрылыс, жарқын болашақ!\n\n📍 Сату бөлімі: 19А шағынауданнан, 26-үй\n🕐 Жұмыс уақыты: 10:00–18:00",
+   "published_at": "2026-11-23",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@aruana.qurylys",
+   "prediction": {
+    "listing_id": "AKT-R-027",
+    "complex_id": "AKT-TERRA-NOVA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TERRA-NOVA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TERRA-NOVA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Terra Nova'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-020",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/kazelitstroi_aktau/",
+   "title": "🏡 BATYS PARK — ваш новый дом в Актау",
+   "text": "🏡 BATYS PARK — ваш новый дом в Актау\n\nСовременный жилой комплекс, созданный для комфортной жизни вашей семьи. Здесь сочетаются современная архитектура, уютная территория, удобная локация и качество строительства.\n\n✨ Площадь квартиры — 48,5 м²\n💰 Стоимость — 8 780 000 ₸\n\nПочему ВАТЫС PARK?\n📍 Удобная локация\n🏢 Современная архитектура\n🌿 Комфортная среда\n🛡 Надёжный застройщик",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@kazelitstroi_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-020",
+    "complex_id": "AKT-BATYS-PARK",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-BATYS-PARK",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-BATYS-PARK",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Batys Park'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-015",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/pater_aktau/",
+   "title": "📍 19а ш/а ESG PLAZA ТҮК😍🔥",
+   "text": "📍 19а ш/а ESG PLAZA ТҮК😍🔥\nСатылымда 3-4 бөлмелі пәтерлер!\n\nСенің арманыңдағы пәтер!\nБизнес санатындағы тұрғын үй кешені🔥\nESG Plaza заманауи қала өмірінің қарқынын сезініп, өзіңізге жайлы мекен қалыптастыруға мүмкіндік беретін тұрғын үй кешені.\n\n💰 Бағасы:\nЗастройщикте: 380.000 за м2\nБізде: 300.000 за м2\nҚолма-қол төлем✅\n\n1️⃣130,94м2-39 282 000\n2️⃣179,50м2-53 850 000",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@pater_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-015",
+    "complex_id": "AKT-ESG-PLAZA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "full",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ESG-PLAZA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ESG-PLAZA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'ESG Plaza'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-026",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/parkside.aktau/",
+   "title": "📍 ParkSide қай жерде орналасады?",
+   "text": "📍 ParkSide қай жерде орналасады?\n\nParkSide тұрғын үй кешені Ақтаудың қарқынды дамып келе жатқан 41-шағынауданында, Тұңғыш Президент саябағына жақын жерде салынып жатыр.\n\nҚала жақтан келгенде «Авангард» пен Central Park арасындағы жолмен жүріп, «Лағылтас» және Garden Ville тұрғын үй кешендерінен әрі қарай өтесіз. Сол бағытта ParkSide орналасқан.\n\nМұнда күнделікті өмірге қажетті инфрақұрылым да кезең-кезеңімен қалыптасады:\n\n• Тұңғыш Президент саябағы — отбасылық серуен мен демалысқа арналған кеңістік;",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@parkside.aktau",
+   "prediction": {
+    "listing_id": "AKT-R-026",
+    "complex_id": "AKT-PARK-SIDE",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "unknown",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-PARK-SIDE",
+      "source_ref": "https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-PARK-SIDE",
+      "source_ref": "https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Park Side'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-019",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/kazelitstroi_aktau/",
+   "title": "🔥 BATYS PARK — ТЕК 3 КҮН ҒАНА ЖЕҢІЛДІК!",
+   "text": "🔥 BATYS PARK — ТЕК 3 КҮН ҒАНА ЖЕҢІЛДІК!\n\n🏡 Армандаған пәтеріңізді тиімді бағамен алуға асығыңыз!\n\n💥 Арнайы ұсыныс:\n❌ Бұрынғы баға: 250 000 тг/м²\n✅ ЖАҢА БАҒА: 199 000 тг/м²!\n\n✨ Неліктен BATYS PARK?\n✔️ Тиімді баға\n✔️ Ыңғайлы орналасу\n✔️ Сапалы құрылыс\n✔️ Болашағыңызға тиімді инвестиция\n\n🚗 Сатып алу тәсілдері:",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@kazelitstroi_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-019",
+    "complex_id": "AKT-BATYS-PARK",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "pre_completion",
+    "price_kind": "full",
+    "flags": [
+     "no_permit"
+    ],
+    "risk": "yellow",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-BATYS-PARK",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-BATYS-PARK",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "building"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Batys Park'"
+     }
+    ],
+    "advice_ru": "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого участия, а не бронь или предварительный договор.",
+    "advice_kk": "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу шартын талап етіңіз."
+   },
+   "priority": "medium"
+  },
+  {
+   "id": "s:AKT-R-005",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/uyli_bol_aktau/",
+   "title": "1 БӨЛМЕ ТОП ЛОКАЦИЯ 📍 😍",
+   "text": "1 БӨЛМЕ ТОП ЛОКАЦИЯ 📍 😍\n\n📍 Ақтау қаласы\n🇰🇿Мекен жайы: 32а\n⚜️Бөлме саны: 1\n📶Қабаты: 8/8 лифт✅\n📐Ауданы: 56 м2\n💲Бағасы: 13.500.000🍋\n\nҚолма-қол🤝\n\nТолық ақпарат 👇\n<phone> <name>\n\nCall center: <phone>\n\n[текст на изображении] 32а ЖК \"АҚБОСАҒА\" 1 КОМ | 56 М2 | 8/8 ЭТАЖ 13.500.000 ТЕК НАЛИЧКА✅",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@uyli_bol_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-005",
+    "complex_id": "AKT-AKBOSAGA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKBOSAGA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKBOSAGA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Ақбосаға'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-002",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/uy_plus/",
+   "title": "<handle> and <handle>",
+   "text": "<handle> and <handle>\n<phone>\n\n[текст на изображении] Застройщикте арзааан Таунхаус 😍 Актау Террасса Таунхаусный городок 220 м2 30.000.000",
+   "published_at": "2026-11-09",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@uy_plus",
+   "prediction": {
+    "listing_id": "AKT-R-002",
+    "complex_id": null,
+    "match_status": "insufficient_data",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-011",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/caspiancoast.kz/",
+   "title": "«Taras» тұрғын үй кешенінде бос пәтерлер бар 🏡",
+   "text": "«Taras» тұрғын үй кешенінде бос пәтерлер бар 🏡\n\nӨзіңізге және отбасыңызға мінсіз жоспарды таңдаңыз — жайлылық, комфорт және заманауи кеңістік сізді күтуде ✨\n\nҰнаған нұсқаны бүгін-ақ брондауға болады!\n\nБіздің менеджер барлық мәліметтерді қуана айтып, қолжетімді пәтерлерді көрсетеді 👌\n\n📞 <phone>\n📍 Nesibek-Nur БО, 16-шағын аудан, 22/1",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@caspiancoast.kz",
+   "prediction": {
+    "listing_id": "AKT-R-011",
+    "complex_id": "AKT-TARAS",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "early_booking"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "early_booking",
+      "type": "text",
+      "quote": "Ұнаған нұсқаны бүгін-ақ брондауға болады!"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TARAS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TARAS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "unknown"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Taras'"
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-009",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/haisar_aktau/",
+   "title": "«МҰНАРА» Ақтау қаласындағы комфорт санатындағы тұрғын үй кешені. Пәтеріңізді тиімді кезде броньдап үлгеріңіз!",
+   "text": "«МҰНАРА» Ақтау қаласындағы комфорт санатындағы тұрғын үй кешені. Пәтеріңізді тиімді кезде броньдап үлгеріңіз!\n\nСату бөлімі: 29А шағын аудан, 38/8 (Құрылыс алдында)\nБайланыс үшін: <phone>\n\n[текст на изображении] 29А мкр, 38/8 Trade-in на авто",
+   "published_at": "2026-01-11",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@haisar_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-009",
+    "complex_id": null,
+    "match_status": "insufficient_data",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "early_booking"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "early_booking",
+      "type": "text",
+      "quote": "«МҰНАРА» Ақтау қаласындағы комфорт санатындағы тұрғын үй кешені. Пәтеріңізді тиімді кезде броньдап үлгеріңіз!"
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-003",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/barier_plus/",
+   "title": "АКЦИЯ",
+   "text": "АКЦИЯ\nОт 260 000 ₸/м²\nПри 100% оплате\nКвартиры в Актау\n\nУзнайте подробности в отделе продаж",
+   "published_at": "2026-11-25",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@barier_plus",
+   "prediction": {
+    "listing_id": "AKT-R-003",
+    "complex_id": null,
+    "match_status": "insufficient_data",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "full",
+    "flags": [],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-012",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/caspiancoast.kz/",
+   "title": "Бірінші жағалаудағы TARAS тұрғын үй кешенінде өз жоспарыңызды таңдаңыз😍🌊",
+   "text": "Бірінші жағалаудағы TARAS тұрғын үй кешенінде өз жоспарыңызды таңдаңыз😍🌊\n\nCaspian coast компаниясы өз тарапынан ерекше жоспарлауды ұсынумен қатар тұрғын талғамында еркіндік береді. Сол себепті ішкі тас қалау жұмыстары әрқабатта әртүрлі. Және әрқайсысы өз алдына әдемі🏢\n\nСіздерде бізден пәтер ала отырып өз жоспарыңызды жүзеге асыра аласыз!\n\nСату бөлімі:\n📍 16 ш/а. 16 ғимарат «Caspian coast»\nТолық ақпарат:\n📲 <phone>\n\n[текст на изображении] КВАРТИРУ ПО КВАДРАТНЫМ",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@caspiancoast.kz",
+   "prediction": {
+    "listing_id": "AKT-R-012",
+    "complex_id": "AKT-TARAS",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TARAS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TARAS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "unknown"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Taras'"
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-adal-town-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-adal-town-актау",
+   "title": "ЖК Adal Town",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/32239.jpg",
+   "developer": "BS Holding",
+   "address": "микрорайон 29а",
+   "built": 4,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Adal Town\nЗастройщик: BS Holding\nмикрорайон 29а\nДомов строится: 0, сдано: 4\nЖК Adal Town в Актау – новостройка средней этажности с уютными квартирами, расположенная в комфортном для жизни районе. Преимущества комфорт-класс; новое видение концепции жилья; перспективная локация; особая атмосфера;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-adal-town-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": "AKT-ADAL-TOWN",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ADAL-TOWN",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "unknown"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-ADAL-TOWN",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Adal Town'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-aktau-riviera-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-aktau-riviera-актау",
+   "title": "ЖК Aktau Riviera",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/23049.jpg",
+   "developer": "BI Group",
+   "address": "",
+   "built": 20,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Aktau Riviera\nЗастройщик: BI Group\nДомов строится: 0, сдано: 20\nЖилой комплекс Aktau Riviera – это апартаменты и виллы, расположенные на берегу Каспийского моря. Проект имеет продуманную территорию, с прямым выходом к морю, а также ресторан, SPA-зону и Playroom. Где расположен ЖК Aktau Riviera в Актау строится в новом туристическом центре республики на полуострове Мангистау. Запланировано масштабное освоение территории площадью в 130 га. Здесь будут обустроены разнообразные развлекательные зоны и созданы наилучшие условия для отдыха. Что есть на полуострове Недалеко от комплекса расположен пятизвездочный отель Rixos Water World Aktau с собственной инфраструктурой, развлекательными программами, вечеринками и концертами. Вскоре рядом с ЖК откроется тематич",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-aktau-riviera-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": "AKT-AKTAU-RIVIERA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKTAU-RIVIERA",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "permit"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKTAU-RIVIERA",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Aktau Riviera'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-aq-qala-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-aq-qala-актау",
+   "title": "ЖК Aq Qala",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/28079.jpg",
+   "developer": "ISA Group",
+   "address": "микрорайон 29а, 76а",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Aq Qala\nЗастройщик: ISA Group\nмикрорайон 29а, 76а\nЖилой комплекс Aq Qala – стильная новостройка с благоустроенной территорией и просторным квартирами для тех, кто превыше всего ценит комфорт. Преимущества ЖК выгодное расположение; хорошая экология; применение классических строительных технологий; центральное отопление;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-aq-qala-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-golden-park-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-golden-park-актау",
+   "title": "ЖК Golden Park",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/23759.jpg",
+   "developer": "Б-Групп Оперейтинг",
+   "address": "мкрн 16-й, 112",
+   "built": 5,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Golden Park\nЗастройщик: Б-Групп Оперейтинг\nмкрн 16-й, 112\nДомов строится: 0, сдано: 5\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс Golden Park – многоэтажная новостройка в современном стиле с престижными квартирами улучшенной планировки, расположенная недалеко от морского побережья. Локация ЖК Golden Park в Актау строится в перспективном микрорайоне №16, уч. №33/2 в семи минутах езды от Каспийского моря. Рядом проходит оживленная автодорога, которая обеспечивает удобное сообщение с другими районами города. Поблизости нет никаких промышленных предприятий. Местная инфраструктура Возле новостройки есть:",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-golden-park-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-manhattan-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-manhattan-актау",
+   "title": "ЖК Manhattan",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/32554.jpg",
+   "developer": "K7 Group",
+   "address": "",
+   "built": 25,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Manhattan\nЗастройщик: K7 Group\nДомов строится: 0, сдано: 25\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖК Manhattan — ультрасовременный жилой комплекс в динамично развивающемся районе города Актау. Продуманные планировки квартир, благоустроенный двор и высокий уровень приватности — выгодно выделяют комплекс среди других новостроек города. Локация жилого комплекса Место строительства ЖК Manhattan в Актау находится в 20-м микрорайоне, рядом с парком первого Президента. Район активно застраивается современными новостройками и объектами инфраструктуры. В микрорайоне отсутствуют промышленные предприятия и загруженные автомагистрали. В 2 км находится побережье Каспийского моря. Внешняя инфраструктура В шаговой доступности находится множество объектов социальной, развлекательной и торговой инфрастру",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-manhattan-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-samal-park-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-samal-park-актау",
+   "title": "ЖК Samal Park",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/27022.jpg",
+   "developer": "Sk Stroy",
+   "address": "мкрн 18-й, 28",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Samal Park\nЗастройщик: Sk Stroy\nмкрн 18-й, 28\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс Samal Park – многоэтажная новостройка с эргономичными квартирами современного типа, органично вписывающаяся в общий облик микрорайона. Преимущества: стильный дом; бизнес-класс; большие окна; удобное транспортное сообщение;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-samal-park-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": "AKT-SAMAL-PARK",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-SAMAL-PARK",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "unknown"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-SAMAL-PARK",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Samal Park'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-taras-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-taras-актау",
+   "title": "ЖК TaRas",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/29664.jpg",
+   "developer": "Caspian Coast",
+   "address": "мкрн 7а, 18",
+   "built": 4,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК TaRas\nЗастройщик: Caspian Coast\nмкрн 7а, 18\nДомов строится: 0, сдано: 4\nЖК TaRas — элитный жилой комплекс на побережье Каспийского моря. Уникальная архитектура, комфортабельные апартаменты, уютные террасы и приватная огороженная территория воплощают в себе представления об идеальной комфортной жизни. Локация жилого комплекса Место строительства ЖК TaRas в Актау находится в экологически чистом микрорайоне 7а, 18. Новостройка имеет выгодную локацию рядом с активными объектами инфраструктуры и удобной транспортной развязкой. Из квартир комплекса будут открываться живописные виды на Каспийское море и набережную, которая находится в 5 минутах ходьбы. Внешняя инфраструктура В пешей доступности от комплекса находится широкий спектр социальной, коммерческой и развлекате",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-taras-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": "AKT-TARAS",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TARAS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-TARAS",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "unknown"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Taras'"
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%B3%D0%B0%D1%81%D1%8B%D1%80-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-гасыр-актау",
+   "title": "ЖК Гасыр",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/25863.jpg",
+   "developer": "Sk Stroy",
+   "address": "мкрн 19а, 23, 24",
+   "built": 2,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Гасыр\nЗастройщик: Sk Stroy\nмкрн 19а, 23, 24\nДомов строится: 0, сдано: 2\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Гасыр» – расположенная в развитом районе Актау новостройка с просторными квартирами эргономичной планировки. Преимущества ЖК удобное расположение; рядом развитая инфраструктура; передовые технологии сооружения; стильная архитектура;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%B3%D0%B0%D1%81%D1%8B%D1%80-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%B4%D0%BE%D1%81%D1%82%D1%8B%D0%BA-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-достык-актау",
+   "title": "ЖК Достык",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/35465.jpg",
+   "developer": "Sk Stroy",
+   "address": "мкрн 20-й, уч. 39",
+   "built": 2,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Достык\nЗастройщик: Sk Stroy\nмкрн 20-й, уч. 39\nДомов строится: 0, сдано: 2\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Достык» – строящееся по индивидуальному проекту здание средней этажности с просторными квартирами и обустроенным двором. Преимущества комфорт-класс; хорошее расположение; удобная транспортная развязка; кирпичный дом;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%B4%D0%BE%D1%81%D1%82%D1%8B%D0%BA-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": "AKT-DOSTYK",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-DOSTYK",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "permit"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-DOSTYK",
+      "source_ref": "https://salemdom.kz/aktau (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Достык'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%BC%D0%B0%D0%BD%D1%81%D1%83%D1%80-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-мансур-актау",
+   "title": "ЖК Мансур",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/36680.jpg",
+   "developer": "TOO Caspian Company LTD , Amanat Group",
+   "address": "​мкрн 20-й, 43/1",
+   "built": 2,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Мансур\nЗастройщик: TOO Caspian Company LTD , Amanat Group\n​мкрн 20-й, 43/1\nДомов строится: 0, сдано: 2\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Мансур» – многоэтажная комфортабельная новостройка с просторными квартирами и обустроенным двором, в котором создаются все условия для отдыха. Преимущества квартиры элит-класса; удобная локация в активно застраиваемом микрорайоне; современная архитектура; круглосуточная система безопасности;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%BC%D0%B0%D0%BD%D1%81%D1%83%D1%80-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%BC%D0%B8%D0%B7%D0%B0%D0%BC-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-мизам-актау",
+   "title": "ЖК Мизам",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/25783.jpg",
+   "developer": "АА-Стройинжиниринг",
+   "address": "",
+   "built": 3,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Мизам\nЗастройщик: АА-Стройинжиниринг\nДомов строится: 0, сдано: 3\nЖилой комплекс «Мизам» – просторные квартиры в комфортабельной шестиэтажной новостройке, спроектированной в классическом стиле с элементами современной архитектуры. Преимущества удобное расположение; высокое качество строительства; улучшенная планировка квартир; хорошая техническая оснащенность;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%BC%D0%B8%D0%B7%D0%B0%D0%BC-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B8-%D0%B1%D1%80%D0%B8%D0%B7-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-морскои-бриз-актау",
+   "title": "ЖК Морской бриз",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/27770.jpg",
+   "developer": "Grand Stroy Group",
+   "address": "",
+   "built": 0,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Морской бриз\nЗастройщик: Grand Stroy Group\nЖилой комплекс «Морской бриз» – красивое здание в классическом европейском стиле с элементами современной архитектуры, расположенное в местности с хорошей экологией. Преимущества удобная локация; развитая инфраструктура; до побережья 10 минут пешком; дом из экологичных материалов;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B8-%D0%B1%D1%80%D0%B8%D0%B7-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D1%80%D0%B0%D1%8F%D0%BD%D0%B0-2-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-раяна-2-актау",
+   "title": "ЖК Раяна 2",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/27841.jpg",
+   "developer": "Elite Group S.E.",
+   "address": "мкрн 2-й, 54",
+   "built": 2,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Раяна 2\nЗастройщик: Elite Group S.E.\nмкрн 2-й, 54\nДомов строится: 0, сдано: 2\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Раяна 2» – стильная новостройка, в которой применены актуальные архитектурные решения, с просторными квартирами и собственной инфраструктурой. Преимущества ЖК локация в перспективном районе; современная архитектура; большой паркинг; высокая энергоэффективность жилья;",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D1%80%D0%B0%D1%8F%D0%BD%D0%B0-2-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "k:https://korter.kz/%D0%B6%D0%BA-%D1%88%D0%B0%D1%85%D0%B0%D1%80-%D0%BF%D0%BB%D0%B0%D0%B7%D0%B0-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+   "kind": "catalog",
+   "source": "Korter",
+   "url": "https://korter.kz/жк-шахар-плаза-актау",
+   "title": "ЖК Шахар Towers",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/1280x960/9838.jpg",
+   "developer": "Standart Construction",
+   "address": "мкрн ​18-й, 43/1-43/6",
+   "built": 6,
+   "building": 0,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "text": "ЖК Шахар Towers\nЗастройщик: Standart Construction\nмкрн ​18-й, 43/1-43/6\nДомов строится: 0, сдано: 6\nЗастройщик сообщил, что в этом ЖК можно купить жилье в рассрочку.\nЖилой комплекс «Шахар Плаза» – многоэтажные дома, оформленные в стиле, вобравшем в себя современные тенденции в строительной отрасли и национальные традиции. Место расположения ЖК «Шахар Плаза» в Актау находится на территории 18-го микрорайона в шести километрах от городского акимата. Это район с большим количеством строительных площадок, расположенный по соседству с другими развивающимися микрорайонами, обладающими современной инфраструктурой. Что расположено рядом До ближайшего супермаркета около восьмисот метров, а в одном километре находится торгово-развлекательный комплекс «Актау» с кинотеатром и большим количеством магазинов. В шестистах метрах расположена гимназия, а до Международной ",
+   "prediction": {
+    "listing_id": "%D0%B6%D0%BA-%D1%88%D0%B0%D1%85%D0%B0%D1%80-%D0%BF%D0%BB%D0%B0%D0%B7%D0%B0-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+    "complex_id": null,
+    "match_status": "not_found",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "direct_installment",
+     "unknown_object"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "direct_installment",
+      "type": "text",
+      "quote": "Застройщик сообщил, что в этом ЖК можно купить жилье в рассрочку."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-007",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/haisar_aktau/",
+   "title": "Мұнара – Ақтаудың 29А шағынауданында орналасқан, биік төбелі, кең пәтерлері, жабық ауласы бар заманауи тұрғын ",
+   "text": "Мұнара – Ақтаудың 29А шағынауданында орналасқан, биік төбелі, кең пәтерлері, жабық ауласы бар заманауи тұрғын үй кешені.\nҚазақы орта, қауіпсіз инфрақұрылым, жаңа жайлы атмосфера – бәрі осында.\nҚазір брондау ашық. Толық ақпарат алу үшін директке жазыңыз.\n\nМұнара – современный жилой комплекс в 29А микрорайоне Актау с просторными квартирами, высокими потолками и закрытым двором.\nКазахская атмосфера, безопасный район и удобная инфраструктура – всё в одном месте.\nБронирование уже открыто. Напишите в директ, чтобы узнать больше.",
+   "published_at": "2025-05-05",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@haisar_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-007",
+    "complex_id": null,
+    "match_status": "insufficient_data",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [
+     "early_booking"
+    ],
+    "risk": "insufficient_data",
+    "evidence": [
+     {
+      "flag": "early_booking",
+      "type": "text",
+      "quote": "Қазір брондау ашық. Толық ақпарат алу үшін директке жазыңыз."
+     }
+    ],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-025",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/abzal_stroy_group/",
+   "title": "Уақыт зымырап жатыр, ал пәтер бағалары біртіндеп өсуде ⚠️",
+   "text": "Уақыт зымырап жатыр, ал пәтер бағалары біртіндеп өсуде ⚠️\nNOYA тұрғын үй кешенінен ертерек пәтер иесі болған әрдайым тиімді — осылайша жақсы үнемдеп, бағасын бекітіп алуға болады.\nЕгер пәтер алу ойда болса, биыл — жаңа үйге қадам жасауға ең қолайлы уақыт!",
+   "published_at": "2026-01-13",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@abzal_stroy_group",
+   "prediction": {
+    "listing_id": "AKT-R-025",
+    "complex_id": null,
+    "match_status": "insufficient_data",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-010",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/townville.residence/",
+   "title": "🏡 Townville Residence",
+   "text": "🏡 Townville Residence\n\nАлғашқы 3 кезеңдегі үйлермен жеке-жеке таныс болыңыздар! 🔑 Әр үйдің ерекшелігін видеода көрсетеміз.\n\n📲 Толық ақпарат: <phone>\n\n👨‍💼 Сату бөлімінің менеджері: <handle>\n\nTownville Residence — армандаған үйіңізге бір қадам жақын!",
+   "published_at": "2026-11-09",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@townville.residence",
+   "prediction": {
+    "listing_id": "AKT-R-010",
+    "complex_id": null,
+    "match_status": "insufficient_data",
+    "match_confidence": 0.0,
+    "construction_scope": "unknown",
+    "price_kind": "unknown",
+    "flags": [],
+    "risk": "insufficient_data",
+    "evidence": [],
+    "advice_ru": "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в реестре и документ-основание.",
+    "advice_kk": "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және негіздеме құжатын сұраңыз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-006",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/oz_uyim_aktau/",
+   "title": "🏢 32а ш.а ЖК Aqbosaga",
+   "text": "🏢 32а ш.а ЖК Aqbosaga\n\n✅ 180м2\n✅ 4 бөлме\n✅ 7 этаж\n✅ Лифт бар\n✅ 2 кладовка\n✅ 2 санузел\n✅ Полный под ключ ремонт\n\n💰 Бағасы: 65.000.000тг\n\nТолық ақпарат ⬇️\n📞 <phone>\n <phone>",
+   "published_at": null,
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@oz_uyim_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-006",
+    "complex_id": "AKT-AKBOSAGA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKBOSAGA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKBOSAGA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Akbosaga'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  },
+  {
+   "id": "s:AKT-R-004",
+   "kind": "social",
+   "source": "Instagram",
+   "url": "https://www.instagram.com/baspana_satu_aktau/",
+   "title": "📍 32А-4",
+   "text": "📍 32А-4\nАҚБОСАҒА ТҮК\n3 бөлме\n140 м2\n8/8 қабат\nЛифт бар\n💰 45 млн тг\n📞<phone>",
+   "published_at": "2026-11-07",
+   "fetched_at": "2026-11-28T11:46:36+00:00",
+   "account": "@baspana_satu_aktau",
+   "prediction": {
+    "listing_id": "AKT-R-004",
+    "complex_id": "AKT-AKBOSAGA",
+    "match_status": "matched",
+    "match_confidence": 1.0,
+    "construction_scope": "completed",
+    "price_kind": "unknown",
+    "flags": [
+     "completed"
+    ],
+    "risk": "not_applicable",
+    "evidence": [
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKBOSAGA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "basis_status",
+      "value": "confirmed_absent"
+     },
+     {
+      "flag": "no_permit",
+      "type": "registry",
+      "complex_id": "AKT-AKBOSAGA",
+      "source_ref": "https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru (accessed 2026-11-28)",
+      "field": "construction_status",
+      "value": "completed"
+     },
+     {
+      "flag": "lookup",
+      "type": "lookup",
+      "value": "matched by name 'Ақбосаға'"
+     }
+    ],
+    "advice_ru": "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
+    "advice_kk": "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз."
+   },
+   "priority": "low"
+  }
+ ]
+}

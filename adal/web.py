@@ -6,7 +6,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from adal.llm import LlmConfig
+import threading
+
 from adal.match import load_registry
+from adal.monitor import Scan, load_feed
 from adal.pipeline import check
 from adal.predict import load_env, public
 
@@ -14,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "web" / "index.html"
 MAX_BODY = 20_000
 REGISTRY = load_registry()
+SCAN = Scan()
 
 
 def _dataset() -> list[dict]:
@@ -47,12 +51,22 @@ class Handler(BaseHTTPRequestHandler):
             self._json([{k: v for k, v in asdict(c).items()} for c in REGISTRY])
         elif self.path == "/api/dataset":
             self._json(_dataset())
+        elif self.path == "/api/feed":
+            self._json(load_feed())
+        elif self.path == "/api/scan/status":
+            self._json(SCAN.state())
         elif self.path == "/api/health":
             self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key)})
         else:
             self._json({"error": "not found"}, 404)
 
     def do_POST(self) -> None:  # noqa: N802
+        if self.path == "/api/scan":
+            started = not SCAN.running
+            if started:
+                threading.Thread(target=SCAN.run, daemon=True).start()
+            self._json({"started": started})
+            return
         if self.path != "/api/check":
             self._json({"error": "not found"}, 404)
             return
