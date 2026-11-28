@@ -8,12 +8,14 @@ from adal.pipeline import check, public_prediction
 MAX_LINES = 2000
 PLACEHOLDER = re.compile(r"<[a-z_]+>")
 TITLE_LEN = 90
+MIN_TITLE_LEN = 12
 PRIORITY = {"red": "high", "yellow": "medium"}
 
 
 def _title(body: str, listing_id: str, name: str) -> str:
     """Readable headline: the matched complex, otherwise the first line with anonymisation placeholders removed."""
-    first = next((PLACEHOLDER.sub("", line).strip(" -–—|•·") for line in body.splitlines() if PLACEHOLDER.sub("", line).strip(" -–—|•·")), "")
+    cleaned = (PLACEHOLDER.sub("", line).strip(" -–—|•·") for line in body.splitlines())
+    first = next((line for line in cleaned if len(line) >= MIN_TITLE_LEN), "")
     first = re.sub(r"\s+", " ", first)[:TITLE_LEN]
     if name:
         return f"{name} · {listing_id}"
