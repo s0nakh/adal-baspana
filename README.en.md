@@ -13,7 +13,7 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-51%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-56%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 
 [**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
 
@@ -43,14 +43,14 @@ For the construction department specialist the same works on a stream: a radar r
 | Complex matching: system vs keyword baseline | **0.964** vs 0.036 |
 | False reds FPR(red) | **0.000** vs 0.136 |
 | Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| Tests / external dependencies | **51** / **0** (standard library only) |
+| Tests / external dependencies | **56** / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
 | Task solved | 25 | Risk ladder and flag taxonomy from the brief: [`adal/risk.py`](adal/risk.py), Appendix A examples in [`tests/`](tests/); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page in RU and KK, specialist table with Excel and JSON |
-| Technical implementation | 25 | [Architecture](#-architecture); 2,200 lines of core, 51 tests, `Dockerfile`, `make predict`; `robots.txt` respected; the desk is behind an access code |
+| Technical implementation | 25 | [Architecture](#-architecture); 2,200 lines of core, 56 tests, `Dockerfile`, `make predict`; `robots.txt` respected; the desk is behind an access code |
 | Use of AI | 20 | “The model proposes, code decides”: KazLLM as a second reader with two quote checks, weak spots measured; Claude Code as a development assistant |
 | Applicability and scale | 15 | Automates the social-media ad monitoring that the department and akimat do by hand; the registry and sources are replaceable for another region; the art. 23 x-ray finds ads without a permit across the whole feed |
 | Presentation | 15 | RU/KK site, trilingual README, diagrams, [SUBMISSION](SUBMISSION.md) |
@@ -84,6 +84,14 @@ Beyond “is the complex on the list”, the service checks **the advertisement 
 This is a reason to request documents, not proof of a violation: the details may be in the picture, and only the text is checked. Numbers are computed on the fly from the stored feed and change after every scan. Catalogue pages (Korter) are not checked: that is platform text, not a developer's ad.
 
 ---
+
+## 🧾 Evidence act: a log of proofs
+
+Posts get deleted once they draw attention. So for every feed record the service keeps the capture time, the link, verbatim quotes, the art. 23 result, the registry status and a **SHA-256 fingerprint** of the normalised text. The “Evidence act” button (on the desk and in a record card) builds a printable document with the law references and a manifest fingerprint: changing a single character is detectable, and a deleted post still has a dated, verifiable copy of its text. Public check: `POST /api/verify` tells whether such a text was captured. The document is a reference and needs review by a specialist and a lawyer ([`adal/act.py`](adal/act.py), `tests/test_act_qa.py`).
+
+## 💬 Answers to any question, no training needed
+
+The assistant was not fine-tuned and does not need to be: for a question the rules do not route, [`adal/qa.py`](adal/qa.py) retrieves passages from a corpus (summaries of art. 7, 12, 12-1, 18, 23, 41 of Law No. 486-V, the reference topics, a fact card per registry complex; BM25). With a KazLLM key the model phrases the answer **from the retrieved passages only**, and code checks that every sentence is supported by them; otherwise the passage itself is shown. A question outside the corpus gets an honest refusal. Without a key plain passage retrieval works. The question text goes to Alem Plus only when a key is set.
 
 ## 🏗 Architecture
 
@@ -126,6 +134,7 @@ flowchart LR
 | [`adal/extract.py`](adal/extract.py) | payment schemes: rules + KazLLM, two checks on the model's answer |
 | [`adal/risk.py`](adal/risk.py) | risk ladder from the brief |
 | [`adal/ad_law.py`](adal/ad_law.py) | art. 23 ad x-ray |
+| [`adal/qa.py`](adal/qa.py), [`adal/act.py`](adal/act.py) | grounded answers to any question; evidence act with fingerprints |
 | [`adal/pipeline.py`](adal/pipeline.py) | `check()`: text in, brief-schema answer out, `evidence` with quotes and registry data |
 | [`adal/knowledge.py`](adal/knowledge.py) | reference answers of the assistant: every topic cites a law article and official pages |
 | [`adal/chat.py`](adal/chat.py) | assistant: intents, tools, RU/KK answers |
@@ -211,7 +220,7 @@ flowchart LR
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # site http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN in .env)
 python3 -m adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl
-python3 -m pytest -q           # 51 passed
+python3 -m pytest -q           # 56 passed
 python3 tools/check_links.py   # README link check
 make predict                   # the same in a clean Docker (INPUT=… OUTPUT=…)
 ```

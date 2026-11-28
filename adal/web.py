@@ -18,6 +18,7 @@ from adal.images import load_images
 from adal.llm import LlmConfig
 from adal.match import load_registry
 from adal.monitor import Scan, load_feed
+from adal.act import build as build_act, fingerprint
 from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
 from adal.predict import load_env
@@ -37,7 +38,7 @@ MAX_UPLOAD = 2_000_000
 DEFAULT_PIN = "123"
 _attempts: list[float] = []
 MAX_ATTEMPTS_PER_MIN = 6
-LOCKED_GET = ("/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
+LOCKED_GET = ("/api/act", "/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
 
 
 def _pin_ok(candidate: str) -> bool:
@@ -149,6 +150,10 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/export/json":
             self._send(200, export_json(REGISTRY, load_feed()), "application/json; charset=utf-8",
                        {"Content-Disposition": 'attachment; filename="adal-baspana.json"'})
+        elif path == "/api/act":
+            wanted = query.get("id", [""])[0]
+            entries = [i for i in load_feed().get("items", []) + UPLOADS if (i.get("id") == wanted if wanted else i.get("priority") == "high")]
+            self._send(200, build_act(entries, REGISTRY, lang).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/report":
             report = briefing(REGISTRY, load_feed(), lang)
             if query.get("format", ["html"])[0] == "md":
@@ -214,10 +219,17 @@ class Handler(BaseHTTPRequestHandler):
             config = LlmConfig.from_env() if os.environ.get("ADAL_CHAT_LLM") == "1" else None
             specialist = self._specialist()
             answer = respond(message, lang=str(body.get("lang", "ru")), specialist=specialist, registry=REGISTRY,
-                             feed=load_feed(), scan_running=SCAN.running, llm=config)
+                             feed=load_feed(), scan_running=SCAN.running, llm=config,
+                             qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None, strict_lang=bool(body.get("strict")))
             if answer.get("action") == "scan" and specialist:
                 self._start_scan()
             self._json(answer)
+        elif self.path == "/api/verify":
+            body = self._body()
+            if body is not None:
+                digest = fingerprint(str(body.get("text", "")))
+                hit = next((i for i in load_feed().get("items", []) if fingerprint(i.get("text", "")) == digest), None)
+                self._json({"sha256": digest, "recorded": bool(hit), "captured_at": hit.get("fetched_at") if hit else None, "url": hit.get("url") if hit else None})
         elif self.path == "/api/check":
             body = self._body()
             if body is not None:

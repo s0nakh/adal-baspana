@@ -11,6 +11,7 @@ from adal.llm import LlmConfig, LlmUnavailable, chat as llm_chat
 from adal.ad_law import check_ad, labels as ad_labels
 from adal.match import Complex, match_complex
 from adal.pipeline import EXPLAIN, QUESTIONS, check
+from adal.qa import answer as qa_answer
 from adal.reports import LABELS, briefing, catalog_candidates, problem_complexes
 from adal.risk import assess
 
@@ -46,6 +47,8 @@ T = {
         "buyer_unknown": "Статус ЖК не определён из-за расхождения источников. Запросите у продавца документ-основание и номер объекта в реестре.",
         "buyer_permit": "Основание продажи подтверждено в реестре. Сверьте реквизиты договора с реестром.",
         "ask": "Что спросить у продавца: номер разрешения акимата или договора гарантии КЖК, застройщика и его БИН, объект в реестре на homeportal.kz.",
+        "ask_title": "Что спросить у продавца",
+        "ask_items": ["Номер и дату разрешения акимата или договора гарантии КЖК", "Полное название застройщика и его БИН", "Найдите объект в разделе «Объекты долевого строительства» на портале КЖК", "Договор долевого участия и подтверждение, что он учтён в акимате"],
         "howto": ["Законных способов привлекать деньги дольщиков три: гарантия Единого оператора (КЖК), решение банка второго уровня плюс разрешение акимата, либо готовый каркас дома плюс разрешение акимата.",
                   "Бронь, предварительный договор, инвестиционное соглашение и «рассрочка напрямую» до ввода дома законной защиты не дают.",
                   "Проверить объект можно на homeportal.kz (реестр объектов долевого строительства) или в eGov mobile."],
@@ -80,6 +83,8 @@ T = {
         "buyer_unknown": "Дереккөздер сәйкес келмегендіктен ТК мәртебесі анықталмаған. Сатушыдан негіздеме құжатын және реестрдегі нысан нөмірін сұраңыз.",
         "buyer_permit": "Сату негіздемесі реестрде расталған. Шарт деректемелерін реестрмен салыстырыңыз.",
         "ask": "Сатушыдан не сұрау керек: әкімдік рұқсатының немесе ТҮК кепілдік шартының нөмірі, құрылысшы және оның БСН-і, homeportal.kz сайтындағы реестрдегі нысан.",
+        "ask_title": "Сатушыдан не сұрау керек",
+        "ask_items": ["Әкімдік рұқсатының немесе ТҮК кепілдік шартының нөмірі мен күні", "Құрылысшының толық атауы және БСН-і", "Нысанды ТҮК порталындағы «Үлестік құрылыс объектілері» бөлімінен табыңыз", "Үлестік қатысу шарты және оның әкімдікте есепке алынғанын растау"],
         "howto": ["Үлескерлердің ақшасын тартудың заңды жолы үшеу: Бірыңғай оператордың (ТҮК) кепілдігі, екінші деңгейдегі банктің шешімі мен әкімдік рұқсаты, не үйдің дайын каркасы мен әкімдік рұқсаты.",
                   "Бронь, алдын ала шарт, инвестициялық келісім және «құрылысшыдан тікелей бөліп төлеу» үй пайдалануға берілгенге дейін заңды қорғау бермейді.",
                   "Нысанды homeportal.kz сайтында (үлестік құрылыс нысандарының реестрі) немесе eGov mobile-да тексеруге болады."],
@@ -166,8 +171,8 @@ def _first_url(ref: str) -> str:
 
 
 def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex], feed: dict, scan_running: bool = False,
-            llm: LlmConfig | None = None) -> dict:
-    lang = detect_lang(message, lang)
+            llm: LlmConfig | None = None, qa_llm: LlmConfig | None = None, strict_lang: bool = False) -> dict:
+    lang = (lang if lang in T else "ru") if strict_lang else detect_lang(message, lang)
     t = T[lang]
     text = message.strip()
     mention = match_complex(text, registry)
@@ -196,7 +201,8 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
     elif intent in ("lookup", "complex_detail") and mention.complex:
         blocks.append(complex_block(mention.complex, lang, specialist and intent == "complex_detail", feed))
         if not specialist:
-            blocks.append({"type": "text", "text": t["ask"]})
+            blocks.append({"type": "checklist", "title": t["ask_title"], "items": t["ask_items"],
+                           "links": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "bin")]})
     elif intent == "lookup" or (intent == "complex_detail" and not mention.complex):
         blocks.append({"type": "text", "text": t["not_in_registry"] if text else t["unknown"]})
         blocks.append({"type": "sources", "items": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "law")]})
@@ -264,7 +270,8 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         else:
             blocks.append({"type": "text", "text": t["which"] + ", ".join(r.names[0] for r in registry[:6])})
     else:
-        blocks.append({"type": "text", "text": t["unknown"]})
+        grounded = qa_answer(text, lang, registry, qa_llm)
+        blocks += grounded["blocks"] if grounded["found"] else [{"type": "text", "text": t["unknown"]}]
     return {"blocks": blocks, "intent": intent, "action": action, "lang": lang, "suggestions": _suggestions(lang, specialist)}
 
 

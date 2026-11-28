@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-51%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-56%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 
 [**💡 Суть**](#-суть) · [**🖥 Сайт**](#-сайт) · [**⚖️ Рентген по ст. 23**](#️-рентген-рекламы-по-ст-23) · [**🏗 Архитектура**](#-архитектура) · [**📊 Метрики**](#-метрики-на-валидации) · [**🗂 Данные**](#-данные-и-источники) · [**🚀 Запуск**](#-запуск) · [**📝 SUBMISSION**](SUBMISSION.md)
 
@@ -43,14 +43,14 @@ _Проверка объявления по реестру разрешений 
 | Сопоставление ЖК: система против базового варианта на ключевых словах | **0,964** против 0,036 |
 | Ложные красные FPR(red) | **0,000** против 0,136 |
 | Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| Тесты / внешние зависимости | **51** / **0** (только стандартная библиотека) |
+| Тесты / внешние зависимости | **56** / **0** (только стандартная библиотека) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Лестница риска и таксономия флагов из ТЗ: [`adal/risk.py`](adal/risk.py), примеры приложения А в [`tests/`](tests/); результат по [`schemas/prediction.schema.json`](schemas/prediction.schema.json); страница жителя на RU и KK, таблица специалиста с Excel и JSON |
-| Техническая реализация | 25 | [Архитектура](#-архитектура); 2 200 строк ядра, 51 тест, `Dockerfile`, `make predict`; `robots.txt` соблюдается; кабинет за кодом доступа |
+| Техническая реализация | 25 | [Архитектура](#-архитектура); 2 200 строк ядра, 56 тест, `Dockerfile`, `make predict`; `robots.txt` соблюдается; кабинет за кодом доступа |
 | Использование ИИ | 20 | «Модель предлагает, код решает»: KazLLM как второй читатель с двумя проверками цитаты, замер слабых мест; ИИ-помощник Claude Code в разработке |
 | Применимость и масштаб | 15 | Автоматизирует мониторинг рекламы в соцсетях, который управление и акимат делают вручную; реестр и источники заменяются для другого региона; рентген по ст. 23 находит рекламу без разрешения по всей ленте |
 | Презентация | 15 | Сайт RU/ҚАЗ, трёхъязычный README, схемы, [SUBMISSION](SUBMISSION.md) |
@@ -84,6 +84,14 @@ _Проверка объявления по реестру разрешений 
 Это повод запросить документы, а не доказательство нарушения: сведения могут быть на картинке, проверяется только текст. Цифры считаются на лету по сохранённой ленте и меняются после каждого сканирования. Каталожные страницы (Korter) не проверяются: это текст площадки, а не реклама застройщика.
 
 ---
+
+## 🧾 Акт выявления: журнал доказательств
+
+Посты в соцсетях удаляют, когда на них обращают внимание. Поэтому для каждой записи ленты сервис хранит дату фиксации, ссылку, дословные цитаты, результат проверки по ст. 23, статус ЖК в реестре и **контрольную сумму SHA-256** нормализованного текста. Кнопка «Акт выявления» (в кабинете и в карточке записи) собирает печатный документ со ссылками на статьи закона и общей контрольной суммой акта: изменение хотя бы одного символа заметно, а у удалённого поста остаётся датированная проверяемая копия текста. Публичная проверка: `POST /api/verify` сообщает, зафиксирован ли такой текст. Документ справочный и требует оценки специалиста и юриста ([`adal/act.py`](adal/act.py), `tests/test_act_qa.py`).
+
+## 💬 Ответ на любой вопрос без «обучения»
+
+Ассистент не дообучался и не нуждается в этом: на вопрос, который не разобрали правила, [`adal/qa.py`](adal/qa.py) ищет фрагменты в корпусе (краткое содержание ст. 7, 12, 12-1, 18, 23, 41 закона № 486-V, справочные темы, карточка каждого ЖК реестра, BM25). Если задан ключ KazLLM, модель формулирует ответ **только по найденным фрагментам**, а код проверяет, что каждое предложение подтверждено ими; иначе показывается сам фрагмент. Вопрос вне корпуса получает честный отказ. Без ключа работает поиск по фрагментам. Текст вопроса уходит в Alem Plus только при заданном ключе.
 
 ## 🏗 Архитектура
 
@@ -126,6 +134,7 @@ flowchart LR
 | [`adal/extract.py`](adal/extract.py) | схемы оплаты: правила + KazLLM, две проверки ответа модели |
 | [`adal/risk.py`](adal/risk.py) | лестница риска из ТЗ |
 | [`adal/ad_law.py`](adal/ad_law.py) | рентген рекламы по ст. 23 |
+| [`adal/qa.py`](adal/qa.py), [`adal/act.py`](adal/act.py) | ответы на любой вопрос по корпусу с проверкой; акт выявления с контрольными суммами |
 | [`adal/pipeline.py`](adal/pipeline.py) | `check()`: текст в ответ по схеме ТЗ, `evidence` с цитатами и данными реестра |
 | [`adal/knowledge.py`](adal/knowledge.py) | справочные ответы ассистента: у каждой темы статья закона и официальные страницы |
 | [`adal/chat.py`](adal/chat.py) | ассистент: намерения, инструменты, ответы на RU/KK |
@@ -211,7 +220,7 @@ flowchart LR
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # сайт http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN в .env)
 python3 -m adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl
-python3 -m pytest -q           # 51 passed
+python3 -m pytest -q           # 56 passed
 python3 tools/check_links.py   # проверка ссылок README
 make predict                   # то же в чистом Docker (INPUT=… OUTPUT=…)
 ```

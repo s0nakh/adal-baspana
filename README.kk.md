@@ -13,7 +13,7 @@ _Хабарландыруды рұқсаттар реестрімен және �
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-51%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-56%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 
 [**💡 Мәні**](#-мәні) · [**🖥 Сайт**](#-сайт) · [**⚖️ 23-бап бойынша рентген**](#️-жарнаманың-рентгені-23-бап) · [**🏗 Архитектура**](#-архитектура) · [**📊 Метрикалар**](#-метрикалар) · [**🗂 Дерек**](#-дерек-және-дереккөздер) · [**🚀 Іске қосу**](#-іске-қосу) · [**📝 SUBMISSION**](SUBMISSION.md)
 
@@ -43,14 +43,14 @@ _Хабарландыруды рұқсаттар реестрімен және �
 | ТК сәйкестендіру: жүйе мен кілт сөздерге негізделген базалық нұсқа | **0,964** және 0,036 |
 | Жалған қызылдар FPR(red) | **0,000** және 0,136 |
 | Рұқсат нөмірі мен күні мәтінде бар құрылысшы жарияланымдары (23-бап) | **42-нің 0-і** |
-| Тест / сыртқы тәуелділік | **51** / **0** (тек стандартты кітапхана) |
+| Тест / сыртқы тәуелділік | **56** / **0** (тек стандартты кітапхана) |
 
 ### 🎯 Кейс өлшемдері → дәлел қайда
 
 | Өлшем | Балл | Не істелген және қайдан тексеруге болады |
 |---|---|---|
 | Тапсырманы шешу | 25 | Тапсырмадағы қауіп сатысы мен белгілер таксономиясы: [`adal/risk.py`](adal/risk.py), А қосымшасының мысалдары [`tests/`](tests/); нәтиже [`schemas/prediction.schema.json`](schemas/prediction.schema.json) бойынша; тұрғынға RU және KK беті, маманға Excel және JSON бар кесте |
-| Техникалық іске асыру | 25 | [Архитектура](#-архитектура); ядроның 2 200 жолы, 51 тест, `Dockerfile`, `make predict`; `robots.txt` сақталады; кабинет қол жеткізу коды арқылы ашылады |
+| Техникалық іске асыру | 25 | [Архитектура](#-архитектура); ядроның 2 200 жолы, 56 тест, `Dockerfile`, `make predict`; `robots.txt` сақталады; кабинет қол жеткізу коды арқылы ашылады |
 | ЖИ қолдану | 20 | «Модель ұсынады, код шешеді»: KazLLM екінші оқырман ретінде, дәйексөзге екі тексеру, әлсіз тұстар өлшенген; әзірлеуде Claude Code көмекшісі |
 | Қолданылуы мен ауқымы | 15 | Басқарма мен әкімдік қолмен істейтін әлеуметтік желідегі жарнаманы бақылауды автоматтандырады; реестр мен дереккөздер басқа өңірге ауыстырылады; 23-бап рентгені рұқсатсыз жарнаманы бүкіл лентадан табады |
 | Презентация | 15 | RU/ҚАЗ сайты, үш тілді README, сызбалар, [SUBMISSION](SUBMISSION.md) |
@@ -84,6 +84,14 @@ _Хабарландыруды рұқсаттар реестрімен және �
 Бұл бұзушылықтың дәлелі емес, құжат сұрауға себеп: мәліметтер суретте болуы мүмкін, тек мәтін тексеріледі. Сандар сақталған лентадан лезде есептеледі және әр сканерлеуден кейін өзгереді. Каталог беттері (Korter) тексерілмейді: бұл алаңның мәтіні, құрылысшының жарнамасы емес.
 
 ---
+
+## 🧾 Анықтау актісі: дәлелдер журналы
+
+Әлеуметтік желідегі жазбалар назар аударылғанда жойылады. Сондықтан лентаның әр жазбасы үшін сервис тіркелген уақытты, сілтемені, сөзбе-сөз дәйексөздерді, 23-бап бойынша нәтижені, реестрдегі мәртебені және қалыпқа келтірілген мәтіннің **SHA-256 бақылау сомасын** сақтайды. «Анықтау актісі» түймесі (кабинетте және жазба карточкасында) заң баптарына сілтемелері мен акт бақылау сомасы бар басып шығаруға жарамды құжат жасайды: бір таңбаның өзгеруі де көрінеді, ал жойылған жазбада мәтіннің күні қойылған тексерілетін көшірмесі қалады. Ашық тексеру: `POST /api/verify` мұндай мәтіннің тіркелгенін хабарлайды. Құжат анықтамалық сипатта, маман мен заңгердің бағалауын қажет етеді ([`adal/act.py`](adal/act.py), `tests/test_act_qa.py`).
+
+## 💬 «Оқытусыз» кез келген сұраққа жауап
+
+Көмекші қосымша оқытылған жоқ және оған қажеттілік жоқ: ережелер тани алмаған сұрақ үшін [`adal/qa.py`](adal/qa.py) корпустан үзінділерді іздейді (№ 486-V Заңының 7, 12, 12-1, 18, 23, 41-баптарының қысқаша мазмұны, анықтамалық тақырыптар, реестрдегі әр ТК карточкасы; BM25). KazLLM кілті берілсе, модель жауапты **тек табылған үзінділер бойынша** тұжырымдайды, ал код әр сөйлемнің олармен расталғанын тексереді; әйтпесе үзіндінің өзі көрсетіледі. Корпустан тыс сұраққа адал бас тарту беріледі. Кілтсіз үзінді іздеу жұмыс істейді. Сұрақ мәтіні Alem Plus-қа тек кілт берілгенде жіберіледі.
 
 ## 🏗 Архитектура
 
@@ -126,6 +134,7 @@ flowchart LR
 | [`adal/extract.py`](adal/extract.py) | төлем схемалары: ережелер + KazLLM, модель жауабына екі тексеру |
 | [`adal/risk.py`](adal/risk.py) | тапсырмадағы қауіп сатысы |
 | [`adal/ad_law.py`](adal/ad_law.py) | 23-бап бойынша жарнама рентгені |
+| [`adal/qa.py`](adal/qa.py), [`adal/act.py`](adal/act.py) | корпус бойынша кез келген сұраққа тексерілген жауап; бақылау сомалары бар анықтау актісі |
 | [`adal/pipeline.py`](adal/pipeline.py) | `check()`: мәтін кіреді, тапсырма схемасымен жауап шығады, `evidence` ішінде дәйексөздер мен реестр деректері |
 | [`adal/knowledge.py`](adal/knowledge.py) | көмекшінің анықтамалық жауаптары: әр тақырыпта заң бабы мен ресми беттер көрсетіледі |
 | [`adal/chat.py`](adal/chat.py) | көмекші: ниеттер, құралдар, RU/KK жауаптар |
@@ -211,7 +220,7 @@ flowchart LR
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # сайт http://127.0.0.1:8000, маман коды 123 (өз кодыңыз: .env ішіндегі SPECIALIST_PIN)
 python3 -m adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl
-python3 -m pytest -q           # 51 passed
+python3 -m pytest -q           # 56 passed
 python3 tools/check_links.py   # README сілтемелерін тексеру
 make predict                   # дәл осы таза Docker ішінде (INPUT=… OUTPUT=…)
 ```
