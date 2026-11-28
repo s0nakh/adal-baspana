@@ -9,11 +9,11 @@
   <circle cx="72" cy="86" r="7" fill="#c8a45d"/><circle cx="72" cy="86" r="14" fill="none" stroke="#c8a45d" stroke-opacity="0.35"/>
   <text x="96" y="92" font-family="Helvetica,Arial,sans-serif" font-size="15" letter-spacing="6" fill="#c8a45d">AI HACKATHON 2026 · AKTAU · CASE 1</text>
   <text x="64" y="176" font-family="Helvetica,Arial,sans-serif" font-size="74" font-weight="300" letter-spacing="-2" fill="#f4f6f8">Adal <tspan font-weight="700">Baspana</tspan></text>
-  <text x="66" y="222" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#9aa4ad">Мониторинг рекламы ЖК для специалистов · дословные цитаты вместо догадок</text>
+  <text x="66" y="222" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#9aa4ad">Мониторинг рекламы ЖК · реестр, даты и дословные цитаты</text>
   <g font-family="Helvetica,Arial,sans-serif" fill="#f4f6f8">
     <line x1="930" y1="70" x2="930" y2="236" stroke="#ffffff" stroke-opacity="0.14"/>
     <text x="960" y="116" font-size="44" font-weight="300">18</text><text x="1040" y="116" font-size="15" fill="#9aa4ad">ЖК в реестре</text>
     <text x="960" y="172" font-size="44" font-weight="300">28</text><text x="1040" y="172" font-size="15" fill="#9aa4ad">настоящих постов</text>
-    <text x="960" y="228" font-size="44" font-weight="300">0,11→1,00</text><text x="1135" y="228" font-size="15" fill="#9aa4ad">точность</text>
+    <text x="960" y="228" font-size="44" font-weight="300">0,96</text><text x="1050" y="228" font-size="15" fill="#9aa4ad">сопоставление ЖК</text>
   </g>
 </svg>

@@ -1,0 +1,56 @@
+{
+  "n": 28,
+  "n_confident": 13,
+  "verifier_rejections": 24,
+  "llm_service_errors": 0,
+  "engines": {
+    "rules": {
+      "scheme_flags": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0
+      },
+      "risk_accuracy": 1.0,
+      "risk_accuracy_confident": 1.0
+    },
+    "hybrid": {
+      "scheme_flags": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0
+      },
+      "risk_accuracy": 1.0,
+      "risk_accuracy_confident": 1.0
+    },
+    "llm": {
+      "scheme_flags": {
+        "precision": 0.125,
+        "recall": 0.333,
+        "f1": 0.182,
+        "tp": 3,
+        "fp": 21,
+        "fn": 6
+      },
+      "risk_accuracy": 0.714,
+      "risk_accuracy_confident": 0.692
+    },
+    "llm_gated": {
+      "scheme_flags": {
+        "precision": 1.0,
+        "recall": 0.222,
+        "f1": 0.364,
+        "tp": 2,
+        "fp": 0,
+        "fn": 7
+      },
+      "risk_accuracy": 0.821,
+      "risk_accuracy_confident": 0.769
+    }
+  }
+}

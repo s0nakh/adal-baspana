@@ -9,6 +9,7 @@ from pathlib import Path
 REGISTRY_PATH = Path(__file__).resolve().parent.parent / "data" / "registry.csv"
 MIN_NAME_LEN = 4
 KK_TO_RU = str.maketrans({"ә": "а", "ғ": "г", "қ": "к", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "һ": "х", "і": "и", "ё": "е"})
+COMPLEX_SUFFIX = re.compile(r"\b[A-Z][A-Za-z-]+\s+(?:Residence|Residences|Towers?|Plaza|Hills|Park|Town|City|Village|Terrace|Avenue)\b")
 COMPLEX_MARKERS = re.compile(r"\bжк\b|тұрғын үй кешен|жилой комплекс|\bтүк\b", re.IGNORECASE)
 
 
@@ -81,6 +82,6 @@ def match_complex(text: str, registry: list[Complex]) -> MatchResult:
         return MatchResult("matched", item, 1.0, name)
     if len(hits) > 1:
         return MatchResult("insufficient_data", None, 0.0, "ambiguous")
-    if COMPLEX_MARKERS.search(text):
+    if COMPLEX_MARKERS.search(text) or COMPLEX_SUFFIX.search(text):
         return MatchResult("not_found", None, 0.0, "")
     return MatchResult("insufficient_data", None, 0.0, "")

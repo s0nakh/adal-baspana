@@ -28,9 +28,14 @@ PROMPT = (
 
 
 def _line_around(text: str, start: int, end: int) -> str:
-    begin = text.rfind("\n", 0, start) + 1
-    stop = text.find("\n", end)
-    return text[begin : stop if stop != -1 else len(text)].strip()
+    """The clause that carries the trigger: from the previous ':' '.' ';' '!' or newline to the next '.' ';' '!' or newline."""
+    begin = max(text.rfind(ch, 0, start) for ch in "\n:;!") + 1
+    begin = max(begin, text.rfind(". ", 0, start) + 2 if text.rfind(". ", 0, start) != -1 else 0)
+    stops = [i for i in (text.find(ch, end) for ch in "\n;!") if i != -1]
+    dot = text.find(". ", end)
+    stops += [dot] if dot != -1 else []
+    stop = min(stops) if stops else len(text)
+    return text[begin:stop].strip()
 
 
 def extract_rules(text: str) -> dict[str, str]:

@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
             if not line.strip():
                 continue
             row = json.loads(line)
-            prediction = check(row["text"], listing_id=row["listing_id"], published_at=row.get("published_at"),
+            prediction = check(row["text"], listing_id=row["listing_id"], published_at=row.get("date") or row.get("published_at"),
                                registry=registry, llm=config)
             dst.write(json.dumps(public(prediction), ensure_ascii=False) + "\n")
             count += 1

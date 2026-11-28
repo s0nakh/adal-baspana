@@ -1,5 +1,5 @@
-INPUT  ?= data/listings.jsonl
-OUTPUT ?= predictions.jsonl
+INPUT  ?= data/listings_val.jsonl
+OUTPUT ?= predictions_val.jsonl
 
 .PHONY: predict predict-local test eval serve
 
@@ -7,10 +7,10 @@ OUTPUT ?= predictions.jsonl
 predict:
 	docker build -t adal-baspana .
 	docker run --rm -v "$(CURDIR)":/work -w /work adal-baspana \
-		python -m adal.predict --input $(INPUT) --output $(OUTPUT)
+		python -m adal check --listings $(INPUT) --registry data/registry.csv --prices data/market_prices.csv --out $(OUTPUT)
 
 predict-local:
-	python3 -m adal.predict --input $(INPUT) --output $(OUTPUT)
+	python3 -m adal check --listings $(INPUT) --registry data/registry.csv --prices data/market_prices.csv --out $(OUTPUT)
 
 test:
 	python3 -m pytest -q

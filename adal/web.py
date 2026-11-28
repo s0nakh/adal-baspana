@@ -20,6 +20,7 @@ from adal.match import load_registry
 from adal.monitor import Scan, load_feed
 from adal.pipeline import check, public_prediction
 from adal.predict import load_env
+from adal.upload import parse_jsonl
 from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
 from adal.xlsx import build_xlsx
 
@@ -30,6 +31,9 @@ REGISTRY = load_registry()
 SCAN = Scan()
 TOKEN = secrets.token_urlsafe(24)
 PIN = ""
+UPLOADS: list[dict] = []
+MAX_UPLOAD = 2_000_000
+DEFAULT_PIN = "123"
 _attempts: list[float] = []
 MAX_ATTEMPTS_PER_MIN = 6
 LOCKED_GET = ("/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
@@ -55,7 +59,7 @@ def _with_photos(items: list[dict]) -> list[dict]:
 
 def dashboard() -> dict:
     feed = load_feed()
-    items = _with_photos(feed.get("items", []))
+    items = UPLOADS + _with_photos(feed.get("items", []))
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
             "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
@@ -158,6 +162,19 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": "specialist access only"}, 401)
             else:
                 self._json({"started": self._start_scan()})
+        elif self.path == "/api/upload":
+            if not self._specialist():
+                self._json({"error": "specialist access only"}, 401)
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > MAX_UPLOAD:
+                self._json({"error": "file must be 1..2000000 bytes"}, 400)
+                return
+            from datetime import datetime, timezone
+            items, errors = parse_jsonl(self.rfile.read(length).decode("utf-8", errors="replace"), REGISTRY,
+                                        now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            UPLOADS[:] = items
+            self._json({"added": len(items), "errors": errors[:5]})
         elif self.path == "/api/chat":
             body = self._body()
             if body is None:
@@ -189,11 +206,11 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> None:
     global PIN
     load_env()
-    PIN = os.environ.get("SPECIALIST_PIN") or f"{secrets.randbelow(10**6):06d}"
+    PIN = os.environ.get("SPECIALIST_PIN") or DEFAULT_PIN
     port = int(os.environ.get("PORT", "8000"))
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Adal Baspana: http://127.0.0.1:{port}")
-    print(f"Код специалиста: {PIN}" + ("" if os.environ.get("SPECIALIST_PIN") else "  (случайный; постоянный задаётся SPECIALIST_PIN в .env)"))
+    print(f"Код специалиста: {PIN}" + ("  (демо-код по умолчанию; задать свой: SPECIALIST_PIN в .env)" if PIN == DEFAULT_PIN else ""))
     server.serve_forever()
 
 

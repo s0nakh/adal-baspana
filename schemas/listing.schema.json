@@ -4,20 +4,55 @@
   "type": "object",
   "required": [
     "listing_id",
-    "text",
-    "lang",
-    "published_at",
-    "source"
+    "source",
+    "date",
+    "text"
   ],
   "additionalProperties": false,
   "properties": {
     "listing_id": {
       "type": "string"
     },
+    "source": {
+      "enum": [
+        "real",
+        "synthetic"
+      ]
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
     "text": {
       "type": "string",
-      "minLength": 1,
-      "description": "Anonymized: phones, names and URLs replaced with <phone>, <name>, <url>."
+      "minLength": 1
+    },
+    "price_kzt": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "area_m2": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "address_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "district_id": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "lang": {
       "enum": [
@@ -26,36 +61,12 @@
         "mixed"
       ]
     },
-    "published_at": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date",
-      "description": "null when the screenshot did not show a date."
-    },
-    "source": {
-      "enum": [
-        "real",
-        "synthetic"
-      ],
-      "description": "Synthetic items are reported separately."
-    },
     "channel": {
       "enum": [
         "instagram",
         "olx",
         "telegram",
         "web"
-      ],
-      "description": "Where the public post was seen."
-    },
-    "account_type": {
-      "enum": [
-        "developer",
-        "developer_agency",
-        "agency",
-        "realtor"
       ]
     }
   }

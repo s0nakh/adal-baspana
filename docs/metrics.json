@@ -1,56 +1,179 @@
 {
-  "n": 28,
-  "n_confident": 15,
-  "verifier_rejections": 24,
-  "llm_service_errors": 0,
-  "engines": {
-    "rules": {
-      "scheme_flags": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 9,
-        "fp": 0,
-        "fn": 0
+  "validation": "28 real texts, labels by the author; rules were written on the same texts, so this is in-sample",
+  "system": {
+    "all": {
+      "n": 28,
+      "match_accuracy": 0.964,
+      "recall_red": 1.0,
+      "fpr_red": 0.0,
+      "macro_f1_flags_defined": 0.933,
+      "flags_defined": 5,
+      "flags_undefined": [
+        "preliminary_contract",
+        "share_scheme",
+        "developer_mismatch",
+        "price_anomaly"
+      ],
+      "flag_f1": {
+        "no_permit": 1.0,
+        "unknown_object": 0.667,
+        "preliminary_contract": null,
+        "early_booking": 1.0,
+        "direct_installment": 1.0,
+        "share_scheme": null,
+        "developer_mismatch": null,
+        "price_anomaly": null,
+        "completed": 1.0
       },
-      "risk_accuracy": 1.0,
-      "risk_accuracy_confident": 1.0
+      "risk_weighted_f1_brief": 0.833,
+      "risk_weighted_f1_renormalised": 1.0,
+      "risk_f1": {
+        "red": 1.0,
+        "yellow": 1.0,
+        "green": null,
+        "insufficient_data": 1.0,
+        "not_applicable": 1.0
+      },
+      "risk_undefined": [
+        "green"
+      ],
+      "gold_risk_counts": {
+        "red": 6,
+        "yellow": 11,
+        "green": 0,
+        "insufficient_data": 8,
+        "not_applicable": 3
+      }
     },
-    "hybrid": {
-      "scheme_flags": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 9,
-        "fp": 0,
-        "fn": 0
+    "kk_and_mixed": {
+      "n": 25,
+      "match_accuracy": 0.96,
+      "recall_red": 1.0,
+      "fpr_red": 0.0,
+      "macro_f1_flags_defined": 0.933,
+      "flags_defined": 5,
+      "flags_undefined": [
+        "preliminary_contract",
+        "share_scheme",
+        "developer_mismatch",
+        "price_anomaly"
+      ],
+      "flag_f1": {
+        "no_permit": 1.0,
+        "unknown_object": 0.667,
+        "preliminary_contract": null,
+        "early_booking": 1.0,
+        "direct_installment": 1.0,
+        "share_scheme": null,
+        "developer_mismatch": null,
+        "price_anomaly": null,
+        "completed": 1.0
       },
-      "risk_accuracy": 1.0,
-      "risk_accuracy_confident": 1.0
+      "risk_weighted_f1_brief": 0.833,
+      "risk_weighted_f1_renormalised": 1.0,
+      "risk_f1": {
+        "red": 1.0,
+        "yellow": 1.0,
+        "green": null,
+        "insufficient_data": 1.0,
+        "not_applicable": 1.0
+      },
+      "risk_undefined": [
+        "green"
+      ],
+      "gold_risk_counts": {
+        "red": 6,
+        "yellow": 9,
+        "green": 0,
+        "insufficient_data": 7,
+        "not_applicable": 3
+      }
+    }
+  },
+  "keyword_baseline": {
+    "all": {
+      "n": 28,
+      "match_accuracy": 0.036,
+      "recall_red": 1.0,
+      "fpr_red": 0.136,
+      "macro_f1_flags_defined": 0.4,
+      "flags_defined": 5,
+      "flags_undefined": [
+        "preliminary_contract",
+        "share_scheme",
+        "developer_mismatch",
+        "price_anomaly"
+      ],
+      "flag_f1": {
+        "no_permit": 0.0,
+        "unknown_object": 0.0,
+        "preliminary_contract": null,
+        "early_booking": 1.0,
+        "direct_installment": 1.0,
+        "share_scheme": null,
+        "developer_mismatch": null,
+        "price_anomaly": null,
+        "completed": 0.0
+      },
+      "risk_weighted_f1_brief": 0.267,
+      "risk_weighted_f1_renormalised": 0.267,
+      "risk_f1": {
+        "red": 0.8,
+        "yellow": 0.0,
+        "green": 0.0,
+        "insufficient_data": 0.0,
+        "not_applicable": 0.0
+      },
+      "risk_undefined": [],
+      "gold_risk_counts": {
+        "red": 6,
+        "yellow": 11,
+        "green": 0,
+        "insufficient_data": 8,
+        "not_applicable": 3
+      }
     },
-    "llm": {
-      "scheme_flags": {
-        "precision": 0.111,
-        "recall": 0.333,
-        "f1": 0.167,
-        "tp": 3,
-        "fp": 24,
-        "fn": 6
+    "kk_and_mixed": {
+      "n": 25,
+      "match_accuracy": 0.0,
+      "recall_red": 1.0,
+      "fpr_red": 0.158,
+      "macro_f1_flags_defined": 0.4,
+      "flags_defined": 5,
+      "flags_undefined": [
+        "preliminary_contract",
+        "share_scheme",
+        "developer_mismatch",
+        "price_anomaly"
+      ],
+      "flag_f1": {
+        "no_permit": 0.0,
+        "unknown_object": 0.0,
+        "preliminary_contract": null,
+        "early_booking": 1.0,
+        "direct_installment": 1.0,
+        "share_scheme": null,
+        "developer_mismatch": null,
+        "price_anomaly": null,
+        "completed": 0.0
       },
-      "risk_accuracy": 0.714,
-      "risk_accuracy_confident": 0.733
-    },
-    "llm_gated": {
-      "scheme_flags": {
-        "precision": 1.0,
-        "recall": 0.222,
-        "f1": 0.364,
-        "tp": 2,
-        "fp": 0,
-        "fn": 7
+      "risk_weighted_f1_brief": 0.267,
+      "risk_weighted_f1_renormalised": 0.267,
+      "risk_f1": {
+        "red": 0.8,
+        "yellow": 0.0,
+        "green": 0.0,
+        "insufficient_data": 0.0,
+        "not_applicable": 0.0
       },
-      "risk_accuracy": 0.786,
-      "risk_accuracy_confident": 0.733
+      "risk_undefined": [],
+      "gold_risk_counts": {
+        "red": 6,
+        "yellow": 9,
+        "green": 0,
+        "insufficient_data": 7,
+        "not_applicable": 3
+      }
     }
   }
 }

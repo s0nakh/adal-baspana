@@ -79,9 +79,14 @@ def evaluate(use_llm: bool) -> dict:
 
 
 def main() -> int:
+    """Default: the brief's metrics (adal.metrics_tz). With --llm: the optional KazLLM experiment."""
     load_env()
-    report = evaluate(use_llm="--llm" in sys.argv)
-    out = Path(__file__).resolve().parent.parent / "docs" / "metrics.json"
+    if "--llm" not in sys.argv:
+        from adal.metrics_tz import run
+        print(json.dumps(run(), ensure_ascii=False, indent=2))
+        return 0
+    report = evaluate(use_llm=True)
+    out = Path(__file__).resolve().parent.parent / "docs" / "llm_experiment.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -12,34 +12,50 @@ DEPOSIT = re.compile(r"первоначальн\w* взнос|бастапқы �
 PER_M2 = re.compile(r"(тг|₸|тенге)\s*/?\s*м[²2]|за\s*м[²2]|м[²2]\s*[-–—]\s*\d", re.IGNORECASE)
 MONTHLY = re.compile(r"в месяц|ай сайын|ежемесячн", re.IGNORECASE)
 
-ADVICE = {
-    "red": (
-        "Высокий риск: застройщик не имеет подтверждённого разрешения или гарантии, а продаёт по схеме, которая "
-        "не защищает ваши деньги. Не вносите бронь и предоплату. Проверьте объект в реестре на homeportal.kz.",
-        "Қауіп жоғары: құрылыс компаниясының рұқсаты не кепілдігі расталмаған, ал төлем схемасы ақшаңызды қорғамайды. "
-        "Бронь мен алдын ала төлем төлемеңіз. Объектіні homeportal.kz реестрінен тексеріңіз.",
-    ),
-    "yellow": (
-        "Есть риски: проверьте разрешение на привлечение денег дольщиков и договор. Требуйте договор долевого "
-        "участия, а не бронь или предварительный договор.",
-        "Тәуекелдер бар: үлескерлердің ақшасын тартуға рұқсатты және шартты тексеріңіз. Бронь емес, үлестік қатысу "
-        "шартын талап етіңіз.",
-    ),
-    "green": (
-        "Явных рисков не найдено: основание продажи подтверждено. Сверьте реквизиты в договоре с реестром.",
-        "Айқын тәуекел табылмады: сату негіздемесі расталған. Шарт деректемелерін реестрмен салыстырыңыз.",
-    ),
-    "insufficient_data": (
-        "Данных недостаточно: ЖК не найден в реестре или период не покрыт. Запросите у продавца номер объекта в "
-        "реестре и документ-основание.",
-        "Деректер жеткіліксіз: ТК реестрде табылмады немесе кезең қамтылмаған. Сатушыдан реестрдегі нөмірді және "
-        "негіздеме құжатын сұраңыз.",
-    ),
-    "not_applicable": (
-        "Дом введён в эксплуатацию: схемы долевого строительства не применяются. Проверьте права собственности.",
-        "Үй пайдалануға берілген: үлестік құрылыс схемалары қолданылмайды. Меншік құқығын тексеріңіз.",
-    ),
+QUESTIONS = {
+    "ru": ["Каков точный адрес корпуса или очереди?", "Какой договор предлагают и с кем (ДДУ, бронь, предварительный)?",
+           "Какую сумму и в какой срок нужно заплатить?", "Каким документом подтверждено право принимать деньги (разрешение акимата, гарантия КЖК, решение банка)?",
+           "Под каким номером объект значится в реестре на homeportal.kz?"],
+    "kk": ["Корпустың немесе кезектің нақты мекенжайы қандай?", "Қандай шарт және кіммен ұсынылады (ҮҚШ, бронь, алдын ала шарт)?",
+           "Қанша сома және қандай мерзімде төленуі керек?", "Ақша қабылдау құқығын қандай құжат растайды (әкімдік рұқсаты, ТҮК кепілдігі, банк шешімі)?",
+           "Нысан homeportal.kz реестрінде қандай нөмірмен тұр?"],
 }
+EXPLAIN = {
+    "red": ("Высокий риск: на дату объявления основание привлечения денег не подтверждено, а предложена схема без защиты.",
+            "Қауіп жоғары: хабарландыру күніне қаражат тартуға негіз расталмаған, ал қорғалмаған схема ұсынылған."),
+    "yellow": ("Есть риски: основание привлечения денег не подтверждено или найден признак расхождения.",
+               "Тәуекелдер бар: қаражат тартуға негіз расталмаған немесе сәйкессіздік белгісі табылды."),
+    "green": ("Явных рисков не найдено: основание продажи подтверждено записью реестра.",
+              "Айқын тәуекел табылмады: сату негіздемесі реестр жазбасымен расталған."),
+    "not_applicable": ("Дом введён в эксплуатацию: проверка долевого участия не применяется.",
+                       "Үй пайдалануға берілген: үлестік қатысуды тексеру қолданылмайды."),
+    "insufficient_data": ("Данных недостаточно для вывода.", "Қорытынды үшін деректер жеткіліксіз."),
+}
+
+
+def _missing(match_status: str, mention: str, in_period: bool, as_of: date, has_item: bool) -> tuple[str, str]:
+    if match_status == "not_found":
+        return (f"ЖК «{mention or 'из объявления'}» не найден в реестре на {as_of.isoformat()}.", f"«{mention or 'хабарландыру'}» ТК {as_of.isoformat()} күніне реестрде табылмады.")
+    if has_item and not in_period:
+        return (f"в реестре нет записи на дату объявления ({as_of.isoformat()}).", f"реестрде хабарландыру күніне ({as_of.isoformat()}) жазба жоқ.")
+    return ("в объявлении не указан ЖК, корпус или очередь.", "хабарландыруда ТК, корпус немесе кезек көрсетілмеген.")
+
+
+def build_advice(risk: str, *, match_status: str, mention: str, in_period: bool, as_of: date, has_item: bool) -> tuple[str, str]:
+    ru, kk = EXPLAIN[risk]
+    if risk == "insufficient_data":
+        miss_ru, miss_kk = _missing(match_status, mention, in_period, as_of, has_item)
+        ru, kk = f"{ru} Не хватает: {miss_ru}", f"{kk} Жетіспейді: {miss_kk}"
+    count = 5 if risk in ("red", "yellow", "insufficient_data") else 3
+    return (f"{ru} " + " ".join(QUESTIONS["ru"][:count]), f"{kk} " + " ".join(QUESTIONS["kk"][:count]))
+
+
+COMPLEX_PHRASE = re.compile(r"(?:ЖК|жк|ТҮК|тұрғын үй кешені)\s*[«\"“]?([^\n,.:;»\"”]{2,40})")
+
+
+def _lookup_key(text: str) -> str:
+    found = COMPLEX_PHRASE.search(text)
+    return (found.group(1).strip() if found else "")
 
 
 def _price_kind(text: str, flags: dict[str, str]) -> str:
@@ -68,27 +84,30 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
     match: MatchResult = match_complex(text, registry)
     item = match.complex
     in_period = bool(item) and item.valid_on(as_of)
-    matched = match.status == "matched" and in_period
+    identified = match.status == "matched"          # the complex is recognised
+    use_registry = identified and in_period          # a registry row is valid on the listing date; otherwise the basis is unknown
 
     flags_quotes, engine = (flags_override, "override") if flags_override is not None else extract(text, llm)
     result = assess(
-        match_status="matched" if matched else ("insufficient_data" if match.status == "matched" else match.status),
-        construction_status=item.construction_status if matched else "unknown",
-        basis_status=item.basis_status if matched else "unknown",
+        match_status="matched" if identified else match.status,
+        construction_status=item.construction_status if use_registry else "unknown",
+        basis_status=item.basis_status if use_registry else "unknown",
         text_flags=frozenset(flags_quotes), developer_mismatch=False, price_anomaly=False,
     )
 
     evidence = [{"flag": f, "type": "text", "quote": q} for f, q in flags_quotes.items() if f in result.flags]
-    if matched:
+    if use_registry:
         evidence += _registry_evidence(item)
-        evidence.append({"flag": "lookup", "type": "lookup", "value": f"matched by name {match.mention!r}"})
+    lookup_key = _lookup_key(text)
+    if match.status == "not_found":
+        evidence.append({"flag": "unknown_object", "type": "lookup", "keys": [lookup_key], "match_status": "not_found", "registry_as_of": as_of.isoformat()})
     problems = validate_evidence(text, evidence)
-    advice_ru, advice_kk = ADVICE[result.risk]
+    advice_ru, advice_kk = build_advice(result.risk, match_status="matched" if identified else match.status, mention=lookup_key, in_period=in_period, as_of=as_of, has_item=bool(item))
     return {
         "listing_id": listing_id,
-        "complex_id": item.complex_id if matched else None,
-        "match_status": "matched" if matched else ("insufficient_data" if match.status == "matched" else match.status),
-        "match_confidence": match.confidence if matched else 0.0,
+        "complex_id": item.complex_id if identified else None,
+        "match_status": "matched" if identified else match.status,
+        "match_confidence": match.confidence if identified else 0.0,
         "construction_scope": result.construction_scope,
         "price_kind": _price_kind(text, flags_quotes),
         "flags": list(result.flags),

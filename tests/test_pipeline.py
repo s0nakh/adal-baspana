@@ -29,7 +29,8 @@ def test_booking_in_unpermitted_complex_is_red_with_text_and_registry_evidence()
 
 def test_listing_older_than_registry_record_is_insufficient_data():
     result = check("ЖК Мунара, бронирование открыто", published_at="2025-05-05", registry=REGISTRY)
-    assert result["risk"] == "insufficient_data" and result["complex_id"] is None
+    assert result["risk"] == "insufficient_data" and result["complex_id"] == "AKT-MUNARA" and result["match_status"] == "matched"
+    assert "нет записи на дату" in result["advice_ru"]
 
 
 def test_rules_return_exact_line_quotes():
@@ -62,3 +63,8 @@ def test_channel_parser_keeps_only_relevant_posts():
            '<div data-post="c/2"><div class="tgme_widget_message_text js">Выявлена реклама ЖК без разрешения для дольщиков</div><time datetime="2026-11-27T09:00:00+00:00"></time></div>')
     posts = parse_channel(raw)
     assert [p["id"] for p in posts] == ["c/2"] and posts[0]["published_at"] == "2026-11-27"
+
+
+def test_named_complex_without_zhk_word_is_not_found_but_unnamed_text_is_insufficient():
+    assert match_complex("Townville Residence: заходите на просмотр", REGISTRY).status == "not_found"
+    assert match_complex("АКЦИЯ от 260 000 ₸/м² квартиры в Актау", REGISTRY).status == "insufficient_data"

@@ -74,3 +74,11 @@ def test_instagram_graph_connector_parses_business_discovery_response():
     posts = fetch_posts("some_dev", GraphConfig("tok", "123"), transport=lambda url: seen.setdefault("url", url) and fake)
     assert len(posts) == 1 and posts[0]["url"].endswith("/ABC123/") and posts[0]["published_at"] == "2026-11-20"
     assert "business_discovery.username(some_dev)" in seen["url"].replace("%28", "(").replace("%29", ")")
+
+
+def test_jsonl_upload_builds_review_table_and_reports_bad_lines():
+    from adal.upload import parse_jsonl
+    text = '{"listing_id":"a1","text":"ЖК Terra Nova\\nБронирование открыто","published_at":"2026-11-20"}\n\nnot json\n{"text":"  "}\n'
+    items, errors = parse_jsonl(text, REGISTRY, now="2026-11-28T00:00:00")
+    assert len(items) == 1 and items[0]["priority"] == "high" and items[0]["prediction"]["risk"] == "red"
+    assert len(errors) == 2
