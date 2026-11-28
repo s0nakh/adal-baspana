@@ -2,21 +2,20 @@
 
 ![Adal Baspana](docs/banner.svg)
 
-# Adal Baspana · an ad radar for Aktau new builds
+# Adal Baspana · a dossier on every Aktau residential complex
 
-_Automatic monitoring of open sources, registry matching, verbatim quotes instead of guesses_
+_An ad checked against the permit registry and against the law: a risk traffic light, verbatim quotes, a link to every source_
 
 </div>
 
-> **AI Hackathon 2026 · Aktau · Case 1 "Check a complex before you buy"** (solo, team **zerolatency**). The customer had no data, so we built it ourselves: an Aktau registry with a source for every record, 28 real posts in Kazakh and Russian, and a pipeline that does the specialist's manual ad monitoring.
+> **AI Hackathon 2026 · Aktau · Case 1 “Checking a residential complex before purchase”** (solo, team **zerolatency**). Customer: the State Institution “Department of Construction, Architecture and Urban Planning of Mangystau Region”. The customer has no data, so the registry, texts and sources were collected from open sources; no synthetic data.
 
 <div align="center">
 
-![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-7142d8?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-3b9be0?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%208B-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-45%20PASSED-62b830?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-3b9be0?style=for-the-badge)![REAL POSTS](https://img.shields.io/badge/REAL%20POSTS-28%20%C2%B7%2089%25%20KK-e8914f?style=for-the-badge)![METRICS](https://img.shields.io/badge/METRICS-PER%20BRIEF%20%C2%B7%20BASELINE-7142d8?style=for-the-badge)![SCAN](https://img.shields.io/badge/SCAN-KORTER%20%C2%B7%20TG%20%C2%B7%20IG-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)
-![ASSISTANT](https://img.shields.io/badge/ASSISTANT-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-62b830?style=for-the-badge)![R&D](https://img.shields.io/badge/R%26D-9%20PAPERS%20%2B%20RU%20CASE-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-62b830?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
+![TESTS](https://img.shields.io/badge/TESTS-51%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 
-[**💡 In short**](#-in-short) · [**⚙️ What was built**](#️-what-was-built) · [**🏗 Architecture**](#-architecture) · [**🤖 Assistant**](#-assistant-and-access) · [**📊 Metrics**](#-validation-metrics) · [**🔬 R&D**](#-rd-and-sources-of-ideas) · [**🗂 Data**](#-data) · [**🚀 Run**](#-run-and-reproduce) · [**📝 SUBMISSION**](SUBMISSION.md)
+[**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
 
 [🇷🇺 Русский](README.md) · [🇰🇿 Қазақша](README.kk.md) · **🇬🇧 English**
 
@@ -24,231 +23,218 @@ _Automatic monitoring of open sources, registry matching, verbatim quotes instea
 
 ---
 
-## 💡 In short
+## 💡 Idea
 
-Advertising of Aktau new builds is monitored by specialists of the State Institution «Department of Construction, Architecture and Urban Planning of Mangystau Region» and the prosecutor's office: the department publicly warned about 13 complexes without a permit ([gov.kz](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru), 2026-09-02), and on 13 October 2026 the Aktau akimat said ads for ЖК Park Side were found by monitoring social networks. **Adal Baspana turns that routine into an automatic pipeline**: open-source collection, registry matching, detection of unprotected payment schemes, priorities, exports and a one-command briefing.
+A buyer sends the **text of an advertisement**. The service:
 
-| Metric | Value |
+1. identifies the **complex** (Russian, Kazakh and Latin names, diacritics);
+2. checks it against the **permit registry** as of the ad date (every record has a source and a validity period);
+3. finds **payment schemes without protection**: booking, preliminary contract, direct instalments, share scheme;
+4. assigns a **risk** (red, yellow, green, “insufficient data”, “completed”) using the ladder from the brief;
+5. **explains the decision with quotes**: every quote is verbatim in the text, and code, not the model, decides.
+
+For the construction department specialist the same works on a stream: a radar reads open sources, ranks records, exports Excel and JSON and drafts a briefing.
+
+| Indicator | Value |
 |---|---|
-| Aktau complex registry | **18** records, each with a source and a date |
-| Real texts (no synthetic data) | **28**, **89%** Kazakh or mixed |
-| Radar sources | **3** (Korter, official Mangystau Telegram channel, public Instagram posts) |
-| Complex matching: system vs keyword baseline | **0.964** vs 0.036 ([metrics](#-validation-metrics)) |
+| Aktau registry | **18** records, each with a source and a date |
+| Real texts (no synthetic data) | **28**, 89% Kazakh or mixed |
+| Radar feed | **76** records: 55 public Instagram posts, 21 Korter catalogue pages |
+| Complex matching: system vs keyword baseline | **0.964** vs 0.036 |
 | False reds FPR(red) | **0.000** vs 0.136 |
-| Tests | **43**, **0** dependencies (stdlib only) |
-| Processing 28 texts (rules, offline) | **0.13 s** including interpreter start |
+| Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
+| Tests / external dependencies | **51** / **0** (standard library only) |
 
-### 🎯 Case criteria → evidence
+### 🎯 Case criteria → where to verify
 
-| Criterion | Points | Evidence |
+| Criterion | Points | What was done and where to check |
 |---|---|---|
-| Task solved | 25 | Risk ladder and flag taxonomy from the brief: [`adal/risk.py`](adal/risk.py), appendix examples in [`tests/`](tests/); output strictly per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); a specialist table with Excel and JSON export, an RU/KK assistant for residents |
-| Technical quality | 25 | [Architecture](#-architecture) and [decisions](#-decisions-and-rationale); 1,970 core lines, 43 tests, Dockerfile, `make predict`; crawler honours `robots.txt`; access-code gated desk |
-| Use of AI | 20 | KazLLM as a second reader and chat intent classifier behind a whitelist; **we measured where the model is weak and how we fixed it**; Claude Code as development assistant |
-| Applicability and scale | 15 | Automates a real department routine (social-media monitoring); sources plug in via [`adal/monitor.py`](adal/monitor.py); the same rules work for another region by swapping the registry |
-| Presentation | 15 | RU/ҚАЗ site, trilingual README, diagrams, [SUBMISSION](SUBMISSION.md) |
+| Task solved | 25 | Risk ladder and flag taxonomy from the brief: [`adal/risk.py`](adal/risk.py), Appendix A examples in [`tests/`](tests/); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page in RU and KK, specialist table with Excel and JSON |
+| Technical implementation | 25 | [Architecture](#-architecture); 2,200 lines of core, 51 tests, `Dockerfile`, `make predict`; `robots.txt` respected; the desk is behind an access code |
+| Use of AI | 20 | “The model proposes, code decides”: KazLLM as a second reader with two quote checks, weak spots measured; Claude Code as a development assistant |
+| Applicability and scale | 15 | Automates the social-media ad monitoring that the department and akimat do by hand; the registry and sources are replaceable for another region; the art. 23 x-ray finds ads without a permit across the whole feed |
+| Presentation | 15 | RU/KK site, trilingual README, diagrams, [SUBMISSION](SUBMISSION.md) |
 
 ---
 
-## ⚙️ What was built
+## 🖥 Site
 
-| Module | Purpose | Verified by |
-|---|---|---|
-| [`adal/match.py`](adal/match.py) | complex matching: Russian, Kazakh, Latin names, diacritics, record validity dates | `tests/test_pipeline.py` |
-| [`adal/extract.py`](adal/extract.py) | payment-scheme detection: rules + KazLLM, two-level verification of model output | `tests/test_pipeline.py`, [`adal/evaluate.py`](adal/evaluate.py) |
-| [`adal/risk.py`](adal/risk.py) | risk ladder from the brief | appendix examples |
-| [`adal/pipeline.py`](adal/pipeline.py) | `check()`: text to a schema-conformant answer with quotes and registry data | output schema |
-| [`adal/monitor.py`](adal/monitor.py) | radar: crawl open pages, parse, prioritise, feed | page and channel parsing tests |
-| [`adal/chat.py`](adal/chat.py) | assistant: intents, tools, RU/KK answers | `tests/test_chat_reports.py` |
-| [`adal/reports.py`](adal/reports.py), [`adal/xlsx.py`](adal/xlsx.py) | Excel export (own .xlsx writer), JSON, briefing (Markdown, printable HTML) | archive validity, escaping |
-| [`adal/web.py`](adal/web.py) | server: public side and gated desk | 401 checks |
-| [`web/index.html`](web/index.html) | site: resident chat, registry, specialist desk | |
+Run `python3 -m adal.web` and open <http://127.0.0.1:8000>. Demo specialist code: `123`.
+
+| Screen | Contents |
+|---|---|
+| **Buyer: check** | ad text field on the left; on the right a risk traffic light, the ad with highlighted quotes, a complex card (developer, stage, sale basis, source link), questions for the seller and the art. 23 check. “Insert example” loads a real public post |
+| **Buyer: registry** | large counters by status (no permit, basis exists, sources disagree, completed or no data); complex cards with photos from open catalogues (a complex without a photo gets a gradient tile with a letter, never an invented picture); each card has a “Where the data comes from” section with date, basis and links |
+| **Buyer: what to know** | four topics (ways to sell, akimat permit, checking a developer, where to report) open the chat; answers are assembled by code from the law and official pages, with links |
+| **Specialist** | art. 23 summary, counters, a record table with priority, quote and an “Open source” button (Instagram post, catalogue page); a record from an uploaded file without a link says so; filters by priority, date and “no permit number”; Excel, JSON, briefing, scan, JSONL upload |
+| **Chat on the right** | for buyer and specialist; answers are copyable; specialist commands: Excel, briefing, what to check first, source conflicts, scan, a draft letter to the developer |
+
+Everything works in RU and KK; the switch is in the header.
+
+---
+
+## ⚖️ Article 23 ad x-ray
+
+Beyond “is the complex on the list”, the service checks **the advertisement itself against the law**. Article 23 of Law of the Republic of Kazakhstan No. 486-V “On shared participation in housing construction” requires an advertisement of flats in a house under construction to state the number and date of the akimat permit (or of the guarantee contract) and data about the developer and the authorized company ([adilet.zan.kz](https://adilet.zan.kz/rus/docs/Z1600000486), read on 28 Nov 2026).
+
+[`adal/ad_law.py`](adal/ad_law.py) turns the three requirements into a text check: “found” with a verbatim quote, “number without date”, or “not found in the text”. Result across the whole feed, for the specialist:
+
+> **0 of 42** developer posts on Instagram contain a permit number and date; 2 name the developer.
+
+This is a reason to request documents, not proof of a violation: the details may be in the picture, and only the text is checked. Numbers are computed on the fly from the stored feed and change after every scan. Catalogue pages (Korter) are not checked: that is platform text, not a developer's ad.
 
 ---
 
 ## 🏗 Architecture
 
-> **The language model proposes, code decides.** The model writes no facts: every claim is verified by a program, and answers are assembled by code from the registry, the feed and the checker.
+> **The language model proposes, code decides.** The model writes no facts: every statement is verified by a program, and answers are assembled by code from the registry, the feed, the law and the check results.
 
 ```mermaid
 flowchart LR
     subgraph SRC[Open sources]
-      K[Korter<br/>complex pages]
+      K[Korter<br/>complex catalogue]
       T[Telegram<br/>Mangystau channel]
       I[Instagram<br/>public posts]
     end
     SRC -->|robots.txt · 1 req/s| P[Parse → text]
     P --> CK[check]
     REG[(Aktau registry<br/>source · date)] --> CK
+    CK --> AD[Art. 23<br/>ad x-ray]
     CK --> FEED[(Feed<br/>priorities)]
+    AD --> FEED
     FEED --> DESK[Specialist desk<br/>table · Excel · JSON · briefing]
     FEED --> BOT[Assistant RU/KK]
-    REG --> PUB[Public resident chat]
+    REG --> PUB[Buyer check]
 ```
 
 ```mermaid
 flowchart LR
-    A[Text<br/>ru · kk · mixed] --> B[Match complex]
+    A[Text<br/>ru · kk · mixed] --> B[Complex matching]
     A --> C[Payment schemes<br/>rules + KazLLM]
     C --> D{Check 1<br/>quote verbatim<br/>in the text?}
     D -->|no| X[Discard]
-    D -->|yes| E{Check 2<br/>quote has words<br/>of this scheme?}
+    D -->|yes| E{Check 2<br/>quote has words<br/>of this very scheme?}
     E -->|no| X
     E -->|yes| F[Risk ladder]
     B --> F
     F --> G[Risk + evidence<br/>advice in ru and kk]
 ```
 
+| Module | Purpose |
+|---|---|
+| [`adal/match.py`](adal/match.py) | complex matching: names in three scripts, diacritics, record validity dates |
+| [`adal/extract.py`](adal/extract.py) | payment schemes: rules + KazLLM, two checks on the model's answer |
+| [`adal/risk.py`](adal/risk.py) | risk ladder from the brief |
+| [`adal/ad_law.py`](adal/ad_law.py) | art. 23 ad x-ray |
+| [`adal/pipeline.py`](adal/pipeline.py) | `check()`: text in, brief-schema answer out, `evidence` with quotes and registry data |
+| [`adal/knowledge.py`](adal/knowledge.py) | reference answers of the assistant: every topic cites a law article and official pages |
+| [`adal/chat.py`](adal/chat.py) | assistant: intents, tools, RU/KK answers |
+| [`adal/monitor.py`](adal/monitor.py), [`adal/instagram.py`](adal/instagram.py) | radar: crawling open pages, priorities, feed; official Graph API with the operator's token |
+| [`adal/images.py`](adal/images.py) | complex photos from open catalogues (og:image), with the source named |
+| [`adal/reports.py`](adal/reports.py), [`adal/xlsx.py`](adal/xlsx.py) | Excel (own .xlsx writer), JSON, briefing |
+| [`adal/web.py`](adal/web.py), [`web/index.html`](web/index.html) | server and site |
+
 ### 🧭 Decisions and rationale
 
-| Decision | Why | Backed by |
+| Decision | Why | Evidence |
 |---|---|---|
-| Rules compute risk, not the model | The law is formalisable; the model must not change the verdict | the brief's ladder, appendix tests |
-| Two quote checks instead of one | A verbatim quote does not prove the scheme | measured: precision 0.11 → 1.00; [Verifiable by Construction](https://arxiv.org/abs/2609.15964), [Show Your Work](https://pmc.ncbi.nlm.nih.gov/articles/PMC13252682/) |
-| Standard library only | Jury runs it without installing anything; no supply chain | 7-line `Dockerfile` |
-| Registry records carry `valid_from`/`valid_to` | A 2025 ad cannot be judged by a 2026 record | test `listing_older_than_registry_record` |
-| Source conflict yields "undetermined" | A warning beats a confident error (Aqbosaga, TaRas) | `document_ref`, UI warning |
-| Closed platforms are not read | Site terms and bot protection; no circumvention | Krisha.kz answers 468, OLX and Homsters 403 |
-| Chat intent by rules; the model only picks a word from a whitelist | A small model is unstable; code builds the answer | `adal/chat.py`, routing tests |
-| Exports for specialists only | Different audiences and rights | demo access code `123`, in-memory token, 401 without it |
+| Rules compute risk, not the model | The law is formalizable; a model must not change the verdict | brief ladder, Appendix A tests |
+| Two quote checks instead of one | A verbatim quote does not prove a scheme | measured: precision 0.11 → 1.00 ([Verifiable by Construction](https://arxiv.org/abs/2609.15964), [Show Your Work](https://pmc.ncbi.nlm.nih.gov/articles/PMC13252682/)) |
+| Standard library only | The jury runs it with no installation | a 7-line `Dockerfile` |
+| Registry records with `valid_from`/`valid_to` | A 2025 ad cannot be judged by a 2026 record | test `listing_older_than_registry_record` |
+| Conflicting sources give “undetermined” | A warning beats a confident mistake (Akbosaga, TaRas) | `document_ref` field, warning on the site |
+| Assistant answers are assembled by code | A law or a link must not be invented | [`adal/knowledge.py`](adal/knowledge.py), sources on every answer |
+| Closed platforms are not read | Site terms and bot protection | OLX and Homsters disallow robots, WhatsApp is closed |
+| Exports for specialists only | Different audiences and rights | access code, in-memory token, 401 without a token |
 
 ---
 
-## 🤖 Assistant and access
+## 📊 Metrics on validation
 
-Two modes with different rights. A **resident** sees the registry and a complex's general status and can check any text. A **specialist** (access code) gets the feed, priorities, exports and commands.
+**Sample:** 28 real texts (25 Kazakh or mixed), labels set by the author and checked against the registry. **Honest warning:** the rules were written on these same texts, so this is a training-set estimate; there is no independent validation (at least 50 ads). Metrics follow the brief's formulas: `python3 -m adal.evaluate` (result in [`docs/metrics.json`](docs/metrics.json)).
 
-| Specialist command (RU/KK) | What it does |
-|---|---|
-| "Export problem complexes to Excel" | `.xlsx` with sheets "Problem complexes", "Feed", "Meta" |
-| "Export JSON" | full data for the agency's systems |
-| "Make a briefing for the meeting" | summary, table, actions, sources; download Markdown or open printable (PDF) |
-| "What to check first?" | top feed entries with quotes |
-| "Show source conflicts" | complexes where the official list and catalogues disagree |
-| "Run a scan" | starts the radar and shows live progress |
-| "Draft a letter to the developer" | draft document request citing law № 486-V (needs a lawyer's review) |
-| "Tell me about ЖК Terra Nova" | card with developer, status, source and the ads found |
-
-For a resident the assistant answers "Is it safe to buy in ЖК …?": status per registry on the source date, what it means for payments before commissioning, what to ask the seller. **An unknown complex is never declared safe.**
-
----
-
-## 🛰 Monitoring radar
-
-| Source | How we read it | What we get |
-|---|---|---|
-| **Korter** (Aktau new-build catalogue) | automatic, public pages, `robots.txt`, 1 req/s | complex, developer, build stage, installments, photo |
-| **Telegram channel of the Mangystau communication center** | automatic, `t.me/s/` | official messages about shareholders and complexes (~190 posts checked) |
-| **Instagram** | three lawful routes: (1) public posts via search-engine indexes, 27 records with direct links already in the feed; (2) the official Instagram Graph API, Business Discovery, with the operator's token ([`adal/instagram.py`](adal/instagram.py)); (3) a specialist pastes a link to a suspicious post | captions, post links, photos |
-| Krisha.kz, OLX, WhatsApp | **not read** | closed to robots or forbidden by terms |
-
-**"Check first"** priority: the complex is under construction, sells with an unprotected scheme and either is confirmed to have no permit or is absent from objects holding a guarantee or permit. Absence from the registry is a reason to check, not proof of a violation.
-
----
-
-## 📊 Validation metrics
-
-**Sample:** 28 real texts (25 Kazakh or mixed), labels set by the author and cross-checked against the registry. **Honest warning:** the rules were written on these same texts, so this is an in-sample estimate; we have no independent validation set (at least 50 listings fixed in advance). Metrics follow the brief's formulas: `python3 -m adal.evaluate` (output in [`docs/metrics.json`](docs/metrics.json)), predictions in [`data/predictions_val.jsonl`](data/predictions_val.jsonl).
-
-| Metric (brief's formulas) | System | Keyword baseline | System, Kazakh and mixed only |
+| Metric (brief formulas) | System | Keyword baseline | kk and mixed |
 |---|---|---|---|
-| Match accuracy (`match_status` + `complex_id`) | **0.964** | 0.036 | 0.960 |
+| Matching accuracy (`match_status` + `complex_id`) | **0.964** | 0.036 | 0.960 |
 | recall(red) | 1.000 | 1.000 | 1.000 |
-| FPR(red) (lower is better) | **0.000** | 0.136 | 0.000 |
+| FPR(red), lower is better | **0.000** | 0.136 | 0.000 |
 | macro-F1 over flags (5 of 9 defined) | **0.933** | 0.400 | 0.933 |
-| Weighted risk F1: brief's formula / over defined classes | **0.833 / 1.000** | 0.267 | 0.833 / 1.000 |
+| Weighted risk F1: brief formula / defined classes | **0.833 / 1.000** | 0.267 | 0.833 / 1.000 |
 
-- **Baseline:** keywords only, no registry or dates: any payment-scheme keyword means red. The registry and dates remove false reds (FPR 0.136 → 0.000) and enable complex matching (0.04 → 0.96).
-- **Undefined:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` and the `green` level have no example in our data, so their F1 is undefined. The brief's formula counts such classes as zero; the second number excludes them.
-- **Per-flag F1:** `no_permit` 1.00; `early_booking` 1.00; `direct_installment` 1.00; `completed` 1.00; `unknown_object` 0.67.
-- **Where the system errs (example):** text `AKT-R-002` names "Актау Террасса Таунхаусный городок" without the words "ЖК" or "Residence". The system does not recognise the name and returns `insufficient_data` asking to clarify the complex; it should return `not_found` with `unknown_object`. Cause: names outside the registry are found by markers ("ЖК", "Residence", "Towers", "Plaza", …), not by a language model.
-
-### 🤖 What role the language model plays
-
-The main mode runs **without a model**: rules give precision on explicit wording, the registry gives evidence. KazLLM is optional (`--llm`) as a second reader for paraphrases; the brief allows such a hybrid but every model output must carry evidence. We added two checks: the quote is verbatim in the text and contains the words of that very scheme. On 28 texts the model alone had precision 0.11 (24 false positives), with the two checks 1.00 but recall 0.22 ([experiment](docs/llm_experiment.json), `python3 -m adal.evaluate --llm`). So the model does not replace the rules. It also picks a word from a command whitelist when the chat did not understand a phrase.
-
-### 💸 Cost, speed, licences
-
-- **Main mode:** 0 ₸ per 1,000 listings, no network or keys. Speed: 28 texts in 0.13 s including interpreter start; 1,000 was not measured.
-- **KazLLM:** cost per 1,000 listings not calculated, Alem Plus pricing not checked; off by default. Per ISSAI's model card it is based on Llama 3.1 (check the Llama 3.1 licence terms); weights are not in the repository.
-- **Code:** Python (standard library); no repository licence set.
+- **Baseline:** keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000) and give complex matching (0.04 → 0.96).
+- **Undefined:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` and the `green` level have no example in the data.
+- **Where the system errs:** text `AKT-R-002` names “Aktau Terrassa Townhouse town” without the words “ЖК” or “Residence”; the system returns `insufficient_data` instead of `not_found`. Names outside the registry are found by markers, not by a model.
+- **Role of the model:** the main mode works without a model (0 ₸ per 1,000 ads, no network). KazLLM (`--llm`) as a second reader had precision 0.11 on the 28 texts, 1.00 with the two checks but recall 0.22 ([experiment](docs/llm_experiment.json)), so it does not replace the rules. KazLLM cost per 1,000 ads is not calculated; the Llama 3.1 licence the model is based on must be checked separately.
 
 ---
 
-## 🔬 R&D and sources of ideas
+## 🗂 Data and sources
 
-| Source | What it showed | How we used it |
-|---|---|---|
-| [Verifiable by Construction](https://arxiv.org/abs/2609.15964) (arXiv, 2026) | Models quote almost every claim verbatim but fully substantiate only part (best: 98.0% quoted, 37.1% substantiated) | Two checks instead of one |
-| [Show Your Work](https://pmc.ncbi.nlm.nih.gov/articles/PMC13252682/) (Cureus, 2026) | Substring-checked quotes give an audit trail, yet only 48–79% are semantically supported | Independent confirmation of our measurement |
-| [Traceable by Design](https://arxiv.org/abs/2605.30995) (arXiv, 2026) | Pipeline and dashboard for regulatory submissions, each extraction tied to a quote | Template for the specialist feed |
-| [GopherCite](https://arxiv.org/abs/2203.11147) (DeepMind, 2022) | A model with verified quotes that abstains when unsure | "Insufficient data" instead of guessing |
-| [Regtech for tax authorities on Instagram](https://arxiv.org/abs/2007.13525) (2020) | A tool helps a regulator find suspicious Instagram posts | The setting: social-media monitoring as an agency tool; theirs is multimodal, ours text so far |
-| [Sherkala-Chat](https://arxiv.org/abs/2503.01493), [KazMMLU](https://arxiv.org/abs/2502.12829), [Left Behind](https://arxiv.org/abs/2603.21036) | Kazakh is low-resource: models weaker, a 13.8–16.7 pp gap | Explains KazLLM's weakness in our test |
-| [FADAML](https://arxiv.org/abs/2501.10848) (Vietnam, 2025) | Fake real-estate ad detection, 91.5% accuracy | Contrast: they detect "fake" with no source of truth; we check against a registry |
-| **Neighbour's experience: Russia, [EISZhS "наш.дом.рф"](https://наш.дом.рф/)** | A unified open housing-construction system and a public [registry of problem objects](https://наш.дом.рф/сервисы/каталог-новостроек/список-проблемных-объектов) with search | "Open registry first": here `homeportal.kz` plays that role; we add an ad-monitoring layer |
-
----
-
-## 🗂 Data
-
-The organizers provided no data, so everything comes from open sources. **No synthetic data.**
-
-| File | Content |
+| File | Contents |
 |---|---|
-| [`data/registry.csv`](data/registry.csv) | 18 Aktau complexes: names, developer, BIN (where confirmed), address, stage, basis, dates, source |
-| [`data/listings_val.jsonl`](data/listings_val.jsonl) | 28 real texts in the brief's format (`listing_id`, `source`, `date`, `text`, …), phones and names replaced with `<phone>`, `<name>`; there is no separate training part |
-| [`data/predictions_val.jsonl`](data/predictions_val.jsonl) | `adal check` output on these texts |
-| [`data/market_prices.csv`](data/market_prices.csv) | official average new-build prices for Aktau city, 13 months (no district data) |
-| [`data/labels_proposed.jsonl`](data/labels_proposed.jsonl) | preliminary labels and evidence quotes |
-| [`data/social_sources.json`](data/social_sources.json) | texts with links to public accounts |
-| [`data/feed.json`](data/feed.json) | radar feed, produced by scanning |
-| [`schemas/`](schemas/) | JSON schemas for input and output |
+| [`data/registry.csv`](data/registry.csv) | 18 Aktau complexes: names, developer, address, stage, basis, dates, sources |
+| [`data/listings_val.jsonl`](data/listings_val.jsonl) | 28 real texts in the brief's format; phones and names replaced with `<phone>`, `<name>` |
+| [`data/predictions_val.jsonl`](data/predictions_val.jsonl), [`data/labels_proposed.jsonl`](data/labels_proposed.jsonl) | run output and proposed labels with quotes |
+| [`data/feed.json`](data/feed.json), [`data/images.json`](data/images.json) | radar feed and complex photos (produced by scanning) |
+| [`data/market_prices.csv`](data/market_prices.csv) | official average new-build prices of Aktau, 13 months |
 
-**Findings absent from any ready-made data:** Aqbosaga is listed as unfinished by the akimat (2026-09-02) while two catalogues say it is commissioned; TaRas: the akimat says unfinished, Korter says "4 houses delivered". Both conflicts are recorded, not hidden. Registry sources: Mangystau construction department notices ([1](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru), [2](https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru)), KZhK registry (homeportal.kz), Aktau akimat, catalogues.
+**Official sources** (opened and read on 28 Nov 2026): [Law No. 486-V](https://adilet.zan.kz/rus/docs/Z1600000486) (art. 7, 12, 12-1, 18, 23, 41); housing portal [homeportal.kz](https://homeportal.kz/) (section “Shared-construction objects”); BIN search at [stat.gov.kz](https://stat.gov.kz/ru/juridical/by/bin/); [Mangystau Construction Department](https://www.gov.kz/memleket/entities/mangystau-str?lang=ru) and its [list of complexes without a permit of 2 Sep 2026](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru); [Committee for Construction and Housing Affairs](https://www.gov.kz/memleket/entities/kds?lang=ru).
+
+**Krisha.kz articles for buyers** (links only, no copied text; in Russian): [How to check a developer](https://krisha.kz/content/articles/2023/kak-proverit-zastroyshchika), [How to check a developer online](https://krisha.kz/content/news/2025/2025-kak-proverit-zastroyschika-onlayn), [How to buy safely from a developer in 2026](https://krisha.kz/content/articles/2026/2026-kak-bezopasno-kupit-kvartiru-u-zastroyschika-v-2026-godu), [Shared-participation contract: what it must contain](https://krisha.kz/content/articles/2025/2025-dogovor-dolevogo-uchastiya-chto-v-nem-dolzhno-byt). They appear on the site and in assistant answers as “read also”.
+
+**Findings that were not in any ready data:** Akbosaga is listed as unfinished by the akimat while two catalogues say the house is delivered; TaRas: the akimat treats it as unfinished, Korter says “4 houses delivered”. ЖК Park Side: developer TOO “Keys Group” ([inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), 2 Oct 2026), no permit to attract buyers' money ([Aktau akimat, 13 Oct 2026](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)). Terra Nova: the registry says ABK Stroy, Homsters says Aruana Qurylys; marked “to verify”. Conflicts are recorded, not hidden.
+
+### 🛰 Radar
+
+| Source | How we read it |
+|---|---|
+| **Korter** | public pages, `robots.txt`, 1 request/s: complex, developer, stage, instalments, photo |
+| **Telegram channel of the Mangystau Public Communications Centre** | `t.me/s/`: official messages about share-holders and complexes |
+| **Instagram** | public posts through a search index (27 with direct links), the official Graph API with the operator's token; a specialist pastes a link to a suspicious post |
+| Krisha.kz, OLX, WhatsApp | ads are not read; from Krisha we take only photos from complex pages that `robots.txt` allows, and article links |
 
 ---
 
 ## 🔒 Security and ethics
 
-- **People's data:** phones, names and personal accounts removed; links only to companies' public accounts.
-- **Robots:** `robots.txt` honoured, one request per second, an honest `User-Agent`; closed platforms are not read.
-- **Access:** exports, feed and scanning require a token issued for the access code; attempt limit; 401 without a token.
-- **Secrets:** only in a local `.env` not in git; the server logs neither request bodies nor keys.
-- **Wording:** absence from the registry is a reason to check, not an accusation; the letter draft is marked as needing a lawyer.
+- **People's data:** phones, names and personal accounts are removed; links only to public company accounts.
+- **Robots:** `robots.txt` is respected, one request per second, an honest `User-Agent`.
+- **Access:** exports, the feed and scanning only with a token issued for the access code; attempts are rate-limited; 401 without a token.
+- **Secrets:** only in a local `.env` that is not in git; the server log writes no request bodies or keys.
+- **Wording:** absence from the registry or from the text is a reason to check, not an accusation; the draft letter requires a lawyer's review.
 
 ---
 
-## 🚀 Run and reproduce
+## 🚀 Run
 
 ```bash
 git clone <repo> && cd hack-13240e65-zerolatency
-python3 -m adal.web                 # site http://127.0.0.1:8000; demo specialist code `123`
+python3 -m adal.web            # site http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN in .env)
 python3 -m adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl
-python3 -m pytest -q                # 43 passed
-python3 tools/check_links.py        # README link check
-make predict                        # the same in clean Docker
+python3 -m pytest -q           # 51 passed
+python3 tools/check_links.py   # README link check
+make predict                   # the same in a clean Docker (INPUT=… OUTPUT=…)
 ```
 
-No dependencies. A KazLLM key is only needed for `--llm`, evaluation and the optional chat mode; it lives in `.env` (`KAZLLM_API_KEY=...`). A fixed specialist code is set with `SPECIALIST_PIN` in `.env`.
-
----
+No dependencies and no key needed. The KazLLM key is only for `--llm` and the model evaluation; it lives in `.env` (`KAZLLM_API_KEY=...`).
 
 ## ⚠️ Limitations and plan
 
-- 28 real texts, 15 of them marked "needs review". Instagram feeds behind a login are not read by robots (terms violation); a search index and the official API are used instead.
-- `price_anomaly` and `developer_mismatch` exist in the ladder but are off: no reliable per-district price median, most developer BINs unknown.
-- Kazakh template answers should be proofread by a native speaker; Alem Plus data-handling terms were not verified.
-- **Plan:** a Telegram bot for residents on the same tools, per-district price medians, a daily radar run with notifications about new red entries.
+- 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample. The Instagram feed behind a login is not read by robots (it would break the terms).
+- Photos exist for 10 of 18 complexes: the rest have none in open sources available to robots; a gradient tile stands in.
+- The art. 23 x-ray checks only the text; details inside a picture are not seen.
+- `price_anomaly` and `developer_mismatch` are implemented but switched off: no reliable per-district price medians and no BINs for most developers.
+- The Kazakh template answers should be proofread by a native speaker.
+- **Plan:** a Telegram bot on the same tools, text recognition on images, per-district price medians, a daily radar run with a notice about new red records.
 
 ## 🤖 AI and third-party components · 👥 Team
 
 | Component | Role |
 |---|---|
-| **Claude Code** (Anthropic, Claude Sonnet 5.5) | AI development assistant: code, tests, source search and verification. Marked in commits with `Co-Authored-By`. Decisions and result checks are the author's |
-| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader of text and chat intent classifier, off by default |
-| ECC plugin for Claude Code; Firecrawl (MCP) | development and data-collection tools, not part of the repo |
+| **Claude Code** (Anthropic, Claude Sonnet 5.5) | AI development assistant: code, tests, finding and checking sources. Decisions and result review stay with the author |
+| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader of the text and chat intent classifier, off by default |
+| ECC plugin for Claude Code; Firecrawl (MCP) | development and data-collection tools, not part of the repository |
+| Inter and Source Serif 4 fonts (Google Fonts, OFL) | site typography |
 | Python (stdlib), pytest | runtime and tests |
 
-Team **zerolatency**: solo participant, Aktau. Keys live only in a local `.env`.
-
+Team **zerolatency**: a solo participant, Aktau. Keys live only in a local `.env`.
