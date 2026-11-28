@@ -1,0 +1,66 @@
+"""Thin client for the Alem Plus OpenAI-compatible chat endpoint (KazLLM / AlemLLM).
+
+The key is read from the environment (ALEM_API_KEY), never from code. Without a key the
+caller gets LlmUnavailable and falls back to the rule-based path, so the demo runs keyless.
+"""
+import json
+import os
+import urllib.error
+import urllib.request
+from collections.abc import Callable
+from dataclasses import dataclass
+
+DEFAULT_URL = "https://llm.alem.ai/v1/chat/completions"
+DEFAULT_MODEL = "kazllm"
+DEFAULT_TIMEOUT_S = 60
+
+Transport = Callable[[str, dict, dict, int], dict]
+
+
+class LlmUnavailable(Exception):
+    """No key configured, or the service did not answer usefully."""
+
+
+@dataclass(frozen=True)
+class LlmConfig:
+    api_key: str | None
+    url: str = DEFAULT_URL
+    model: str = DEFAULT_MODEL
+    timeout_s: int = DEFAULT_TIMEOUT_S
+
+    @classmethod
+    def from_env(cls) -> "LlmConfig":
+        return cls(
+            api_key=os.environ.get("ALEM_API_KEY") or None,
+            url=os.environ.get("ALEM_URL", DEFAULT_URL),
+            model=os.environ.get("ALEM_MODEL", DEFAULT_MODEL),
+        )
+
+
+def _http_post(url: str, headers: dict, payload: dict, timeout_s: int) -> dict:
+    request = urllib.request.Request(
+        url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), headers=headers, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout_s) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+        raise LlmUnavailable(f"request failed: {type(error).__name__}") from error
+
+
+def chat(
+    config: LlmConfig,
+    messages: list[dict],
+    *,
+    temperature: float = 0.0,
+    transport: Transport = _http_post,
+) -> str:
+    if not config.api_key:
+        raise LlmUnavailable("ALEM_API_KEY is not set")
+    headers = {"Authorization": f"Bearer {config.api_key}", "Content-Type": "application/json"}
+    payload = {"model": config.model, "messages": messages, "temperature": temperature}
+    body = transport(config.url, headers, payload, config.timeout_s)
+    try:
+        return body["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as error:
+        raise LlmUnavailable("unexpected response shape") from error
