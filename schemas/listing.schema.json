@@ -2,13 +2,61 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Listing",
   "type": "object",
-  "required": ["listing_id", "text", "lang", "published_at", "source"],
+  "required": [
+    "listing_id",
+    "text",
+    "lang",
+    "published_at",
+    "source"
+  ],
   "additionalProperties": false,
   "properties": {
-    "listing_id": {"type": "string"},
-    "text": {"type": "string", "minLength": 1, "description": "Anonymized: phones, names and URLs replaced with <phone>, <name>, <url>."},
-    "lang": {"enum": ["ru", "kk", "mixed"]},
-    "published_at": {"type": "string", "format": "date"},
-    "source": {"enum": ["real", "synthetic"], "description": "Synthetic items are reported separately."}
+    "listing_id": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Anonymized: phones, names and URLs replaced with <phone>, <name>, <url>."
+    },
+    "lang": {
+      "enum": [
+        "ru",
+        "kk",
+        "mixed"
+      ]
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "null when the screenshot did not show a date."
+    },
+    "source": {
+      "enum": [
+        "real",
+        "synthetic"
+      ],
+      "description": "Synthetic items are reported separately."
+    },
+    "channel": {
+      "enum": [
+        "instagram",
+        "olx",
+        "telegram",
+        "web"
+      ],
+      "description": "Where the public post was seen."
+    },
+    "account_type": {
+      "enum": [
+        "developer",
+        "developer_agency",
+        "agency",
+        "realtor"
+      ]
+    }
   }
 }

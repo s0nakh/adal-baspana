@@ -31,7 +31,7 @@ class LlmConfig:
     @classmethod
     def from_env(cls) -> "LlmConfig":
         return cls(
-            api_key=os.environ.get("ALEM_API_KEY") or None,
+            api_key=os.environ.get("ALEM_API_KEY") or os.environ.get("KAZLLM_API_KEY") or None,
             url=os.environ.get("ALEM_URL", DEFAULT_URL),
             model=os.environ.get("ALEM_MODEL", DEFAULT_MODEL),
         )
