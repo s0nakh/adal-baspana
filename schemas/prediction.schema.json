@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prediction",
+  "type": "object",
+  "required": ["listing_id", "complex_id", "match_status", "match_confidence", "construction_scope", "price_kind", "flags", "risk", "evidence", "advice_ru", "advice_kk"],
+  "additionalProperties": false,
+  "properties": {
+    "listing_id": {"type": "string"},
+    "complex_id": {"type": ["string", "null"]},
+    "match_status": {"enum": ["matched", "not_found", "insufficient_data"]},
+    "match_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "construction_scope": {"enum": ["pre_completion", "completed", "unknown"]},
+    "price_kind": {"enum": ["full", "deposit", "monthly", "unknown"]},
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["no_permit", "unknown_object", "preliminary_contract", "early_booking", "direct_installment", "share_scheme", "developer_mismatch", "price_anomaly", "completed"]}
+    },
+    "risk": {"enum": ["red", "yellow", "green", "insufficient_data", "not_applicable"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["flag", "type"],
+        "properties": {
+          "flag": {"type": "string"},
+          "type": {"enum": ["text", "registry", "lookup", "calculation"]},
+          "quote": {"type": "string"},
+          "complex_id": {"type": "string"},
+          "source_ref": {"type": "string"},
+          "field": {"type": "string"},
+          "value": {}
+        }
+      }
+    },
+    "advice_ru": {"type": "string"},
+    "advice_kk": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"match_status": {"const": "matched"}}}, "then": {"properties": {"complex_id": {"type": "string"}}}},
+    {"if": {"properties": {"match_status": {"enum": ["not_found", "insufficient_data"]}}}, "then": {"properties": {"complex_id": {"type": "null"}}}}
+  ]
+}

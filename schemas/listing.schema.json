@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Listing",
+  "type": "object",
+  "required": ["listing_id", "text", "lang", "published_at", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "listing_id": {"type": "string"},
+    "text": {"type": "string", "minLength": 1, "description": "Anonymized: phones, names and URLs replaced with <phone>, <name>, <url>."},
+    "lang": {"enum": ["ru", "kk", "mixed"]},
+    "published_at": {"type": "string", "format": "date"},
+    "source": {"enum": ["real", "synthetic"], "description": "Synthetic items are reported separately."}
+  }
+}
