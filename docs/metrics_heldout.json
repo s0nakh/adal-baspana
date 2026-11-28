@@ -1,0 +1,88 @@
+{
+ "system": {
+  "n": 55,
+  "match_accuracy": 0.982,
+  "recall_red": 1.0,
+  "fpr_red": 0.0,
+  "macro_f1_flags_defined": 0.933,
+  "flags_defined": 5,
+  "flags_undefined": [
+   "preliminary_contract",
+   "share_scheme",
+   "developer_mismatch",
+   "price_anomaly"
+  ],
+  "flag_f1": {
+   "no_permit": 1.0,
+   "unknown_object": 0.667,
+   "preliminary_contract": null,
+   "early_booking": 1.0,
+   "direct_installment": 1.0,
+   "share_scheme": null,
+   "developer_mismatch": null,
+   "price_anomaly": null,
+   "completed": 1.0
+  },
+  "risk_weighted_f1_brief": 0.833,
+  "risk_weighted_f1_renormalised": 1.0,
+  "risk_f1": {
+   "red": 1.0,
+   "yellow": 1.0,
+   "green": null,
+   "insufficient_data": 1.0,
+   "not_applicable": 1.0
+  },
+  "risk_undefined": [
+   "green"
+  ],
+  "gold_risk_counts": {
+   "red": 13,
+   "yellow": 30,
+   "green": 0,
+   "insufficient_data": 8,
+   "not_applicable": 4
+  }
+ },
+ "baseline": {
+  "n": 55,
+  "match_accuracy": 0.055,
+  "recall_red": 1.0,
+  "fpr_red": 0.048,
+  "macro_f1_flags_defined": 0.4,
+  "flags_defined": 5,
+  "flags_undefined": [
+   "preliminary_contract",
+   "share_scheme",
+   "developer_mismatch",
+   "price_anomaly"
+  ],
+  "flag_f1": {
+   "no_permit": 0.0,
+   "unknown_object": 0.0,
+   "preliminary_contract": null,
+   "early_booking": 1.0,
+   "direct_installment": 1.0,
+   "share_scheme": null,
+   "developer_mismatch": null,
+   "price_anomaly": null,
+   "completed": 0.0
+  },
+  "risk_weighted_f1_brief": 0.31,
+  "risk_weighted_f1_renormalised": 0.31,
+  "risk_f1": {
+   "red": 0.929,
+   "yellow": 0.0,
+   "green": 0.0,
+   "insufficient_data": 0.0,
+   "not_applicable": 0.0
+  },
+  "risk_undefined": [],
+  "gold_risk_counts": {
+   "red": 13,
+   "yellow": 30,
+   "green": 0,
+   "insufficient_data": 8,
+   "not_applicable": 4
+  }
+ }
+}
