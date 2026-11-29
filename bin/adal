@@ -1,0 +1,4 @@
+#!/bin/sh
+# The brief's command line: bin/adal check --listings ... --registry ... --prices ... --out ... (Python 3.10+, standard library only).
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m adal "$@"

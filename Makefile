@@ -6,7 +6,7 @@ OUTPUT ?= predictions_val.jsonl
 # Clean-container run required by the brief: no network, no key, rules only.
 predict:
 	docker build -t adal-baspana .
-	docker run --rm -v "$(CURDIR)":/work -w /work adal-baspana \
+	docker run --rm --network none -v "$(CURDIR)":/work -w /work adal-baspana \
 		python -m adal check --listings $(INPUT) --registry data/registry.csv --prices data/market_prices.csv --out $(OUTPUT)
 
 predict-local:
