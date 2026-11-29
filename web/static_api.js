@@ -18,7 +18,8 @@
       chat: Object.fromEntries(Object.entries(D.re.chat).map(([k, v]) => [k, rx(v)])),
       knowledge: Object.fromEntries(Object.entries(D.re.knowledge).map(([k, v]) => [k, rx(v)])),
       markers: rx(D.re.markers), suffix: rx(D.re.suffix, "u"), phrase: rx(D.re.phrase, "u"), kazakh: rx(D.re.kazakh),
-      perM2: rx(D.re.per_m2), monthly: rx(D.re.monthly), deposit: rx(D.re.deposit),
+      perM2: rx(D.re.per_m2), monthly: rx(D.re.monthly), deposit: rx(D.re.deposit), neg: rx(D.re.neg),
+      pm2: rx(D.re.pm2, "giu"), pm2kk: rx(D.re.pm2kk, "giu"), area: rx(D.re.area, "giu"), total: rx(D.re.total, "giu"), legal: rx(D.re.legal, "giu"), dform: rx(D.re.dform),
     };
   }
   async function load(fetcher) {
@@ -63,27 +64,57 @@
   }
   function extractRules(text) {
     const found = {};
-    for (const [flag, re] of Object.entries(R.rules)) { const m = re.exec(text); if (m) found[flag] = lineAround(text, m.index, m.index + m[0].length); }
+    for (const [flag, re] of Object.entries(R.rules)) {
+      for (const m of text.matchAll(new RegExp(re.source, "giu"))) { const clause = lineAround(text, m.index, m.index + m[0].length); if (!R.neg.test(clause)) { found[flag] = clause; break; } }
+    }
     return found;
   }
 
   /* ---------- risk.py ---------- */
   const SCHEMES = ["preliminary_contract", "early_booking", "direct_installment", "share_scheme"];
-  function assess({ matchStatus, construction, basis, textFlags }) {
+  function assess({ matchStatus, construction, basis, textFlags, developerMismatch = false, priceAnomaly = false }) {
     const matched = matchStatus === "matched";
     const scope = !matched ? "unknown" : construction === "completed" ? "completed" : ["building", "problem"].includes(construction) ? "pre_completion" : "unknown";
     const flags = new Set(textFlags);
     const done = (risk) => ({ flags: [...flags].sort(), risk, scope });
+    if (priceAnomaly) flags.add("price_anomaly");
     if (matchStatus === "not_found") flags.add("unknown_object");
-    if (!matched) return done("insufficient_data");
-    if (scope === "completed") { flags.add("completed"); SCHEMES.forEach((f) => flags.delete(f)); return done("not_applicable"); }
+    if (matched && developerMismatch) flags.add("developer_mismatch");
+    if (!matched) return done(priceAnomaly ? "yellow" : "insufficient_data");
+    const independent = developerMismatch || priceAnomaly;
+    if (scope === "completed") { flags.add("completed"); SCHEMES.forEach((f) => flags.delete(f)); return done(independent ? "yellow" : "not_applicable"); }
     const noPermit = scope === "pre_completion" && basis === "confirmed_absent";
     if (noPermit) flags.add("no_permit");
     const hasScheme = SCHEMES.some((f) => flags.has(f)), building = construction === "building";
     if (building && noPermit && hasScheme) return done("red");
-    if (noPermit || construction === "problem" || (building && hasScheme)) return done("yellow");
+    if (independent || noPermit || construction === "problem" || (building && hasScheme)) return done("yellow");
     if (scope === "unknown" || !["permit", "guarantee"].includes(basis)) return done("insufficient_data");
     return done("green");
+  }
+
+  /* ---------- signals.py ---------- */
+  const num = (raw, th) => parseInt(raw.replace(/\D/g, ""), 10) * (th ? 1000 : 1);
+  function pricePerM2(text) {
+    const [lo, hi] = D.price_limits, found = [];
+    for (const re of [R.pm2, R.pm2kk]) for (const m of text.matchAll(re)) { const v = num(m[1], m[2]); if (v >= lo && v <= hi) found.push([v, trim(m[0])]); }
+    if (found.length) return found.reduce((a, b) => (b[0] < a[0] ? b : a));
+    const areas = new Set([...text.matchAll(R.area)].map((m) => Math.round(parseFloat(m[1].replace(",", ".")) * 100) / 100));
+    const totals = new Set(), quotes = [];
+    for (const m of text.matchAll(R.total)) { const v = m[1] ? parseInt(m[1].replace(/\D/g, ""), 10) : Math.trunc(parseFloat(m[2].replace(",", ".")) * 1e6); if (v >= 1e6) { totals.add(v); quotes.push(trim(m[0])); } }
+    if (areas.size !== 1 || totals.size !== 1) return null;
+    const v = Math.round([...totals][0] / [...areas][0]);
+    return v >= lo && v <= hi ? [v, quotes[0]] : null;
+  }
+  function medianFor(asOf) { const rows = D.medians, m = asOf.slice(0, 7), r = rows.find((x) => x[0] <= m) || rows[rows.length - 1]; return r ? [r[1], `${r[2]} ${r[0]}`] : null; }
+  function developerMention(text) {
+    const f = R.dform.exec(text); if (f) return trim(f[0]);
+    for (const w of text.matchAll(AD.word)) if (isUpper(w[1][0])) return trim(w[0]);
+    return "";
+  }
+  function devMismatch(text, regDev) {
+    if (!regDev || regDev === "unknown") return "";
+    const mention = developerMention(text), a = compact(regDev.replace(R.legal, " ")), b = compact(mention.replace(R.legal, " "));
+    return a.length < 3 || b.length < 3 || a.includes(b) || b.includes(a) ? "" : mention;
   }
 
   /* ---------- pipeline.py ---------- */
@@ -103,9 +134,13 @@
     const asOf = publishedAt || today();
     const m = matchComplex(text), item = m.complex;
     const inPeriod = !!item && validOn(item, asOf), identified = m.status === "matched", useReg = identified && inPeriod;
-    const quotes = extractRules(text);
-    const r = assess({ matchStatus: identified ? "matched" : m.status, construction: useReg ? item.construction_status : "unknown", basis: useReg ? item.basis_status : "unknown", textFlags: Object.keys(quotes) });
+    const quotes = extractRules(text), price = pricePerM2(text), median = medianFor(asOf);
+    const anomaly = !!(price && median && price[0] * 4 < 3 * median[0]), mismatch = useReg ? devMismatch(text, item.developer) : "";
+    const r = assess({ matchStatus: identified ? "matched" : m.status, construction: useReg ? item.construction_status : "unknown", basis: useReg ? item.basis_status : "unknown",
+      textFlags: Object.keys(quotes), developerMismatch: !!mismatch, priceAnomaly: anomaly });
     const evidence = Object.entries(quotes).filter(([f]) => r.flags.includes(f)).map(([flag, quote]) => ({ flag, type: "text", quote }));
+    if (r.flags.includes("price_anomaly")) evidence.push({ flag: "price_anomaly", type: "calculation", quote: price[1], field: "price_kzt_m2 < 0.75 * median_kzt_m2", value: { price_kzt_m2: price[0], median_kzt_m2: median[0], median_ref: median[1] } });
+    if (r.flags.includes("developer_mismatch")) evidence.push({ flag: "developer_mismatch", type: "text", quote: mismatch, field: "developer", value: item.developer });
     if (useReg) for (const field of ["basis_status", "construction_status"]) evidence.push({ flag: "no_permit", type: "registry", complex_id: item.complex_id, source_ref: item.source_ref.split(";")[0], field, value: item[field] });
     const key = lookupKey(text);
     if (m.status === "not_found") evidence.push({ flag: "unknown_object", type: "lookup", keys: [key], match_status: "not_found", registry_as_of: asOf });

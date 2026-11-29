@@ -5,6 +5,11 @@ const api = require(path.join(root, "web", "static_api.js"));
 const data = JSON.parse(fs.readFileSync(path.join(root, "dist", "static_data.json"), "utf8"));
 const texts = [...fs.readFileSync(path.join(root, "data", "listings_val.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).text),
   ...fs.readFileSync(path.join(root, "data", "heldout_feed.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).text)];
+texts.push(  // synthetic regression fixtures (offers vs mentions, price, developer), not data
+  "ЖК Terra Nova, 39 мкр. Внесите бронь 500 000 тг и закрепите квартиру за собой.", "ЖК Terra Nova, 39 мкр. Бронь бесплатная, деньги не принимаем до разрешения акимата.",
+  "ЖК Terra Nova. В статье говорится, что бронь опасна: не вносите деньги без разрешения.", "ЖК Terra Nova: только ипотека через банк, рассрочки нет.",
+  "ЖК Terra Nova, 39 мкр. Цена всего 150 000 тг за м², торопитесь.", "ЖК Terra Nova, 39 мкр. Застройщик: ТОО «Алем Строй». Квартиры в продаже.",
+  "ЖК Terra Nova, 39 мкр. Застройщик: ABK Stroy. Квартиры в продаже.", "Квартира 56 м2, 13.500.000 тг, ЖК Ақбосаға, 32а мкр");
 const messages = ["Как проверить застройщика?", "Какие ЖК без разрешения?", "Безопасно ли покупать в ЖК Terra Nova?", "Бронь и предварительный договор: это законно?",
   "Куда пожаловаться на недобросовестную рекламу?", "Нужно ли регистрировать договор долевого участия?", "Какая погода завтра?", "Құрылысшыны қалай тексеру керек?",
   "Terra Nova ТК-да сатып алу қауіпсіз бе?", "Қандай ТК рұқсатсыз?", "ЖК Вымышленный Парк. Бронь 500 000 тг, рассрочка без процентов, звоните сейчас, квартир мало!", "Расскажи про ЖК Мунара", "привет"];

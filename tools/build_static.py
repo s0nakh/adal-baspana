@@ -39,7 +39,7 @@ def js_re(pattern: str) -> str:
 def build_data() -> dict:
     import os
     os.environ["ADAL_QA_LLM"] = "0"
-    from adal import act, ad_law, chat, extract, knowledge, match, pipeline, qa, web
+    from adal import act, ad_law, chat, extract, knowledge, match, pipeline, qa, signals, web
     from adal.images import load_images
     from adal.reports import LABELS, briefing, catalog_candidates
 
@@ -53,7 +53,10 @@ def build_data() -> dict:
         "re": {"rules": {k: js_re(v.pattern) for k, v in extract.RULES.items()}, "chat": {k: js_re(v) for k, v in chat.PATTERNS.items()},
                "knowledge": {k: js_re(v) for k, v in knowledge.PATTERNS.items()}, "markers": js_re(match.COMPLEX_MARKERS.pattern), "suffix": js_re(match.COMPLEX_SUFFIX.pattern),
                "phrase": js_re(pipeline.COMPLEX_PHRASE.pattern), "per_m2": js_re(pipeline.PER_M2.pattern), "monthly": js_re(pipeline.MONTHLY.pattern), "deposit": js_re(pipeline.DEPOSIT.pattern),
-               "kazakh": chat.KAZAKH_LETTERS.pattern},
+               "kazakh": chat.KAZAKH_LETTERS.pattern, "neg": js_re(signals.NEGATION.pattern), "pm2": js_re(signals.PRICE_M2.pattern),
+               "pm2kk": js_re(signals.PRICE_M2_KK.pattern), "area": js_re(signals.AREA.pattern), "total": js_re(signals.TOTAL.pattern),
+               "legal": js_re(signals.LEGAL.pattern.replace("(?i)", "")), "dform": js_re(signals.DEVELOPER_FORM.pattern)},
+        "medians": [list(r) for r in signals.medians()], "price_limits": [signals.PRICE_MIN, signals.PRICE_MAX],
         "kk2ru": {chr(k): v for k, v in match.KK_TO_RU.items()},
         "registry": registry,
         "chat": {"T": chat.T, "ORDER": list(chat.ORDER), "SPECIALIST": list(chat.SPECIALIST_INTENTS)},
