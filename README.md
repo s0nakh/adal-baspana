@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-61%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-76%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)![SLIDES](https://img.shields.io/badge/SLIDES-SOON-2430ff?style=for-the-badge&logo=googleslides&logoColor=white)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 **[🌐 Живая версия](https://adal-baspana-zerolatency.netlify.app)** · [**💡 Суть**](#-суть) · [**🏗 Архитектура**](#-архитектура) · [**🔌 API**](#-api) · [**🧾 Акт и Solana**](#-акт-выявления-и-отметка-времени-в-solana) · [**📊 Метрики**](#-метрики-на-валидации) · [**🗂 Реестр**](#-реестр-и-его-актуализация) · [**🚀 Запуск**](#-запуск-и-развёртывание) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -49,14 +49,14 @@ _Проверка объявления по реестру разрешений 
 | Сопоставление ЖК, система против базового варианта | **0,964** против 0,036 |
 | FPR(red), система против базового варианта | **0,000** против 0,136 |
 | Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| Код / тесты / зависимости | 2 700 строк ядра / **61** тест / **0** (только stdlib) |
+| Код / тесты / зависимости | 2 700 строк ядра / **76** тест / **0** (только stdlib) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Лестница риска и флаги из ТЗ: [`adal/risk.py`](adal/risk.py), приложение А в [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); вывод по [`schemas/prediction.schema.json`](schemas/prediction.schema.json); страница жителя RU/KK, таблица специалиста с Excel и JSON |
-| Техническая реализация | 25 | [Архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); 61 тест, `Dockerfile`, `make predict`, статическая сборка |
+| Техническая реализация | 25 | [Архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); 76 тест, `Dockerfile`, `make predict`, статическая сборка |
 | Использование ИИ | 20 | KazLLM (Alem Plus) в трёх ролях под контролем кода: [второй читатель, классификатор намерений, ответы по корпусу](#-использование-alem-plus); замер слабых мест |
 | Применимость и масштаб | 15 | Автоматизирует ручной мониторинг соцсетей; [регламент пополнения реестра](#-реестр-и-его-актуализация); акт выявления с отметкой времени в блокчейне |
 | Презентация | 15 | [Живая версия](https://adal-baspana-zerolatency.netlify.app) на RU/KK, README на трёх языках, [SUBMISSION](SUBMISSION.md) |
@@ -193,11 +193,11 @@ sequenceDiagram
 | Точность сопоставления (`match_status` + `complex_id`) | **0,964** | 0,036 | 0,960 |
 | recall(red) | 1,000 | 1,000 | 1,000 |
 | FPR(red), чем меньше, тем лучше | **0,000** | 0,136 | 0,000 |
-| macro-F1 по признакам (определены 5 из 9) | **0,933** | 0,400 | 0,933 |
+| macro-F1 по признакам (определены 6 из 9) | **0,944** | 0,333 | 0,944 |
 | Взвешенный F1 риска: по формуле ТЗ / по определённым классам | **0,833 / 1,000** | 0,267 | 0,833 / 1,000 |
 
 - **Базовый вариант:** только ключевые слова, без реестра и дат. Реестр и даты убирают ложные красные (0,136 → 0,000).
-- **Не определены:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` и `green`: в данных нет примеров.
+- **Не определены:** для `preliminary_contract`, `share_scheme`, `developer_mismatch` и `green` в настоящих данных нет примеров; они проверены синтетическими регрессионными тестами (ниже). `price_anomaly` в метках добавлен по формуле ТЗ из цены за м², которую записал разметчик (`tools/apply_price_labels.py`).
 - **Где система ошибается:** `AKT-R-002` называет «Актау Террасса Таунхаусный городок» без слов «ЖК» или «Residence»; возвращается `insufficient_data` вместо `not_found`. Названия вне реестра ищутся по маркерам.
 - **Скорость и цена:** основной режим без модели: 28 текстов за 0,13 с вместе с запуском интерпретатора, 0 ₸ за 1 000 объявлений, без сети. Стоимость KazLLM на 1 000 объявлений не рассчитана.
 ### Второй набор: 55 постов радара ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl))
@@ -208,7 +208,7 @@ sequenceDiagram
 |---|---|---|
 | Точность сопоставления | **0,982** | 0,055 |
 | recall(red) / FPR(red) | 1,000 / **0,000** | 1,000 / 0,048 |
-| macro-F1 по признакам (5 определённых) | **0,933** | 0,400 |
+| macro-F1 по признакам (6 определённых) | **0,944** | 0,333 |
 | Взвешенный F1 риска (формула ТЗ) | **0,833** (1,000 по определённым классам) | 0,310 |
 
 Единственная ошибка: пост без названия ЖК, но со словами «тұрғын үй кешені» система считает «ЖК не найден», а метка «ЖК не назван». **Честная оговорка:** разметчик Claude Code того же ассистента, что писал правила, а источник тот же; набор показывает отсутствие подгонки под 28 текстов, но не заменяет независимую разметку людьми.
@@ -216,6 +216,22 @@ sequenceDiagram
 - **Модель как читатель:** на 28 текстах точность 0,11, с двумя проверками 1,00, полнота 0,22 ([эксперимент](docs/llm_experiment.json)); поэтому модель не заменяет правила.
 
 ---
+
+### Контрольные случаи и регрессионные тесты
+
+Синтетические тексты, написанные под правила ([`tests/test_regression_flags.py`](tests/test_regression_flags.py)); в метрики не входят. Покрыты все 9 признаков и все 5 уровней риска, плюс случаи «предложение или упоминание»: слово-триггер внутри отрицания или предупреждения не даёт флага.
+
+| Текст | Результат |
+|---|---|
+| «ЖК Terra Nova. Внесите бронь 500 000 тг» | `early_booking`, **красный** |
+| «ЖК Terra Nova. Бронь бесплатная, деньги не принимаем» | флага нет, жёлтый (нет разрешения) |
+| «В статье говорится, что бронь опасна» | флага нет |
+| «Только ипотека через банк, рассрочки нет» | `direct_installment` нет |
+| «Цена всего 150 000 тг за м²» | `price_anomaly` (меньше 75% средней цены по городу), доказательство-расчёт |
+| «Застройщик: ТОО «Алем Строй»» для ЖК с другим застройщиком | `developer_mismatch` |
+| ЖК не из реестра | `unknown_object`, «недостаточно данных» |
+
+Семь случаев приложения А ТЗ: [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py). Проверка выходного файла: `make validate` (схема, одна строка на вход, точные цитаты, ссылки и даты реестра).
 
 ## 🗂 Реестр и его актуализация
 
@@ -262,7 +278,7 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN)
 python3 -m adal.predict --input data/listings_val.jsonl --output predictions_val.jsonl
-python3 -m pytest -q           # 61 passed
+python3 -m pytest -q           # 76 passed
 python3 -m adal.evaluate       # метрики по формулам ТЗ
 python3 tools/check_links.py   # проверка ссылок README
 make predict                   # то же в чистом Docker
@@ -278,7 +294,7 @@ adal/        ядро: match · extract · risk · pipeline · ad_law · qa · k
 web/         index.html (сайт), static_api.js (JS-порт для статики)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       61 тест: приложение А ТЗ, сопоставление, схемы, чат, акт, QA, ст. 23, Ed25519 (RFC 8032)
+tests/       76 тест: приложение А ТЗ, сопоставление, схемы, чат, акт, QA, ст. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · build_static.py
 ```
 
@@ -287,7 +303,7 @@ tools/       check_links.py · build_static.py
 - Настоящих текстов 28, из них 15 помечены «нужна проверка»; метрики на обучающей выборке.
 - Фото есть у 10 из 18 ЖК; у остальных в открытых источниках для роботов снимков нет, вместо них нарисованная иллюстрация, а не фото здания.
 - Рентген по ст. 23 видит только текст, не изображение.
-- `price_anomaly` и `developer_mismatch` реализованы, но выключены: нет надёжных медиан по микрорайонам и БИН большинства застройщиков.
+- `price_anomaly` считается по официальной средней цене за м² по городу (данных по микрорайонам нет); `developer_mismatch` срабатывает, только когда объявление прямо называет застройщика.
 - Instagram за логином робот не читает; новые посты без токена Graph API специалист добавляет кнопкой «Добавить пост» (ссылка и текст).
 - Казахские шаблонные ответы стоит вычитать носителю языка.
 - **План:** Telegram-бот на тех же инструментах, распознавание текста на картинках, медианы цен, ежедневный запуск радара с уведомлением, запись реестра через интерфейс специалиста.

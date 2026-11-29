@@ -13,7 +13,7 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-61%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-76%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)![SLIDES](https://img.shields.io/badge/SLIDES-SOON-2430ff?style=for-the-badge&logo=googleslides&logoColor=white)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -49,14 +49,14 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 | Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
 | FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| Code / tests / dependencies | 2,700 lines of core / **61** tests / **0** (standard library only) |
+| Code / tests / dependencies | 2,700 lines of core / **76** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
 | Task solved | 25 | Risk ladder and flags from the brief: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page RU/KK, specialist table with Excel and JSON |
-| Technical implementation | 25 | [Architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); 61 tests, `Dockerfile`, `make predict`, a static build |
+| Technical implementation | 25 | [Architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); 76 tests, `Dockerfile`, `make predict`, a static build |
 | Use of AI | 20 | KazLLM (Alem Plus) in three roles under code control: [second reader, intent classifier, answers over a corpus](#-use-of-alem-plus); weak spots measured |
 | Applicability and scale | 15 | Automates manual social-media monitoring; a [registry maintenance procedure](#-the-registry-and-how-to-keep-it-current); an evidence act with a blockchain timestamp |
 | Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, README in three languages, [SUBMISSION](SUBMISSION.md) |
@@ -193,7 +193,7 @@ Every specialist action (login, failed login, scan, upload and adding a post, ex
 | Matching accuracy (`match_status` + `complex_id`) | **0.964** | 0.036 | 0.960 |
 | recall(red) | 1.000 | 1.000 | 1.000 |
 | FPR(red), lower is better | **0.000** | 0.136 | 0.000 |
-| macro-F1 over flags (5 of 9 defined) | **0.933** | 0.400 | 0.933 |
+| macro-F1 over flags (6 of 9 defined) | **0.944** | 0.333 | 0.944 |
 | Weighted risk F1: brief formula / defined classes | **0.833 / 1.000** | 0.267 | 0.833 / 1.000 |
 
 - **Baseline:** keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000).
@@ -208,7 +208,7 @@ Public Instagram posts collected by the radar after the rules were written. Labe
 |---|---|---|
 | Matching accuracy | **0.982** | 0.055 |
 | recall(red) / FPR(red) | 1.000 / **0.000** | 1.000 / 0.048 |
-| macro-F1 over flags (5 defined) | **0.933** | 0.400 |
+| macro-F1 over flags (6 defined) | **0.944** | 0.333 |
 | Weighted risk F1 (brief formula) | **0.833** (1.000 over defined classes) | 0.310 |
 
 The only error: a post with no complex name but with the words “тұрғын үй кешені” is treated by the system as “complex not found” while the label says “complex not named”. **Honest caveat:** the annotator is Claude Code, the same assistant that wrote the rules, and the source is the same; the set shows there is no overfitting to the 28 texts but does not replace independent labelling by humans.
@@ -216,6 +216,22 @@ The only error: a post with no complex name but with the words “тұрғын �
 - **The model as a reader:** on the 28 texts precision 0.11, with the two checks 1.00, recall 0.22 ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
 
 ---
+
+### Control cases and regression tests
+
+Synthetic texts written for the rules ([`tests/test_regression_flags.py`](tests/test_regression_flags.py)); not part of any metric. They cover all 9 flags and all 5 risk levels, plus "offer or mention" cases: a trigger word inside a negation or a warning gives no flag.
+
+| Text | Result |
+|---|---|
+| “ЖК Terra Nova. Внесите бронь 500 000 тг” | `early_booking`, **red** |
+| “ЖК Terra Nova. Бронь бесплатная, деньги не принимаем” | no flag, yellow (no permit) |
+| “В статье говорится, что бронь опасна” | no flag |
+| “Только ипотека через банк, рассрочки нет” | no `direct_installment` |
+| “Цена всего 150 000 тг за м²” | `price_anomaly` (below 75% of the city average), calculation evidence |
+| “Застройщик: ТОО «Алем Строй»” for a complex with another developer | `developer_mismatch` |
+| complex not in the registry | `unknown_object`, “insufficient data” |
+
+The seven Appendix A cases of the brief: [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py). Output file check: `make validate` (schema, one line per input, exact quotes, registry links and dates).
 
 ## 🗂 The registry and how to keep it current
 
@@ -262,7 +278,7 @@ The key gives access to one model: `kazllm` (checked with a `/v1/models` request
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
 python3 -m adal.predict --input data/listings_val.jsonl --output predictions_val.jsonl
-python3 -m pytest -q           # 61 passed
+python3 -m pytest -q           # 76 passed
 python3 -m adal.evaluate       # brief-formula metrics
 python3 tools/check_links.py   # README link check
 make predict                   # the same in a clean Docker
@@ -278,7 +294,7 @@ adal/        core: match · extract · risk · pipeline · ad_law · qa · knowl
 web/         index.html (site), static_api.js (JS port for static hosting)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       61 tests: brief Appendix A, matching, schemas, chat, act, QA, art. 23, Ed25519 (RFC 8032)
+tests/       76 tests: brief Appendix A, matching, schemas, chat, act, QA, art. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · build_static.py
 ```
 
@@ -287,7 +303,7 @@ tools/       check_links.py · build_static.py
 - 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample.
 - Photos exist for 10 of 18 complexes; for the rest there is no image in open sources available to robots, so a drawn illustration stands in, not a photo of the building.
 - The art. 23 x-ray sees only text, not images.
-- `price_anomaly` and `developer_mismatch` are implemented but switched off: no reliable per-district medians and no BINs for most developers.
+- `price_anomaly` uses the official city-level average price per m² (no district data); `developer_mismatch` fires only when the ad names the developer explicitly.
 - Instagram behind a login is not read by robots; without a Graph API token a specialist adds new posts with the “Add post” button (link and text).
 - The Kazakh template answers should be proofread by a native speaker.
 - **Plan:** a Telegram bot on the same tools, text recognition on images, price medians, a daily radar run with a notice, registry editing from the specialist interface.

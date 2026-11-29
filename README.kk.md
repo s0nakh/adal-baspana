@@ -13,7 +13,7 @@ _Хабарландыруды рұқсаттар реестрімен және �
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-61%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-76%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)![SLIDES](https://img.shields.io/badge/SLIDES-SOON-2430ff?style=for-the-badge&logo=googleslides&logoColor=white)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Мәні**](#-мәні) · [**🖥 Сайт**](#-сайт) · [**⚖️ 23-бап бойынша рентген**](#️-жарнаманың-рентгені-23-бап) · [**🏗 Архитектура**](#-архитектура) · [**📊 Метрикалар**](#-метрикалар) · [**🗂 Дерек**](#-дерек-және-дереккөздер) · [**🚀 Іске қосу**](#-іске-қосу) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -49,14 +49,14 @@ _Хабарландыруды рұқсаттар реестрімен және �
 | ТК сәйкестендіру, жүйе мен кілт сөздерге негізделген базалық нұсқа | **0,964** және 0,036 |
 | FPR(red), жүйе мен базалық нұсқа | **0,000** және 0,136 |
 | Мәтінінде рұқсат нөмірі мен күні бар құрылысшы жарияланымдары (23-бап) | **42-нің 0-і** |
-| Код / тест / тәуелділік | ядроның 2 700 жолы / **61** тест / **0** (тек stdlib) |
+| Код / тест / тәуелділік | ядроның 2 700 жолы / **76** тест / **0** (тек stdlib) |
 
 ### 🎯 Кейс өлшемдері → дәлел қайда
 
 | Өлшем | Балл | Не істелген және қайдан тексеруге болады |
 |---|---|---|
 | Тапсырманы шешу | 25 | Тапсырмадағы қауіп сатысы мен белгілер: [`adal/risk.py`](adal/risk.py), А қосымшасы [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); нәтиже [`schemas/prediction.schema.json`](schemas/prediction.schema.json) бойынша; тұрғынға RU/KK беті, маманға Excel және JSON бар кесте |
-| Техникалық іске асыру | 25 | [Архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); 61 тест, `Dockerfile`, `make predict`, статикалық жинақ |
+| Техникалық іске асыру | 25 | [Архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); 76 тест, `Dockerfile`, `make predict`, статикалық жинақ |
 | ЖИ қолдану | 20 | KazLLM (Alem Plus) кодтың бақылауындағы үш рөлде: [екінші оқырман, ниет жіктеуші, корпус бойынша жауаптар](#-alem-plus-қолдану); әлсіз тұстар өлшенген |
 | Қолданылуы мен ауқымы | 15 | Әлеуметтік желіні қолмен бақылауды автоматтандырады; [реестрді толықтыру регламенті](#-реестр-және-оны-жаңартып-отыру); блокчейндегі уақыт белгісі бар анықтау актісі |
 | Презентация | 15 | RU/KK [тікелей нұсқасы](https://adal-baspana-zerolatency.netlify.app), үш тілді README, [SUBMISSION](SUBMISSION.md) |
@@ -193,11 +193,11 @@ sequenceDiagram
 | Сәйкестендіру дәлдігі (`match_status` + `complex_id`) | **0,964** | 0,036 | 0,960 |
 | recall(red) | 1,000 | 1,000 | 1,000 |
 | FPR(red), аз болғаны жақсы | **0,000** | 0,136 | 0,000 |
-| Белгілер бойынша macro-F1 (9-дан 5-і анықталған) | **0,933** | 0,400 | 0,933 |
+| Белгілер бойынша macro-F1 (9-дан 6-ы анықталған) | **0,944** | 0,333 | 0,944 |
 | Қауіптің салмақталған F1: тапсырма формуласы / анықталған сыныптар | **0,833 / 1,000** | 0,267 | 0,833 / 1,000 |
 
 - **Базалық нұсқа:** тек кілт сөздер, реестр мен күндерсіз. Реестр мен күндер жалған қызылдарды жояды (0,136 → 0,000).
-- **Анықталмаған:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` және `green` бойынша деректе мысал жоқ.
+- **Анықталмаған:** `preliminary_contract`, `share_scheme`, `developer_mismatch` және `green` бойынша нақты деректе мысал жоқ; олар синтетикалық регрессиялық тесттермен тексеріледі.
 - **Жүйе қайда қателеседі:** `AKT-R-002` «ЖК» немесе «Residence» сөздерінсіз «Актау Террасса Таунхаусный городок» дейді; `not_found` орнына `insufficient_data` қайтарылады. Реестрден тыс атаулар белгілер бойынша ізделеді.
 - **Жылдамдық және құны:** негізгі режим модельсіз: 28 мәтін интерпретаторды іске қосумен бірге 0,13 с, 1 000 хабарландыруға 0 ₸, желісіз. 1 000 хабарландыруға KazLLM құны есептелмеген.
 ### Екінші жиын: радардың 55 жазбасы ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl))
@@ -208,7 +208,7 @@ sequenceDiagram
 |---|---|---|
 | Сәйкестендіру дәлдігі | **0,982** | 0,055 |
 | recall(red) / FPR(red) | 1,000 / **0,000** | 1,000 / 0,048 |
-| Белгілер бойынша macro-F1 (5 анықталған) | **0,933** | 0,400 |
+| Белгілер бойынша macro-F1 (6 анықталған) | **0,944** | 0,333 |
 | Қауіптің салмақталған F1 (тапсырма формуласы) | **0,833** (анықталған сыныптар бойынша 1,000) | 0,310 |
 
 Жалғыз қателік: ТК атауы жоқ, бірақ «тұрғын үй кешені» сөздері бар жазбаны жүйе «ТК табылмады» деп санайды, ал белгі «ТК аталмаған» дейді. **Адал ескерту:** таңбалаушы ережелерді жазған Claude Code көмекшісінің өзі, дереккөз де сол; жиын 28 мәтінге бейімделмегенін көрсетеді, бірақ адамдардың тәуелсіз таңбалауын алмастырмайды.
@@ -216,6 +216,22 @@ sequenceDiagram
 - **Модель оқырман ретінде:** 28 мәтінде дәлдігі 0,11, екі тексерумен 1,00, толықтығы 0,22 ([эксперимент](docs/llm_experiment.json)); сондықтан модель ережелерді алмастырмайды.
 
 ---
+
+### Бақылау жағдайлары және регрессиялық тесттер
+
+Ережелер үшін жазылған синтетикалық мәтіндер ([`tests/test_regression_flags.py`](tests/test_regression_flags.py)); метрикаларға кірмейді. Барлық 9 белгі мен қауіптің 5 деңгейі қамтылған, сондай-ақ «ұсыныс па, әлде еске алу ма» жағдайлары: теріске шығару немесе ескерту ішіндегі триггер сөз белгі бермейді.
+
+| Мәтін | Нәтиже |
+|---|---|
+| «ЖК Terra Nova. Внесите бронь 500 000 тг» | `early_booking`, **қызыл** |
+| «ЖК Terra Nova. Бронь бесплатная, деньги не принимаем» | белгі жоқ, сары (рұқсат жоқ) |
+| «В статье говорится, что бронь опасна» | белгі жоқ |
+| «Только ипотека через банк, рассрочки нет» | `direct_installment` жоқ |
+| «Цена всего 150 000 тг за м²» | `price_anomaly` (қала бойынша орташа бағаның 75%-ынан төмен), есептеу-дәлел |
+| басқа құрылысшысы бар ТК үшін «Застройщик: ТОО «Алем Строй»» | `developer_mismatch` |
+| реестрде жоқ ТК | `unknown_object`, «деректер жеткіліксіз» |
+
+Тапсырманың А қосымшасындағы жеті жағдай: [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py). Шығыс файлды тексеру: `make validate` (схема, әр кіріске бір жол, нақты дәйексөздер, реестр сілтемелері мен күндері).
 
 ## 🗂 Реестр және оны жаңартып отыру
 
@@ -262,7 +278,7 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, маман коды 123 (өз кодыңыз: SPECIALIST_PIN)
 python3 -m adal.predict --input data/listings_val.jsonl --output predictions_val.jsonl
-python3 -m pytest -q           # 61 passed
+python3 -m pytest -q           # 76 passed
 python3 -m adal.evaluate       # тапсырма формулалары бойынша метрикалар
 python3 tools/check_links.py   # README сілтемелерін тексеру
 make predict                   # дәл осы таза Docker ішінде
@@ -278,7 +294,7 @@ adal/        ядро: match · extract · risk · pipeline · ad_law · qa · k
 web/         index.html (сайт), static_api.js (статика үшін JS-порт)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       61 тесттер: тапсырма А қосымшасы, сәйкестендіру, схемалар, чат, акт, QA, 23-бап, Ed25519 (RFC 8032)
+tests/       76 тесттер: тапсырма А қосымшасы, сәйкестендіру, схемалар, чат, акт, QA, 23-бап, Ed25519 (RFC 8032)
 tools/       check_links.py · build_static.py
 ```
 
@@ -287,7 +303,7 @@ tools/       check_links.py · build_static.py
 - 28 нақты мәтін, оның 15-і «тексеру керек» деп белгіленген; метрикалар оқу іріктемесінде.
 - Фото 18 ТК-ның 10-ында бар; қалғандарының роботтарға қолжетімді ашық көздерде суреті жоқ, сондықтан ғимараттың фотосы емес, сызылған иллюстрация қойылады.
 - 23-бап рентгені тек мәтінді көреді, кескінді емес.
-- `price_anomaly` және `developer_mismatch` іске асырылған, бірақ өшірулі: аудандар бойынша сенімді медианалар мен көптеген құрылысшылардың БСН-і жоқ.
+- `price_anomaly` қала бойынша 1 м²-нің ресми орташа бағасымен есептеледі (аудан бойынша дерек жоқ); `developer_mismatch` хабарландыру құрылысшыны тікелей атағанда ғана іске қосылады.
 - Логиннің артындағы Instagram-ды робот оқымайды; Graph API токенінсіз жаңа жазбалар қолмен қосылады.
 - Қазақша үлгі жауаптарды ана тілі иесі қарап шыққаны жөн.
 - **Жоспар:** сол құралдарға негізделген Telegram-бот, суреттегі мәтінді тану, баға медианалары, хабарламасы бар радардың күнделікті іске қосылуы, реестрді маман интерфейсінен өңдеу.
