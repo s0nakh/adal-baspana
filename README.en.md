@@ -45,11 +45,11 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 
 | Indicator | Value |
 |---|---|
-| Registry / radar feed | **18** Aktau complexes with source and date / **76** records (55 Instagram posts, 21 Korter pages) |
-| Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
-| FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
-| Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| Code / tests / dependencies | 2,700 lines of core / **76** tests / **0** (standard library only) |
+| 🗂 Registry / radar feed | **18** Aktau complexes with source and date / **76** records (55 Instagram posts, 21 Korter pages) |
+| 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
+| 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
+| 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
+| 🧪 Code / tests / dependencies | 2,700 lines of core / **76** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
@@ -121,12 +121,12 @@ A pure function with no I/O. `scope` = `completed` / `pre_completion` / `unknown
 
 | Condition | Risk |
 |---|---|
-| complex not identified | `yellow` if `price_anomaly`, else `insufficient_data` |
-| house completed | `not_applicable` (`yellow` with an independent mismatch); payment schemes are dropped |
-| under construction, **no permit and a payment scheme** | **`red`** |
-| developer mismatch / price / no permit / problem house / under construction with a scheme | `yellow` |
-| basis is neither `permit` nor `guarantee`, or scope unknown | `insufficient_data` |
-| otherwise | `green` |
+| complex not identified | 🟡 `yellow` if `price_anomaly`, else `insufficient_data` |
+| house completed | 🏠 `not_applicable` (`yellow` with an independent mismatch); payment schemes are dropped |
+| under construction, **no permit and a payment scheme** | 🔴 **`red`** |
+| developer mismatch / price / no permit / problem house / under construction with a scheme | 🟡 `yellow` |
+| basis is neither `permit` nor `guarantee`, or scope unknown | ⚪ `insufficient_data` |
+| otherwise | 🟢 `green` |
 
 Conflicting sources give “undetermined”, never a confident verdict.
 
@@ -142,10 +142,10 @@ No training is needed: a question the rules did not route goes to retrieval over
 
 | Source | How we read it |
 |---|---|
-| Korter | public pages, `robots.txt`, 1 request/s: complex, developer, stage, instalments, photo |
-| Telegram channel of the Mangystau Public Communications Centre | `t.me/s/`: official messages |
-| Instagram | public posts found through a search index (27 with direct links, kept in `data/instagram_posts.json`); the official Graph API with the operator's token; a specialist pastes a link by hand. The site does not discover new posts by itself without an API token |
-| Krisha.kz, OLX, WhatsApp | ads are not read; from Krisha only photos of complex pages and article links |
+| 🏘 Korter | public pages, `robots.txt`, 1 request/s: complex, developer, stage, instalments, photo |
+| ✈️ Telegram channel of the Mangystau Public Communications Centre | `t.me/s/`: official messages |
+| 📸 Instagram | public posts found through a search index (27 with direct links, kept in `data/instagram_posts.json`); the official Graph API with the operator's token; a specialist pastes a link by hand. The site does not discover new posts by itself without an API token |
+| 🚫 Krisha.kz, OLX, WhatsApp | ads are not read; from Krisha only photos of complex pages and article links |
 
 Record priority: `high` (red risk, or the object not found while selling under an unprotected scheme), `medium`, `low`, `info` (official messages).
 
@@ -196,10 +196,13 @@ Every specialist action (login, failed login, scan, upload and adding a post, ex
 | macro-F1 over flags (6 of 9 defined) | **0.944** | 0.333 | 0.944 |
 | Weighted risk F1: brief formula / defined classes | **0.833 / 1.000** | 0.267 | 0.833 / 1.000 |
 
-- **Baseline:** keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000).
-- **Undefined:** `preliminary_contract`, `share_scheme`, `developer_mismatch`, `price_anomaly` and `green` have no example in the data.
-- **Where the system errs:** `AKT-R-002` names “Aktau Terrassa Townhouse town” without the words “ЖК” or “Residence”; it returns `insufficient_data` instead of `not_found`. Names outside the registry are found by markers.
-- **Speed and cost:** the main mode has no model: 28 texts in 0.13 s including interpreter start, 0 ₸ per 1,000 ads, no network. KazLLM cost per 1,000 ads is not calculated.
+| | Worth knowing |
+|---|---|
+| ⚖️ **Baseline** | keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000). |
+| ❔ **Undefined** | `preliminary_contract`, `share_scheme`, `developer_mismatch` and `green` have no example in the real data; they are covered by synthetic regression tests (below). `price_anomaly` labels were added by the brief's formula from the price per m² recorded by the annotator (`tools/apply_price_labels.py`). |
+| ❌ **Where the system errs** | `AKT-R-002` names “Aktau Terrassa Townhouse town” without the words “ЖК” or “Residence”; it returns `insufficient_data` instead of `not_found`. Names outside the registry are found by markers. |
+| ⚡ **Speed and cost** | the main mode has no model: 28 texts in 0.13 s including interpreter start, 0 ₸ per 1,000 ads, no network. KazLLM cost per 1,000 ads is not calculated. |
+
 ### Second set: 55 radar posts ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl))
 
 Public Instagram posts collected by the radar after the rules were written. Labels were set by reading each text without seeing the system output ([`tools/make_heldout.py`](tools/make_heldout.py): which complex is named and which schemes the text offers; status, flags and risk are derived with the brief's ladder). `python3 tools/heldout_eval.py` → [`docs/metrics_heldout.json`](docs/metrics_heldout.json).
@@ -213,7 +216,7 @@ Public Instagram posts collected by the radar after the rules were written. Labe
 
 The only error: a post with no complex name but with the words “тұрғын үй кешені” is treated by the system as “complex not found” while the label says “complex not named”. **Honest caveat:** the annotator is Claude Code, the same assistant that wrote the rules, and the source is the same; the set shows there is no overfitting to the 28 texts but does not replace independent labelling by humans.
 
-- **The model as a reader:** on the 28 texts precision 0.11, with the two checks 1.00, recall 0.22 ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
+> 🤖 **The model as a reader:** on the 28 texts precision 0.11, with the two checks 1.00, recall 0.22 ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
 
 ---
 
@@ -223,13 +226,13 @@ Synthetic texts written for the rules ([`tests/test_regression_flags.py`](tests/
 
 | Text | Result |
 |---|---|
-| “ЖК Terra Nova. Внесите бронь 500 000 тг” | `early_booking`, **red** |
-| “ЖК Terra Nova. Бронь бесплатная, деньги не принимаем” | no flag, yellow (no permit) |
-| “В статье говорится, что бронь опасна” | no flag |
-| “Только ипотека через банк, рассрочки нет” | no `direct_installment` |
-| “Цена всего 150 000 тг за м²” | `price_anomaly` (below 75% of the city average), calculation evidence |
-| “Застройщик: ТОО «Алем Строй»” for a complex with another developer | `developer_mismatch` |
-| complex not in the registry | `unknown_object`, “insufficient data” |
+| “ЖК Terra Nova. Внесите бронь 500 000 тг” | 🔴 `early_booking`, **red** |
+| “ЖК Terra Nova. Бронь бесплатная, деньги не принимаем” | ✅ no flag, yellow (no permit) |
+| “В статье говорится, что бронь опасна” | ✅ no flag |
+| “Только ипотека через банк, рассрочки нет” | ✅ no `direct_installment` |
+| “Цена всего 150 000 тг за м²” | 🚩 `price_anomaly` (below 75% of the city average), calculation evidence |
+| “Застройщик: ТОО «Алем Строй»” for a complex with another developer | 🚩 `developer_mismatch` |
+| complex not in the registry | ⚪ `unknown_object`, “insufficient data” |
 
 The seven Appendix A cases of the brief: [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py). Output file check: `make validate` (schema, one line per input, exact quotes, registry links and dates).
 
@@ -256,13 +259,13 @@ Scanning extends the feed, not the registry: a deliberate split, so that automat
 
 | Threat | Measure |
 |---|---|
-| Guessing the specialist code | 6 attempts per minute, `hmac.compare_digest`, in-memory token; the demo code `123` is replaced with `SPECIALIST_PIN` |
-| Key leakage | `.env` and `.solana/` stay out of git; the server logs no request bodies; the static build was checked to contain no `.env` values |
-| People's data | phones and names in texts are replaced; only a short name without digit runs enters the registry queue |
-| XSS | all output is escaped; ad text is inserted only through `esc()`/`annotate()` |
-| Robot misuse | `robots.txt`, 1 request/s, an honest `User-Agent`, closed platforms are not read |
-| Model hallucination | quotes are checked as substrings, corpus answers are supported by passages; code computes the risk |
-| False accusation | wording “a reason to check”; the act is marked as a reference needing a lawyer's review |
+| 🔑 Guessing the specialist code | 6 attempts per minute, `hmac.compare_digest`, in-memory token; the demo code `123` is replaced with `SPECIALIST_PIN` |
+| 🗝 Key leakage | `.env` and `.solana/` stay out of git; the server logs no request bodies; the static build was checked to contain no `.env` values |
+| 👤 People's data | phones and names in texts are replaced; only a short name without digit runs enters the registry queue |
+| 🛡 XSS | all output is escaped; ad text is inserted only through `esc()`/`annotate()` |
+| 🤖 Robot misuse | `robots.txt`, 1 request/s, an honest `User-Agent`, closed platforms are not read |
+| 🧠 Model hallucination | quotes are checked as substrings, corpus answers are supported by passages; code computes the risk |
+| ⚖️ False accusation | wording “a reason to check”; the act is marked as a reference needing a lawyer's review |
 
 ---
 
@@ -285,7 +288,7 @@ make predict                   # the same in a clean Docker
 python3 tools/build_static.py  # dist/ for a static host
 ```
 
-**Live version:** <https://adal-baspana-zerolatency.netlify.app>. Netlify serves only static files, so there the checker runs on a JavaScript port of the core ([`web/static_api.js`](web/static_api.js), data built by `python3 tools/build_static.py`). `node tools/parity_static.js` compares it with Python: 83 text checks, 83 art. 23 checks and 33 chat answers, 0 mismatches. The page weighs about 1 MB, with no WebAssembly and no third-party CDN. In this mode scanning and the Solana write are unavailable (they need a server and a key), corpus answers come without the model, and uploaded posts live until the tab closes. Demo specialist code: `123`.
+**Live version:** <https://adal-baspana-zerolatency.netlify.app>. Netlify serves only static files, so there the checker runs on a JavaScript port of the core ([`web/static_api.js`](web/static_api.js), data built by `python3 tools/build_static.py`). `node tools/parity_static.js` compares it with Python: 91 text checks, 91 art. 23 checks and 33 chat answers, 0 mismatches. The page weighs about 1 MB, with no WebAssembly and no third-party CDN. In this mode scanning and the Solana write are unavailable (they need a server and a key), corpus answers come without the model, and uploaded posts live until the tab closes. Demo specialist code: `123`.
 
 **Full version on a server** (with the model, scanning and the Solana write): [`Dockerfile.web`](Dockerfile.web) and [`render.yaml`](render.yaml) for Render or any Docker host; `python3 tools/build_space.py` packs it for Hugging Face Spaces (upload the contents of `build/space/` to a new Space with the Docker SDK). Secrets (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) go into the host settings, never the repository.
 
@@ -298,21 +301,34 @@ tests/       76 tests: brief Appendix A, matching, schemas, chat, act, QA, art. 
 tools/       check_links.py · build_static.py
 ```
 
-## ⚠️ Limitations and plan
+## ⚠️ Limitations
 
-- 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample.
-- Photos exist for 10 of 18 complexes; for the rest there is no image in open sources available to robots, so a drawn illustration stands in, not a photo of the building.
-- The art. 23 x-ray sees only text, not images.
-- `price_anomaly` uses the official city-level average price per m² (no district data); `developer_mismatch` fires only when the ad names the developer explicitly.
-- Instagram behind a login is not read by robots; without a Graph API token a specialist adds new posts with the “Add post” button (link and text).
-- The Kazakh template answers should be proofread by a native speaker.
-- **Plan:** a Telegram bot on the same tools, text recognition on images, price medians, a daily radar run with a notice, registry editing from the specialist interface.
+| | Limitation | How we handle it |
+|---|---|---|
+| 📉 | 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample | the second set of 55 posts was collected after the rules were written; no independent labelling by humans |
+| 🖼 | Photos exist for 10 of 18 complexes | the rest have no image in open sources: a drawn illustration stands in, not someone else's photo |
+| 🔍 | The art. 23 x-ray sees only text, not images | the result is a reason to request documents, not proof of a violation |
+| 💰 | `price_anomaly` uses the official city-level average price per m² | there is no district-level data |
+| 🏢 | `developer_mismatch` fires only when the ad names the developer explicitly | a mention without the word “developer” gives no flag: fewer false alarms |
+| 🔐 | Instagram behind a login is not read by robots | without a Graph API token a specialist adds new posts with the “Add post” button (link and text) |
+| 🇰🇿 | The Kazakh template answers should be proofread by a native speaker | — |
+
+## 🗺 Plan
+
+| | Step | Why | How |
+|---|---|---|---|
+| ✅ | Queue “residents searched, not in the registry” | residents point to complexes the registry is missing | **already live** on the site, see the registry section |
+| 💬 | Telegram bot | ads are forwarded and discussed in messengers | a wrapper over `/api/check` and `/api/chat`: the same code decides |
+| 🖼 | Text recognition on images | the permit number and date often appear only on the post image | offline OCR (Tesseract, kaz + rus); the text goes through the same pipeline, the quote is marked “from image” |
+| 📈 | District-level price medians | a more precise `price_anomaly` | a price source broken down by district |
+| ⏰ | Daily radar run | the specialist learns about new records the same day | a scheduler and a notice to the specialist |
+| ✏️ | Registry editing from the specialist interface | no manual CSV edits | a form with `valid_from` / `valid_to`, every change in the audit log |
 
 ## 🤖 AI and third-party components
 
 | Component | Role |
 |---|---|
-| **Claude Code** (Anthropic, Claude Sonnet 5.5) | AI development assistant: code, tests, finding and checking sources. Decisions and result review stay with the author |
+| **Claude Code** (Anthropic, Claude Opus 5.5 and Sonnet 5.5) | AI development assistant: code, tests, finding and checking sources. Decisions and result review stay with the author |
 | **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader, intent classifier, corpus answers under code control |
 | Solana RPC and the Memo program | a public timestamp |
 | ECC plugin for Claude Code; Firecrawl (MCP); Netlify | development, data-collection and hosting tools, not part of the repository |
