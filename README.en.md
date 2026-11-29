@@ -290,6 +290,15 @@ make predict                   # the same in a clean Docker with no network; own
 python3 tools/build_static.py  # dist/ for a static host
 ```
 
+### 🐳 Docker
+
+| Image | Command | What it does |
+|---|---|---|
+| [`Dockerfile`](Dockerfile): the brief's check | `make predict` (own files: `make predict INPUT=x.jsonl OUTPUT=y.jsonl`) | builds a `python:3.12-slim` image and runs `adal check` in a clean container **with no network and no keys**; 600 ads in under a second |
+| [`Dockerfile.web`](Dockerfile.web): the whole service | `docker build -f Dockerfile.web -t adal-web . && docker run -p 7860:7860 adal-web` | the resident page, the specialist dashboard and the API at http://localhost:7860 (code `123`); keys via `-e KAZLLM_API_KEY=...` |
+
+Both images were checked with a build from scratch: `make predict` produces the same file as a local run, byte for byte; `GET /api/health` → `{"ok": true}`.
+
 **Live version:** <https://adal-baspana-zerolatency.netlify.app>. Netlify serves only static files, so there the checker runs on a JavaScript port of the core ([`web/static_api.js`](web/static_api.js), data built by `python3 tools/build_static.py`). `node tools/parity_static.js` compares it with Python: 91 text checks, 91 art. 23 checks and 33 chat answers, 0 mismatches. The page weighs about 1 MB, with no WebAssembly and no third-party CDN. In this mode scanning and the Solana write are unavailable (they need a server and a key), corpus answers come without the model, and uploaded posts live until the tab closes. Demo specialist code: `123`.
 
 **Full version on a server** (with the model, scanning and the Solana write): [`Dockerfile.web`](Dockerfile.web) and [`render.yaml`](render.yaml) for Render or any Docker host; `python3 tools/build_space.py` packs it for Hugging Face Spaces (upload the contents of `build/space/` to a new Space with the Docker SDK). Secrets (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) go into the host settings, never the repository.

@@ -290,6 +290,15 @@ make predict                   # то же в чистом Docker без сет�
 python3 tools/build_static.py  # dist/ для статического хостинга
 ```
 
+### 🐳 Docker
+
+| Образ | Команда | Что делает |
+|---|---|---|
+| [`Dockerfile`](Dockerfile): проверка по ТЗ | `make predict` (свои файлы: `make predict INPUT=x.jsonl OUTPUT=y.jsonl`) | собирает образ `python:3.12-slim` и запускает `adal check` в чистом контейнере **без сети и без ключей**; 600 объявлений меньше чем за секунду |
+| [`Dockerfile.web`](Dockerfile.web): весь сервис | `docker build -f Dockerfile.web -t adal-web . && docker run -p 7860:7860 adal-web` | сайт жителя, кабинет специалиста и API на http://localhost:7860 (код `123`); ключи через `-e KAZLLM_API_KEY=...` |
+
+Оба образа проверены сборкой с нуля: `make predict` даёт тот же файл, что локальный запуск, байт в байт; `GET /api/health` → `{"ok": true}`.
+
 **Живая версия:** <https://adal-baspana-zerolatency.netlify.app>. Netlify отдаёт только статику, поэтому там проверка работает на JavaScript-порте ядра ([`web/static_api.js`](web/static_api.js), данные собирает `python3 tools/build_static.py`). Порт сверен с Python командой `node tools/parity_static.js`: 91 проверка текста, 91 проверка по ст. 23 и 33 ответа чата, расхождений 0. Страница весит около 1 МБ, без WebAssembly и сторонних CDN. В этом режиме сканирование и запись в Solana недоступны (нужны сервер и ключ), ответы по корпусу идут без модели, загруженные публикации живут до закрытия вкладки. Демо-код специалиста: `123`.
 
 **Полная версия на сервере** (с моделью, сканированием и записью в Solana): [`Dockerfile.web`](Dockerfile.web) и [`render.yaml`](render.yaml) для Render или любого Docker-хостинга; `python3 tools/build_space.py` собирает пакет для Hugging Face Spaces (загрузить содержимое `build/space/` в новый Space с SDK Docker). Секреты (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) задаются в настройках хостинга, не в репозитории.

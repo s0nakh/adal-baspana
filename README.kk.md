@@ -290,6 +290,15 @@ make predict                   # дәл осы таза Docker ішінде, ж�
 python3 tools/build_static.py  # статикалық хостинг үшін dist/
 ```
 
+### 🐳 Docker
+
+| Образ | Команда | Не істейді |
+|---|---|---|
+| [`Dockerfile`](Dockerfile): тапсырма бойынша тексеру | `make predict` (өз файлдарыңыз: `make predict INPUT=x.jsonl OUTPUT=y.jsonl`) | `python:3.12-slim` образын жинап, `adal check`-ті таза контейнерде **желісіз және кілтсіз** іске қосады; 600 хабарландыру бір секундтан аз |
+| [`Dockerfile.web`](Dockerfile.web): бүкіл сервис | `docker build -f Dockerfile.web -t adal-web . && docker run -p 7860:7860 adal-web` | тұрғын беті, маман кабинеті және API http://localhost:7860 мекенжайында (код `123`); кілттер `-e KAZLLM_API_KEY=...` арқылы |
+
+Екі образ да нөлден жинау арқылы тексерілген: `make predict` жергілікті іске қосумен байтқа дейін бірдей файл береді; `GET /api/health` → `{"ok": true}`.
+
 **Тікелей нұсқа:** <https://adal-baspana-zerolatency.netlify.app>. Netlify тек статика береді, сондықтан онда тексеру ядроның JavaScript-портында жұмыс істейді ([`web/static_api.js`](web/static_api.js), деректерді `python3 tools/build_static.py` жинайды). `node tools/parity_static.js` оны Python-мен салыстырады: 91 мәтін тексеруі, 23-бап бойынша 91 тексеру және чаттың 33 жауабы, айырмашылық 0. Бет шамамен 1 МБ, WebAssembly мен бөгде CDN жоқ. Бұл режимде сканерлеу мен Solana-ға жазу қолжетімсіз (сервер мен кілт қажет), корпус жауаптары модельсіз беріледі, жүктелген жарияланымдар қойынды жабылғанға дейін тұрады. Маманның демо-коды: `123`.
 
 **Серверде толық нұсқа** (модельмен, сканерлеумен және Solana-ға жазумен): Render немесе кез келген Docker хостинг үшін [`Dockerfile.web`](Dockerfile.web) және [`render.yaml`](render.yaml); `python3 tools/build_space.py` Hugging Face Spaces үшін пакет жинайды (`build/space/` мазмұнын Docker SDK бар жаңа Space-ке жүктеңіз). Құпиялар (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) репозиторийде емес, хостинг баптауларында беріледі.
