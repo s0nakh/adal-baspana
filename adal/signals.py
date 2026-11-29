@@ -63,18 +63,51 @@ def price_per_m2(text: str) -> tuple[int, str] | None:
     return derived if derived and PRICE_MIN <= derived[0] <= PRICE_MAX else None
 
 
+def read_prices(path: Path | str = PRICES_PATH) -> tuple[tuple[str, int, str], ...]:
+    """(month, median_kzt_m2, district_id) rows of a market_prices.csv in the brief's format, newest first; bad rows are skipped."""
+    rows = []
+    with open(path, encoding="utf-8", newline="") as handle:
+        for r in csv.DictReader(handle):
+            try:
+                value = int(float(str(r.get("median_kzt_m2", "")).replace(" ", "")))
+            except ValueError:
+                continue
+            month, district = str(r.get("month", "")).strip()[:7], str(r.get("district_id", "")).strip()
+            if re.fullmatch(r"\d{4}-\d{2}", month) and value > 0:
+                rows.append((month, value, district))
+    return tuple(sorted(rows, reverse=True))
+
+
 @lru_cache(maxsize=1)
 def medians() -> tuple[tuple[str, int, str], ...]:
-    with open(PRICES_PATH, encoding="utf-8", newline="") as handle:
-        return tuple(sorted(((r["month"], int(r["median_kzt_m2"]), r["district_id"]) for r in csv.DictReader(handle)), reverse=True))
+    return read_prices(PRICES_PATH)
 
 
-def median_for(as_of: str) -> tuple[int, str] | None:
-    """Median for the month of the listing, else the latest month before it, else the earliest known (city level: no district data)."""
-    month = as_of[:7]
-    rows = medians()
-    row = next((r for r in rows if r[0] <= month), rows[-1] if rows else None)
-    return (row[1], f"{row[2]} {row[0]}") if row else None
+def _window(month: str) -> tuple[str, str]:
+    """The 12 full months before the listing month, as (first, last) YYYY-MM."""
+    year, mon = int(month[:4]), int(month[5:7])
+    last = (year, mon - 1) if mon > 1 else (year - 1, 12)
+    first = (last[0] - 1, last[1] + 1) if last[1] < 12 else (last[0], 1)
+    return f"{first[0]:04d}-{first[1]:02d}", f"{last[0]:04d}-{last[1]:02d}"
+
+
+def median_for(as_of: str, district_id: str | None = None, rows: tuple[tuple[str, int, str], ...] | None = None) -> tuple[int, str] | None:
+    """Brief: the median over the 12 full months before the listing month, for the listing's district.
+
+    Without district rows (our data is city-level only) the city rows are used. No rows in the window: None, the check is skipped.
+    """
+    rows = medians() if rows is None else rows
+    districts = {r[2] for r in rows}
+    district = district_id if district_id in districts else next((d for d in sorted(districts) if d.endswith("-CITY")), None)
+    if district is None and len(districts) == 1:
+        district = next(iter(districts))
+    first, last = _window(as_of[:7])
+    values = sorted(r[1] for r in rows if r[2] == district and first <= r[0] <= last)
+    if not values:
+        return None
+    mid = len(values) // 2
+    value = values[mid] if len(values) % 2 else (values[mid - 1] + values[mid] + 1) // 2  # half up, as Math.round in the JS port
+    return value, f"{district} {first}..{last} ({len(values)} мес.)"
 
 
 def developer_mention(text: str) -> str:

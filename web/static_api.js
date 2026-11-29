@@ -105,7 +105,16 @@
     const v = Math.round([...totals][0] / [...areas][0]);
     return v >= lo && v <= hi ? [v, quotes[0]] : null;
   }
-  function medianFor(asOf) { const rows = D.medians, m = asOf.slice(0, 7), r = rows.find((x) => x[0] <= m) || rows[rows.length - 1]; return r ? [r[1], `${r[2]} ${r[0]}`] : null; }
+  // Brief: median over the 12 full months before the listing month (city rows: there is no district data), same as adal.signals.median_for.
+  function medianFor(asOf) {
+    const y = +asOf.slice(0, 4), mo = +asOf.slice(5, 7), last = mo > 1 ? [y, mo - 1] : [y - 1, 12], first = last[1] < 12 ? [last[0] - 1, last[1] + 1] : [last[0], 1];
+    const f = (a) => `${String(a[0]).padStart(4, "0")}-${String(a[1]).padStart(2, "0")}`, lo = f(first), hi = f(last);
+    const ds = [...new Set(D.medians.map((r) => r[2]))].sort(), d = ds.find((x) => x.endsWith("-CITY")) || (ds.length === 1 ? ds[0] : null);
+    const v = D.medians.filter((r) => r[2] === d && r[0] >= lo && r[0] <= hi).map((r) => r[1]).sort((a, b) => a - b);
+    if (!v.length) return null;
+    const mid = v.length >> 1, val = v.length % 2 ? v[mid] : Math.round((v[mid - 1] + v[mid]) / 2);
+    return [val, `${d} ${lo}..${hi} (${v.length} мес.)`];
+  }
   function developerMention(text) {
     const f = R.dform.exec(text); if (f) return trim(f[0]);
     for (const w of text.matchAll(AD.word)) if (isUpper(w[1][0])) return trim(w[0]);
@@ -139,9 +148,13 @@
     const r = assess({ matchStatus: identified ? "matched" : m.status, construction: useReg ? item.construction_status : "unknown", basis: useReg ? item.basis_status : "unknown",
       textFlags: Object.keys(quotes), developerMismatch: !!mismatch, priceAnomaly: anomaly });
     const evidence = Object.entries(quotes).filter(([f]) => r.flags.includes(f)).map(([flag, quote]) => ({ flag, type: "text", quote }));
-    if (r.flags.includes("price_anomaly")) evidence.push({ flag: "price_anomaly", type: "calculation", quote: price[1], field: "price_kzt_m2 < 0.75 * median_kzt_m2", value: { price_kzt_m2: price[0], median_kzt_m2: median[0], median_ref: median[1] } });
+    if (r.flags.includes("price_anomaly")) { const sp = median[1].indexOf(" "); evidence.push({ flag: "price_anomaly", type: "calculation", quote: price[1], field: "price_kzt_m2 < 0.75 * median_kzt_m2", value: { price_kzt_m2: price[0], median_kzt_m2: median[0], district_id: median[1].slice(0, sp), listing_month: asOf.slice(0, 7), median_period: median[1].slice(sp + 1) } }); }
     if (r.flags.includes("developer_mismatch")) evidence.push({ flag: "developer_mismatch", type: "text", quote: mismatch, field: "developer", value: item.developer });
-    if (useReg) for (const field of ["basis_status", "construction_status"]) evidence.push({ flag: "no_permit", type: "registry", complex_id: item.complex_id, source_ref: item.source_ref.split(";")[0], field, value: item[field] });
+    if (useReg) {
+      const lab = { basis_status: r.flags.includes("no_permit") ? "no_permit" : "registry", construction_status: r.flags.includes("completed") ? "completed" : "registry", developer: "developer_mismatch" };
+      const fields = ["basis_status", "construction_status"].concat(r.flags.includes("developer_mismatch") ? ["developer"] : []);
+      for (const field of fields) evidence.push({ flag: lab[field], type: "registry", complex_id: item.complex_id, source_ref: item.source_ref.split(";")[0], field, value: item[field] });
+    }
     const key = lookupKey(text);
     if (m.status === "not_found") evidence.push({ flag: "unknown_object", type: "lookup", keys: [key], match_status: "not_found", registry_as_of: asOf });
     const [ru, kk] = advice(r.risk, { status: identified ? "matched" : m.status, mention: key, inPeriod, asOf, hasItem: !!item });

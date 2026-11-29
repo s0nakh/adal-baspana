@@ -1,7 +1,6 @@
 """`python -m adal check|validate|metrics` (the brief's `adal check --listings ... --registry ... --prices ... --out ...`)."""
 import argparse
 import re
-import csv
 import json
 import sys
 from pathlib import Path
@@ -9,8 +8,9 @@ from pathlib import Path
 from adal.evidence import validate_evidence
 from adal.llm import LlmConfig
 from adal.match import load_registry
-from adal.pipeline import check, public_prediction
+from adal.pipeline import check, listing_kwargs, public_prediction
 from adal.predict import load_env
+from adal.signals import read_prices
 
 
 def _rows(path: str):
@@ -23,15 +23,21 @@ def _rows(path: str):
 def cmd_check(args) -> int:
     load_env()
     registry = load_registry(Path(args.registry))
-    if args.prices:
-        with open(args.prices, encoding="utf-8", newline="") as handle:
-            prices = list(csv.DictReader(handle))
-        print(f"prices: {len(prices)} rows loaded (city-level official average used as the median for price_anomaly; no district data)", file=sys.stderr)
+    prices = read_prices(args.prices) if args.prices else None
+    if prices is not None:
+        print(f"prices: {len(prices)} rows, districts: {', '.join(sorted({r[2] for r in prices})) or '-'}", file=sys.stderr)
     config = LlmConfig.from_env() if args.llm else None
     count = 0
     with open(args.out, "w", encoding="utf-8") as out:
-        for row in _rows(args.listings):
-            prediction = check(row["text"], listing_id=str(row["listing_id"]), published_at=row.get("date") or row.get("published_at"), registry=registry, llm=config)
+        for number, row in enumerate(_rows(args.listings), 1):
+            text = row.get("text") or ""
+            if not isinstance(text, str):
+                text = str(text)
+            try:
+                prediction = check(text, registry=registry, llm=config, prices=prices, **listing_kwargs(row))
+            except ValueError as error:  # e.g. a malformed date: still one prediction per listing
+                print(f"line {number}: {error}; checked without the date", file=sys.stderr)
+                prediction = check(text, registry=registry, llm=config, prices=prices, **{**listing_kwargs(row), "published_at": None})
             out.write(json.dumps(public_prediction(prediction), ensure_ascii=False) + "\n")
             count += 1
     print(f"{count} predictions -> {args.out}", file=sys.stderr)

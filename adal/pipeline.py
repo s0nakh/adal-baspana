@@ -8,7 +8,7 @@ from adal.llm import LlmConfig
 from adal.match import Complex, MatchResult, load_registry, match_complex
 from adal.price import is_price_anomaly
 from adal.risk import assess
-from adal.signals import developer_mismatch, median_for, price_per_m2
+from adal.signals import PRICE_MAX, PRICE_MIN, developer_mismatch, median_for, price_per_m2
 
 DEPOSIT = re.compile(r"первоначальн\w* взнос|бастапқы жарна", re.IGNORECASE)
 PER_M2 = re.compile(r"(тг|₸|тенге)\s*/?\s*м[²2]|за\s*м[²2]|м[²2]\s*[-–—]\s*\d", re.IGNORECASE)
@@ -60,27 +60,65 @@ def _lookup_key(text: str) -> str:
     return (found.group(1).strip() if found else "")
 
 
-def _price_kind(text: str, flags: dict[str, str]) -> str:
-    if PER_M2.search(text):
+def _price_kind(text: str, flags: dict[str, str], price_kzt: float | None = None, area_m2: float | None = None) -> str:
+    """Meaning of the price: from the wording; a card sum with no wording counts as full only when sum / area is a plausible m2 price."""
+    kinds = {k for k, hit in (("full", PER_M2.search(text)), ("deposit", "direct_installment" in flags and DEPOSIT.search(text)),
+                              ("monthly", MONTHLY.search(text))) if hit}
+    if len(kinds) == 1:
+        return kinds.pop()
+    if len(kinds) > 1:
+        return "full" if price_kzt is None and "full" in kinds else "unknown"
+    if price_kzt and area_m2 and area_m2 > 0 and PRICE_MIN <= price_kzt / area_m2 <= PRICE_MAX:
         return "full"
-    if "direct_installment" in flags and DEPOSIT.search(text):
-        return "deposit"
-    if MONTHLY.search(text):
-        return "monthly"
     return "unknown"
 
 
-def _registry_evidence(item: Complex) -> list[dict]:
+def _number(value) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
+def _median_fields(median: tuple[int, str], month: str) -> dict:
+    district, _, period = median[1].partition(" ")
+    return {"median_kzt_m2": median[0], "district_id": district, "listing_month": month, "median_period": period}
+
+
+def _price_signal(text: str, price_kind: str, price_kzt: float | None, area_m2: float | None, median: tuple[int, str] | None,
+                  month: str = "") -> dict | None:
+    """price_anomaly evidence: the card's full price and area first (brief, 5.1), else a price per m2 stated in the text."""
+    if not median:
+        return None
+    if price_kind == "full" and price_kzt and area_m2:
+        if not is_price_anomaly(int(price_kzt), area_m2, median[0]):
+            return None
+        return {"flag": "price_anomaly", "type": "calculation", "field": "price_kzt / area_m2 < 0.75 * median_kzt_m2",
+                "value": {"price_kzt": price_kzt, "area_m2": area_m2, "price_kzt_m2": round(price_kzt / area_m2), **_median_fields(median, month)}}
+    stated = price_per_m2(text)
+    if not stated or not is_price_anomaly(stated[0], 1, median[0]):
+        return None
+    return {"flag": "price_anomaly", "type": "calculation", "quote": stated[1], "field": "price_kzt_m2 < 0.75 * median_kzt_m2",
+            "value": {"price_kzt_m2": stated[0], **_median_fields(median, month)}}
+
+
+def _registry_evidence(item: Complex, flags: tuple[str, ...]) -> list[dict]:
+    """Dated registry rows behind the verdict (brief 5.3): no_permit / completed when flagged, else the plain record."""
+    labels = {"basis_status": "no_permit" if "no_permit" in flags else "registry",
+              "construction_status": "completed" if "completed" in flags else "registry"}
+    fields = ["basis_status", "construction_status"] + (["developer"] if "developer_mismatch" in flags else [])
     return [
-        {"flag": "no_permit", "type": "registry", "complex_id": item.complex_id,
+        {"flag": labels.get(field, "developer_mismatch"), "type": "registry", "complex_id": item.complex_id,
          "source_ref": item.source_ref.split(";")[0], "field": field, "value": getattr(item, field)}
-        for field in ("basis_status", "construction_status")
+        for field in fields
     ]
 
 
 def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
           registry: list[Complex] | None = None, llm: LlmConfig | None = None,
-          flags_override: dict[str, str] | None = None) -> dict:
+          flags_override: dict[str, str] | None = None, price_kzt=None, area_m2=None, district_id: str | None = None,
+          prices: tuple | None = None) -> dict:
     registry = registry if registry is not None else load_registry()
     as_of = date.fromisoformat(published_at) if published_at else date.today()
     match: MatchResult = match_complex(text, registry)
@@ -90,9 +128,10 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
     use_registry = identified and in_period          # a registry row is valid on the listing date; otherwise the basis is unknown
 
     flags_quotes, engine = (flags_override, "override") if flags_override is not None else extract(text, llm)
-    price = price_per_m2(text)
-    median = median_for(as_of.isoformat())
-    anomaly = bool(price and median and is_price_anomaly(price[0], 1, median[0]))
+    price_kzt, area_m2 = _number(price_kzt), _number(area_m2)
+    price_kind = _price_kind(text, flags_quotes, price_kzt, area_m2)
+    price_evidence = _price_signal(text, price_kind, price_kzt, area_m2, median_for(as_of.isoformat(), district_id, prices), as_of.isoformat()[:7])
+    anomaly = price_evidence is not None
     mismatch = developer_mismatch(text, item.developer) if use_registry else ""
     result = assess(
         match_status="matched" if identified else match.status,
@@ -103,12 +142,11 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
 
     evidence = [{"flag": f, "type": "text", "quote": q} for f, q in flags_quotes.items() if f in result.flags]
     if "price_anomaly" in result.flags:
-        evidence.append({"flag": "price_anomaly", "type": "calculation", "quote": price[1], "field": "price_kzt_m2 < 0.75 * median_kzt_m2",
-                         "value": {"price_kzt_m2": price[0], "median_kzt_m2": median[0], "median_ref": median[1]}})
+        evidence.append(price_evidence)
     if "developer_mismatch" in result.flags:
         evidence.append({"flag": "developer_mismatch", "type": "text", "quote": mismatch, "field": "developer", "value": item.developer})
     if use_registry:
-        evidence += _registry_evidence(item)
+        evidence += _registry_evidence(item, tuple(result.flags))
     lookup_key = _lookup_key(text)
     if match.status == "not_found":
         evidence.append({"flag": "unknown_object", "type": "lookup", "keys": [lookup_key], "match_status": "not_found", "registry_as_of": as_of.isoformat()})
@@ -120,7 +158,7 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
         "match_status": "matched" if identified else match.status,
         "match_confidence": match.confidence if identified else 0.0,
         "construction_scope": result.construction_scope,
-        "price_kind": _price_kind(text, flags_quotes),
+        "price_kind": price_kind,
         "flags": list(result.flags),
         "risk": result.risk,
         "evidence": evidence,
@@ -129,6 +167,12 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
         "_engine": engine,
         "_evidence_problems": problems,
     }
+
+
+def listing_kwargs(row: dict) -> dict:
+    """The brief's listing fields (5.1) passed to check(); missing or empty fields are simply absent."""
+    return {"listing_id": str(row.get("listing_id", "-")), "published_at": row.get("date") or row.get("published_at") or None,
+            "price_kzt": row.get("price_kzt"), "area_m2": row.get("area_m2"), "district_id": row.get("district_id")}
 
 
 def public_prediction(prediction: dict) -> dict:

@@ -33,7 +33,7 @@ LABELS = {
 # price per m2 stated or derived (total / area) by the annotator; price_anomaly follows the brief's rule against the city median
 PRICES = {0: 360000, 11: 300000, 12: 498611, 14: 135135, 18: 250000, 31: 250000, 34: 181031, 35: 300000, 37: 199000, 38: 242000,
           39: 241071, 40: 136364, 45: 260000, 53: 361111, 54: 321429}
-MEDIAN = 474849  # AKTAU-CITY 2026-10, data/market_prices.csv
+MEDIAN = 468761  # AKTAU-CITY, median of the 12 full months before 2026-11 (brief), adal.signals.median_for
 
 
 def main() -> None:
