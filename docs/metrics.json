@@ -6,13 +6,12 @@
       "match_accuracy": 0.964,
       "recall_red": 1.0,
       "fpr_red": 0.0,
-      "macro_f1_flags_defined": 0.933,
-      "flags_defined": 5,
+      "macro_f1_flags_defined": 0.944,
+      "flags_defined": 6,
       "flags_undefined": [
         "preliminary_contract",
         "share_scheme",
-        "developer_mismatch",
-        "price_anomaly"
+        "developer_mismatch"
       ],
       "flag_f1": {
         "no_permit": 1.0,
@@ -22,7 +21,7 @@
         "direct_installment": 1.0,
         "share_scheme": null,
         "developer_mismatch": null,
-        "price_anomaly": null,
+        "price_anomaly": 1.0,
         "completed": 1.0
       },
       "risk_weighted_f1_brief": 0.833,
@@ -39,10 +38,10 @@
       ],
       "gold_risk_counts": {
         "red": 6,
-        "yellow": 11,
+        "yellow": 15,
         "green": 0,
-        "insufficient_data": 8,
-        "not_applicable": 3
+        "insufficient_data": 6,
+        "not_applicable": 1
       }
     },
     "kk_and_mixed": {
@@ -50,13 +49,12 @@
       "match_accuracy": 0.96,
       "recall_red": 1.0,
       "fpr_red": 0.0,
-      "macro_f1_flags_defined": 0.933,
-      "flags_defined": 5,
+      "macro_f1_flags_defined": 0.944,
+      "flags_defined": 6,
       "flags_undefined": [
         "preliminary_contract",
         "share_scheme",
-        "developer_mismatch",
-        "price_anomaly"
+        "developer_mismatch"
       ],
       "flag_f1": {
         "no_permit": 1.0,
@@ -66,7 +64,7 @@
         "direct_installment": 1.0,
         "share_scheme": null,
         "developer_mismatch": null,
-        "price_anomaly": null,
+        "price_anomaly": 1.0,
         "completed": 1.0
       },
       "risk_weighted_f1_brief": 0.833,
@@ -83,10 +81,10 @@
       ],
       "gold_risk_counts": {
         "red": 6,
-        "yellow": 9,
+        "yellow": 12,
         "green": 0,
-        "insufficient_data": 7,
-        "not_applicable": 3
+        "insufficient_data": 6,
+        "not_applicable": 1
       }
     }
   },
@@ -96,13 +94,12 @@
       "match_accuracy": 0.036,
       "recall_red": 1.0,
       "fpr_red": 0.136,
-      "macro_f1_flags_defined": 0.4,
-      "flags_defined": 5,
+      "macro_f1_flags_defined": 0.333,
+      "flags_defined": 6,
       "flags_undefined": [
         "preliminary_contract",
         "share_scheme",
-        "developer_mismatch",
-        "price_anomaly"
+        "developer_mismatch"
       ],
       "flag_f1": {
         "no_permit": 0.0,
@@ -112,7 +109,7 @@
         "direct_installment": 1.0,
         "share_scheme": null,
         "developer_mismatch": null,
-        "price_anomaly": null,
+        "price_anomaly": 0.0,
         "completed": 0.0
       },
       "risk_weighted_f1_brief": 0.267,
@@ -127,10 +124,10 @@
       "risk_undefined": [],
       "gold_risk_counts": {
         "red": 6,
-        "yellow": 11,
+        "yellow": 15,
         "green": 0,
-        "insufficient_data": 8,
-        "not_applicable": 3
+        "insufficient_data": 6,
+        "not_applicable": 1
       }
     },
     "kk_and_mixed": {
@@ -138,13 +135,12 @@
       "match_accuracy": 0.0,
       "recall_red": 1.0,
       "fpr_red": 0.158,
-      "macro_f1_flags_defined": 0.4,
-      "flags_defined": 5,
+      "macro_f1_flags_defined": 0.333,
+      "flags_defined": 6,
       "flags_undefined": [
         "preliminary_contract",
         "share_scheme",
-        "developer_mismatch",
-        "price_anomaly"
+        "developer_mismatch"
       ],
       "flag_f1": {
         "no_permit": 0.0,
@@ -154,7 +150,7 @@
         "direct_installment": 1.0,
         "share_scheme": null,
         "developer_mismatch": null,
-        "price_anomaly": null,
+        "price_anomaly": 0.0,
         "completed": 0.0
       },
       "risk_weighted_f1_brief": 0.267,
@@ -169,10 +165,10 @@
       "risk_undefined": [],
       "gold_risk_counts": {
         "red": 6,
-        "yellow": 9,
+        "yellow": 12,
         "green": 0,
-        "insufficient_data": 7,
-        "not_applicable": 3
+        "insufficient_data": 6,
+        "not_applicable": 1
       }
     }
   }

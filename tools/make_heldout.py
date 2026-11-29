@@ -30,6 +30,12 @@ LABELS = {
 }
 
 
+# price per m2 stated or derived (total / area) by the annotator; price_anomaly follows the brief's rule against the city median
+PRICES = {0: 360000, 11: 300000, 12: 498611, 14: 135135, 18: 250000, 31: 250000, 34: 181031, 35: 300000, 37: 199000, 38: 242000,
+          39: 241071, 40: 136364, 45: 260000, 53: 361111, 54: 321429}
+MEDIAN = 474849  # AKTAU-CITY 2026-10, data/market_prices.csv
+
+
 def main() -> None:
     registry = {c.complex_id: c for c in load_registry()}
     posts = [i for i in json.loads((ROOT / "data" / "feed.json").read_text(encoding="utf-8"))["items"] if i["kind"] == "social"]
@@ -40,7 +46,8 @@ def main() -> None:
         item = registry.get(cid) if cid not in (None, "unknown") else None
         status = "matched" if item else ("not_found" if cid == "unknown" else "insufficient_data")
         result = assess(match_status=status, construction_status=item.construction_status if item else "unknown", basis_status=item.basis_status if item else "unknown",
-                        text_flags=frozenset(schemes), developer_mismatch=False, price_anomaly=False)
+                        text_flags=frozenset(schemes), developer_mismatch=False,
+                        price_anomaly=index in PRICES and PRICES[index] * 4 < 3 * MEDIAN)
         rows.append({"listing_id": post["id"], "source": "social", "date": None, "text": post["text"], "url": post.get("url", ""),
                      "gold": {"match_status": status, "complex_id": item.complex_id if item else None, "flags": sorted(result.flags), "risk": result.risk}})
     out = ROOT / "data" / "heldout_feed.jsonl"
