@@ -1,5 +1,6 @@
 """`python -m adal check|validate|metrics` (the brief's `adal check --listings ... --registry ... --prices ... --out ...`)."""
 import argparse
+import re
 import csv
 import json
 import sys
@@ -25,7 +26,7 @@ def cmd_check(args) -> int:
     if args.prices:
         with open(args.prices, encoding="utf-8", newline="") as handle:
             prices = list(csv.DictReader(handle))
-        print(f"prices: {len(prices)} rows loaded (city-level medians are reference only; price_anomaly needs district medians)", file=sys.stderr)
+        print(f"prices: {len(prices)} rows loaded (city-level official average used as the median for price_anomaly; no district data)", file=sys.stderr)
     config = LlmConfig.from_env() if args.llm else None
     count = 0
     with open(args.out, "w", encoding="utf-8") as out:
@@ -37,15 +38,51 @@ def cmd_check(args) -> int:
     return 0
 
 
+SCHEMA = json.loads((Path(__file__).resolve().parent.parent / "schemas" / "prediction.schema.json").read_text(encoding="utf-8"))
+
+
+def _schema_problems(pred: dict) -> list[str]:
+    """Required keys, no extra keys, enums and unique flags of schemas/prediction.schema.json (no external dependency)."""
+    props, out = SCHEMA["properties"], []
+    out += [f"missing {k}" for k in SCHEMA.get("required", []) if k not in pred]
+    out += [f"unexpected {k}" for k in pred if k not in props]
+    for key, spec in props.items():
+        if key in pred and "enum" in spec and pred[key] not in spec["enum"]:
+            out.append(f"{key}={pred[key]!r} not in enum")
+    flags = pred.get("flags", [])
+    allowed = props["flags"]["items"]["enum"]
+    out += [f"unknown flag {f}" for f in flags if f not in allowed] + (["duplicate flags"] if len(set(flags)) != len(flags) else [])
+    return out
+
+
+def _registry_problems() -> list[str]:
+    out = []
+    for item in load_registry():
+        if not re.search(r"https?://", item.source_ref):
+            out.append(f"{item.complex_id}: source_ref has no link")
+        if item.valid_to and item.valid_to <= item.valid_from:
+            out.append(f"{item.complex_id}: valid_to <= valid_from")
+    return out
+
+
 def cmd_validate(args) -> int:
-    texts = {str(r["listing_id"]): r["text"] for r in _rows(args.listings)}
-    bad = 0
-    for pred in _rows(args.predictions):
-        for problem in validate_evidence(texts.get(pred["listing_id"], ""), pred["evidence"]):
-            bad += 1
-            print(f"{pred['listing_id']}: {problem}")
-    print("evidence validation:", "OK" if not bad else f"{bad} problems")
-    return 1 if bad else 0
+    rows = list(_rows(args.listings))
+    texts = {str(r["listing_id"]): r["text"] for r in rows}
+    preds = list(_rows(args.predictions))
+    problems = [f"{len(preds)} predictions for {len(rows)} listings"] if len(preds) != len(rows) else []
+    problems += [f"listing {lid}: no prediction" for lid in set(texts) - {str(p["listing_id"]) for p in preds}]
+    registry_ids = {c.complex_id for c in load_registry()}
+    for pred in preds:
+        lid = pred.get("listing_id")
+        problems += [f"{lid}: {p}" for p in _schema_problems(pred)]
+        problems += [f"{lid}: {p}" for p in validate_evidence(texts.get(str(lid), ""), pred.get("evidence", []))]
+        if pred.get("complex_id") and pred["complex_id"] not in registry_ids:
+            problems.append(f"{lid}: complex_id {pred['complex_id']} is not in the registry")
+    problems += _registry_problems()
+    for line in problems:
+        print(line)
+    print("validation:", "OK" if not problems else f"{len(problems)} problems", f"({len(preds)} predictions, schema, quotes, registry links and dates)")
+    return 1 if problems else 0
 
 
 def main(argv: list[str] | None = None) -> int:

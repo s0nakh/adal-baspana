@@ -6,7 +6,9 @@ from adal.evidence import validate_evidence
 from adal.extract import extract
 from adal.llm import LlmConfig
 from adal.match import Complex, MatchResult, load_registry, match_complex
+from adal.price import is_price_anomaly
 from adal.risk import assess
+from adal.signals import developer_mismatch, median_for, price_per_m2
 
 DEPOSIT = re.compile(r"первоначальн\w* взнос|бастапқы жарна", re.IGNORECASE)
 PER_M2 = re.compile(r"(тг|₸|тенге)\s*/?\s*м[²2]|за\s*м[²2]|м[²2]\s*[-–—]\s*\d", re.IGNORECASE)
@@ -88,14 +90,23 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
     use_registry = identified and in_period          # a registry row is valid on the listing date; otherwise the basis is unknown
 
     flags_quotes, engine = (flags_override, "override") if flags_override is not None else extract(text, llm)
+    price = price_per_m2(text)
+    median = median_for(as_of.isoformat())
+    anomaly = bool(price and median and is_price_anomaly(price[0], 1, median[0]))
+    mismatch = developer_mismatch(text, item.developer) if use_registry else ""
     result = assess(
         match_status="matched" if identified else match.status,
         construction_status=item.construction_status if use_registry else "unknown",
         basis_status=item.basis_status if use_registry else "unknown",
-        text_flags=frozenset(flags_quotes), developer_mismatch=False, price_anomaly=False,
+        text_flags=frozenset(flags_quotes), developer_mismatch=bool(mismatch), price_anomaly=anomaly,
     )
 
     evidence = [{"flag": f, "type": "text", "quote": q} for f, q in flags_quotes.items() if f in result.flags]
+    if "price_anomaly" in result.flags:
+        evidence.append({"flag": "price_anomaly", "type": "calculation", "quote": price[1], "field": "price_kzt_m2 < 0.75 * median_kzt_m2",
+                         "value": {"price_kzt_m2": price[0], "median_kzt_m2": median[0], "median_ref": median[1]}})
+    if "developer_mismatch" in result.flags:
+        evidence.append({"flag": "developer_mismatch", "type": "text", "quote": mismatch, "field": "developer", "value": item.developer})
     if use_registry:
         evidence += _registry_evidence(item)
     lookup_key = _lookup_key(text)

@@ -4,6 +4,7 @@ import re
 
 from adal.evidence import validate_evidence
 from adal.llm import LlmConfig, LlmUnavailable, chat
+from adal.signals import negated
 
 SCHEME_FLAGS = ("preliminary_contract", "early_booking", "direct_installment", "share_scheme")
 
@@ -42,9 +43,11 @@ def extract_rules(text: str) -> dict[str, str]:
     """flag -> exact quote (a full line of the listing containing the trigger)."""
     found: dict[str, str] = {}
     for flag, pattern in RULES.items():
-        match = pattern.search(text)
-        if match:
-            found[flag] = _line_around(text, match.start(), match.end())
+        for match in pattern.finditer(text):
+            clause = _line_around(text, match.start(), match.end())
+            if not negated(clause):  # "бронь бесплатная", "рассрочки нет", "в статье: бронь опасна" are not offers
+                found[flag] = clause
+                break
     return found
 
 
