@@ -19,7 +19,9 @@ from adal.match import load_registry
 from adal.pipeline import check, public_prediction
 
 ROOT = Path(__file__).resolve().parent.parent
-FEED_PATH = ROOT / "data" / "feed.json"
+from adal import state
+
+FEED_PATH = state.path("feed.json")
 SOCIAL_PATH = ROOT / "data" / "social_sources.json"
 INSTAGRAM_PATH = ROOT / "data" / "instagram_posts.json"
 UA = "AdalBaspana-monitor/0.1 (hackathon research; public pages only)"

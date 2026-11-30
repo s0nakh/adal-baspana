@@ -11,3 +11,5 @@ vendor/
 build/
 .DS_Store
 data/audit.jsonl
+dist_proxy/
+data/uploads.json

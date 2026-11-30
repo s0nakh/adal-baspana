@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-REGISTRY_PATH = Path(__file__).resolve().parent.parent / "data" / "registry.csv"
+from adal import state
+
+REGISTRY_PATH = state.path("registry.csv")
 MIN_NAME_LEN = 4
 KK_TO_RU = str.maketrans({"ә": "а", "ғ": "г", "қ": "к", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "һ": "х", "і": "и", "ё": "е"})
 COMPLEX_SUFFIX = re.compile(r"\b[A-Z][A-Za-z-]+\s+(?:Residence|Residences|Towers?|Plaza|Hills|Park|Town|City|Village|Terrace|Avenue)\b")
