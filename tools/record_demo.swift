@@ -52,7 +52,8 @@ func frame(_ i: Int) {
         return
     }
     let t = Double(i) / Double(fps)
-    web.evaluateJavaScript("window.__demo && window.__demo(\(t)); 0") { _, err in
+    // the choreography is injected again after a page change (the demo moves to the specialist page)
+    web.evaluateJavaScript("if (!window.__demo && document.readyState !== 'loading') {\n\(script)\n}; window.__demo && window.__demo(\(t)); 0") { _, err in
         if let err = err, i % 50 == 0 { print("js \(i): \(err)") }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
             let cfg = WKSnapshotConfiguration()
