@@ -134,6 +134,9 @@ h1 em { font-style: normal; color: var(--acc); }
 .composer { display: flex; gap: 8px; padding: 14px; border-top: 1px solid rgba(255,255,255,.06); }
 .composer input { flex: 1; border-radius: 999px; padding: 12px 18px; background: rgba(0,0,0,.35); }
 .composer .btn { border-radius: 999px; }
+.mic { padding: 10px 14px; font-size: 17px; }
+.mic.rec { background: var(--red); border-color: var(--red); animation: pulse 1s infinite alternate; }
+@keyframes pulse { to { box-shadow: 0 0 0 8px rgba(255,91,77,.25); } }
 /* sources */
 .srcl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
 .srcl a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
@@ -239,6 +242,7 @@ h1 em { font-style: normal; color: var(--acc); }
         <button class="btn primary" id="go" type="button" data-i="go"></button>
         <button class="btn sm ghost" id="ex" type="button" data-i="example"></button>
         <button class="btn sm ghost" id="clr" type="button" data-i="clear"></button>
+        <label class="btn sm ghost" id="shot" hidden><input type="file" id="shotFile" accept="image/*" hidden><span data-i="shot"></span></label>
       </div>
       <p class="hint" data-i="privacy"></p>
     </div>
@@ -277,7 +281,7 @@ h1 em { font-style: normal; color: var(--acc); }
     <div class="msgs" id="msgs"></div>
     <div>
       <div class="sugg" id="sugg"></div>
-      <form class="composer" id="chatForm"><label class="sr" for="msg" data-i="ask_label"></label><input id="msg" class="field" autocomplete="off" data-ph="ask_ph"><button class="btn primary" data-i="send"></button></form>
+      <form class="composer" id="chatForm"><label class="sr" for="msg" data-i="ask_label"></label><input id="msg" class="field" autocomplete="off" data-ph="ask_ph"><button class="btn mic" id="mic" type="button" aria-label="voice" hidden>🎙</button><button class="btn primary" data-i="send"></button></form>
     </div>
   </div></div>
 
@@ -312,7 +316,7 @@ ru: {
   c1_k: "Официально без разрешения", c1_t: "ЖК в двух сообщениях Управления строительства от 02.09.2026", c1_a: "сообщение 1", c1_b: "сообщение 2",
   c2_k: "Наш реестр", c2_t: "ЖК Актау, у каждой записи источник и дата", reg_upd: "последняя запись",
   l1: "Проверка", h_check: "Проверка объявления", p_check: "Решение принимают правила и официальный реестр, а не нейросеть. Каждый вывод подтверждён цитатой из объявления.",
-  ad_label: "Текст объявления", ad_ph: "Вставьте текст объявления из Instagram, Krisha, OLX или WhatsApp…", go: "Проверить", example: "Пример реального поста", clear: "Очистить",
+  ad_label: "Текст объявления", ad_ph: "Вставьте текст объявления из Instagram, Krisha, OLX или WhatsApp…", go: "Проверить", example: "Пример реального поста", clear: "Очистить", shot: "📷 Скриншот объявления", reading: "Читаю текст с картинки…", listening: "Слушаю… нажмите 🎙 ещё раз, чтобы закончить", hearing: "Распознаю речь…", no_mic: "Нет доступа к микрофону", from_img: "Текст распознан с картинки (Deepseek OCR). Цитаты ниже — из распознанного текста.",
   privacy: "Текст не сохраняется. Если ЖК нет в реестре, его название (без телефонов) уходит специалисту на проверку.",
   empty_h: "Здесь появится результат", empty_p: "Светофор риска, цитаты из объявления, проверка рекламы по ст. 23 и вопросы продавцу.",
   lv: [["red", "Высокий риск", "Дом строится, разрешения нет, а продавец просит деньги"], ["yel", "Есть риски", "Нет разрешения, проблемный объект, низкая цена или другой застройщик"], ["grn", "Явных рисков нет", "Разрешение или гарантия подтверждены"], ["gray", "Не хватает данных", "ЖК не найден или статус не подтверждён"], ["gray", "Дом сдан", "Долевая проверка не нужна"]],
@@ -344,7 +348,7 @@ kk: {
   c1_k: "Ресми түрде рұқсатсыз", c1_t: "Құрылыс басқармасының 02.09.2026 екі хабарламасындағы ТК", c1_a: "1-хабарлама", c1_b: "2-хабарлама",
   c2_k: "Біздің реестр", c2_t: "Ақтау ТК, әр жазбада дереккөз және күні бар", reg_upd: "соңғы жазба",
   l1: "Тексеру", h_check: "Хабарландыруды тексеру", p_check: "Шешімді нейрожелі емес, ережелер мен ресми реестр қабылдайды. Әр қорытынды хабарландырудағы дәйексөзбен расталады.",
-  ad_label: "Хабарландыру мәтіні", ad_ph: "Instagram, Krisha, OLX немесе WhatsApp-тағы хабарландыру мәтінін қойыңыз…", go: "Тексеру", example: "Нақты жазба мысалы", clear: "Тазалау",
+  ad_label: "Хабарландыру мәтіні", ad_ph: "Instagram, Krisha, OLX немесе WhatsApp-тағы хабарландыру мәтінін қойыңыз…", go: "Тексеру", example: "Нақты жазба мысалы", clear: "Тазалау", shot: "📷 Хабарландыру скриншоты", reading: "Суреттегі мәтінді оқып жатырмын…", listening: "Тыңдап тұрмын… аяқтау үшін 🎙 қайта басыңыз", hearing: "Сөзді танып жатырмын…", no_mic: "Микрофонға рұқсат жоқ", from_img: "Мәтін суреттен танылды (Deepseek OCR). Төмендегі дәйексөздер — танылған мәтіннен.",
   privacy: "Мәтін сақталмайды. ТК реестрде болмаса, оның атауы (телефонсыз) маманға тексеруге жіберіледі.",
   empty_h: "Нәтиже осы жерде пайда болады", empty_p: "Тәуекел бағдаршамы, хабарландырудағы дәйексөздер, 23-бап бойынша жарнаманы тексеру және сатушыға сұрақтар.",
   lv: [["red", "Жоғары тәуекел", "Үй салынып жатыр, рұқсат жоқ, ал сатушы ақша сұрайды"], ["yel", "Тәуекелдер бар", "Рұқсат жоқ, проблемалық нысан, төмен баға немесе басқа құрылысшы"], ["grn", "Айқын тәуекел жоқ", "Рұқсат немесе кепілдік расталған"], ["gray", "Дерек жеткіліксіз", "ТК табылмады немесе мәртебесі расталмаған"], ["gray", "Үй берілген", "Үлестік тексеру қажет емес"]],
@@ -420,6 +424,66 @@ function verdict(v, text, rest) {
     '<p class="note warn">⚠ ' + esc(t().note) + "</p>";
 }
 $("go").addEventListener("click", runCheck);
+/* screenshot -> text (Deepseek OCR) -> the same check; the image is shrunk in the browser first */
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.85)); };
+    img.onerror = fail; img.src = url;
+  });
+}
+$("shotFile").addEventListener("change", async (e) => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  $("result").innerHTML = '<p class="typing">' + esc(t().reading) + "</p>";
+  try {
+    const r = await post("/api/ocr", { image: await shrink(file) });
+    $("ad").value = r.text; await runCheck();
+    $("result").insertAdjacentHTML("afterbegin", '<p class="note warn" style="margin-top:0">📷 ' + esc(t().from_img) + "</p>");
+  } catch (x) { $("result").innerHTML = '<p class="mute">' + esc((x.data && x.data.error) || t().err) + "</p>"; }
+});
+api("/api/health").then((h) => { $("shot").hidden = !h.ocr; $("mic").hidden = !h.stt || !navigator.mediaDevices; }).catch(() => {});
+
+/* voice question: record -> 16 kHz mono WAV in the browser -> Speech-to-text Kazakh -> the assistant */
+let rec = null, chunks = [], recTimer = 0;
+function wav16k(buffer) {
+  const rate = 16000, data = buffer.getChannelData(0), out = new DataView(new ArrayBuffer(44 + data.length * 2));
+  const w = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); out.setUint32(4, 36 + data.length * 2, true); w(8, "WAVE"); w(12, "fmt "); out.setUint32(16, 16, true); out.setUint16(20, 1, true);
+  out.setUint16(22, 1, true); out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  w(36, "data"); out.setUint32(40, data.length * 2, true);
+  data.forEach((v, i) => out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true));
+  let bin = ""; const bytes = new Uint8Array(out.buffer);
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function stopRec() {
+  if (!rec) return;
+  clearTimeout(recTimer); rec.stop(); $("mic").classList.remove("rec");
+}
+$("mic").addEventListener("click", async () => {
+  if (rec && rec.state === "recording") return stopRec();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { AB.toast(t().no_mic); return; }
+  chunks = []; rec = new MediaRecorder(stream);
+  rec.ondataavailable = (e) => chunks.push(e.data);
+  rec.onstop = async () => {
+    stream.getTracks().forEach((x) => x.stop());
+    const wait = bubble("bot", '<p class="typing">' + esc(t().hearing) + "</p>");
+    try {
+      const raw = await new Blob(chunks).arrayBuffer();
+      const decoded = await new (window.AudioContext || window.webkitAudioContext)().decodeAudioData(raw);
+      const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000), src = off.createBufferSource();
+      src.buffer = decoded; src.connect(off.destination); src.start();
+      const r = await post("/api/stt", { audio: wav16k(await off.startRendering()) });
+      wait.remove(); ask(r.text);
+    } catch (x) { wait.innerHTML = "<p>" + esc((x.data && x.data.error) || t().err) + "</p>"; }
+    rec = null;
+  };
+  rec.start(); $("mic").classList.add("rec"); AB.toast(t().listening);
+  recTimer = setTimeout(stopRec, 45000);
+});
 $("ad").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) runCheck(); });
 $("clr").addEventListener("click", () => { $("ad").value = ""; emptyResult(); $("ad").focus(); });
 $("ex").addEventListener("click", async () => { try { const r = await api("/api/example"); $("ad").value = r.text || ""; runCheck(); } catch (e) { AB.toast(t().err); } });

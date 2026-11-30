@@ -28,6 +28,7 @@ from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
 from adal.predict import load_env
 from adal.upload import parse_jsonl
+from adal import ocr, stt
 from adal.guide import guide
 from adal.registry_edit import EditError, notice_drafts, save as save_registry
 from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
@@ -287,7 +288,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/example":
             self._json(example_listing())
         elif path == "/api/health":
-            self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key)})
+            self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key), "ocr": bool(ocr.key()), "stt": bool(stt.key())})
         elif path == "/api/dashboard":
             self._json(dashboard())
         elif path == "/api/scan/status":
@@ -346,6 +347,30 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     audit.log("login_fail", actor="unknown")
                     self._json({"error": "wrong code or too many attempts"}, 401)
+        elif self.path == "/api/ocr":
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > 6_000_000:
+                self._json({"error": "Картинка слишком большая: до 4 МБ"}, 400)
+                return
+            try:
+                data = json.loads(self.rfile.read(length).decode("utf-8"))
+                self._json({"text": ocr.recognise(str(data.get("image", "")))})
+            except ocr.OcrError as error:
+                self._json({"error": str(error)}, 400)
+            except ValueError:
+                self._json({"error": "invalid json"}, 400)
+        elif self.path == "/api/stt":
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > 4_000_000:
+                self._json({"error": "Запись слишком длинная: до минуты"}, 400)
+                return
+            try:
+                data = json.loads(self.rfile.read(length).decode("utf-8"))
+                self._json({"text": stt.transcribe(str(data.get("audio", "")))})
+            except stt.SttError as error:
+                self._json({"error": str(error)}, 400)
+            except ValueError:
+                self._json({"error": "invalid json"}, 400)
         elif self.path == "/api/logout":
             if end_session(self.headers.get("X-Token", "")):
                 audit.log("logout")
