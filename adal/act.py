@@ -9,6 +9,8 @@ import hashlib
 import html
 from datetime import datetime, timezone
 
+from adal.timefmt import LABEL, local
+
 from adal.ad_law import check_ad, labels
 from adal.match import Complex
 from adal.reports import LABELS
@@ -54,6 +56,7 @@ def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime
     lang = lang if lang in TEXT else "ru"
     t, lab, req = TEXT[lang], LABELS[lang], labels(lang)
     now = now or datetime.now(timezone.utc)
+    tz = "Ақтау, UTC+5" if lang == "kk" else LABEL
     esc = html.escape
     parts, hashes = [], []
     for entry in entries:
@@ -70,17 +73,17 @@ def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime
         parts.append(
             f"<section class=\"rec\"><h2>{esc(entry.get('title', ''))}</h2>"
             f"<div>{esc(lab['risk'].get(prediction.get('risk', ''), ''))}" + (f" · {esc(flags)}" if flags else "") + "</div>"
-            f"<dl><dt>{esc(t['src'])}</dt><dd>{link}</dd><dt>{esc(t['cap'])}</dt><dd>{esc(str(entry.get('fetched_at', ''))[:19].replace('T', ' '))} UTC</dd>"
+            f"<dl><dt>{esc(t['src'])}</dt><dd>{link}</dd><dt>{esc(t['cap'])}</dt><dd>{esc(local(entry.get('fetched_at', '')))} ({tz})</dd>"
             f"<dt>{esc(t['reg'])}</dt><dd>{esc(_registry_line(entry, registry, lang))}</dd><dt>{esc(t['hash'])}</dt><dd><code>{digest}</code></dd></dl>"
             f"<div><b>{esc(t['quotes'])}</b></div>" + ("".join(f"<p><q>{esc(q)}</q></p>" for q in quotes) or f"<p>{esc(t['none'])}</p>")
             + (f"<div><b>{esc(t['art23'])}</b></div><ul>{ad_rows}</ul>" if ad_rows else "") + "</section>")
     root = manifest(hashes)
     note = ""
     if anchor and anchor.get("manifest") == root:
-        note = (f"<p><b>{esc(t['chain'])}</b>: {esc(anchor['cluster'])} · <a href=\"{esc(anchor['explorer'])}\">{esc(anchor['signature'][:24])}…</a> · {esc(str(anchor.get('anchored_at', ''))[:19].replace('T', ' '))} UTC. "
+        note = (f"<p><b>{esc(t['chain'])}</b>: {esc(anchor['cluster'])} · <a href=\"{esc(anchor['explorer'])}\">{esc(anchor['signature'][:24])}…</a> · {esc(local(anchor.get('anchored_at', '')))} ({tz}). "
                 f"{esc(t['chainhow'])} <code>{esc(anchor['memo'])}</code></p>")
     law = "".join(f"<li>{esc(x)}</li>" for x in t["law"])
     return (f"<!doctype html><html lang=\"{lang}\"><meta charset=\"utf-8\"><title>{esc(t['title'])}</title><style>{STYLE}</style><body>"
-            f"<h1>{esc(t['title'])}</h1><div class=\"sub\">{esc(t['sub'])} · {esc(t['when'])}: {now.strftime('%Y-%m-%d %H:%M')} UTC · {esc(t['n'])}: {len(entries)}</div>"
+            f"<h1>{esc(t['title'])}</h1><div class=\"sub\">{esc(t['sub'])} · {esc(t['when'])}: {local(now)} ({tz}) · {esc(t['n'])}: {len(entries)}</div>"
             f"<div><b>{esc(t['basis'])}</b></div><ul>{law}</ul>{''.join(parts)}"
             f"<div class=\"foot\"><div><b>{esc(t['manifest'])}</b>: <code>{root}</code></div>{note}<p>{esc(t['how'])}</p><p>{esc(t['disc'])}</p></div></body></html>")

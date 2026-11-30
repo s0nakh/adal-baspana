@@ -4,6 +4,8 @@ import json
 from collections import Counter
 from datetime import datetime, timezone
 
+from adal.timefmt import LABEL, local
+
 from adal.match import Complex
 
 LABELS = {
@@ -81,7 +83,7 @@ def workbook(registry: list[Complex], feed: dict, lang: str = "ru", scope: str =
         rows2.append([lab["prio"].get(e["priority"], e["priority"]), e["kind"], e["title"], e.get("developer", ""), lab["risk"].get(p.get("risk", ""), ""),
                       ", ".join(lab["flag"].get(f, f) for f in p.get("flags", [])), quote, e.get("url", ""), e.get("published_at") or (e.get("fetched_at") or "")[:10]])
     meta = [["Параметр" if lang == "ru" else "Параметр", "Значение" if lang == "ru" else "Мәні"],
-            ["Сформировано", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")], ["Последнее сканирование", feed.get("scanned_at") or "—"],
+            ["Сформировано", local(datetime.now(timezone.utc)) + " (" + LABEL + ")"], ["Последнее сканирование", local(feed.get("scanned_at")) or "—"],
             ["Источники", "Korter; Telegram Мангистау; публичные посты Instagram; реестр ЖК Актау"],
             ["Оговорка", "Отсутствие ЖК в реестре основания является поводом проверить, а не доказательством нарушения. Статусы действительны на дату источника."]]
     return {("Проблемные ЖК" if lang == "ru" else "Мәселелі ТК"): rows1, ("Лента" if lang == "ru" else "Лента"): rows2, "Meta": meta}

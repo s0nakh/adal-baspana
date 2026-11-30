@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adal Baspana · кабинет специалиста</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* login gate */
+.gate { min-height: calc(100vh - 140px); display: grid; place-items: center; }
+.login { width: min(440px, 100%); padding: 30px; }
+.login h1 { margin: 8px 0 6px; font: 500 32px/1.1 var(--serif); letter-spacing: -.01em; }
+.login p { color: var(--mute); margin: 0 0 18px; }
+.login form { display: flex; gap: 8px; }
+.login input { letter-spacing: .3em; font-family: var(--mono); }
+.kicker2 { display: block; font: 500 11.5px/1.5 var(--mono); color: var(--acc); letter-spacing: .08em; text-transform: uppercase; }
+.err { color: var(--red); font-size: 13.5px; min-height: 20px; margin-top: 10px; }
+/* layout */
+.tabs { display: flex; gap: 2px; padding: 0 10px; border-left: 1px solid var(--line-2); margin-left: auto; overflow-x: auto; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--mute); padding: 0 12px; cursor: pointer; font-size: 13.5px; white-space: nowrap; min-height: 60px; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--acc); }
+.logout { align-self: center; margin-right: 14px; }
+.tabs button .n { font: 500 11px var(--mono); color: var(--dim); margin-left: 6px; }
+.view { padding-top: 26px; }
+.view h2 { margin: 0 0 4px; font: 500 30px/1.1 var(--serif); letter-spacing: -.01em; }
+.view > .sub { color: var(--ink); margin: 8px 0 20px; max-width: 70ch; padding: 10px 14px 10px 16px; border-left: 3px solid var(--acc); background: linear-gradient(90deg, rgba(255,154,46,.12), rgba(255,154,46,0) 85%); border-radius: 0 10px 10px 0; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-2); }
+.stat { padding: 20px; display: flex; flex-direction: column; gap: 6px; min-height: 140px; }
+.stat + .stat { border-left: 1px solid var(--line-2); }
+.stat b { font: 500 54px/1 var(--mono); letter-spacing: -.04em; margin-top: auto; }
+.stat span { color: var(--mute); font-size: 13px; }
+.stat.hot b { color: var(--red); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.dist { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin: 12px 0 8px; background: var(--panel-2); }
+.dist i { display: block; }
+.legend2 { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--mute); }
+.legend2 b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+.insight { display: flex; gap: 18px; align-items: center; }
+.insight .big2 { font: 500 52px/1 var(--mono); color: var(--red); letter-spacing: -.03em; white-space: nowrap; }
+.insight .big2 small { font-size: 20px; color: var(--dim); }
+.q-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-chips .chip b { font-family: var(--mono); color: var(--acc); font-weight: 500; }
+.scanlog { font: 12.5px/1.6 var(--mono); color: var(--mute); max-height: 120px; overflow: auto; margin-top: 10px; }
+/* table */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.filters input, .filters select { width: auto; padding: 9px 12px; border-radius: 10px; }
+.filters input[type=search] { min-width: 240px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }
+table.t th { text-align: left; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); }
+table.t td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t tr.click { cursor: pointer; } table.t tr.click:hover td { background: rgba(255,255,255,.025); }
+table.t .ttl { max-width: 380px; }
+table.t .ttl small { display: block; color: var(--dim); }
+td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
+.old td { color: var(--dim); }
+/* drawer */
+.drawer { position: fixed; inset: 0 0 0 auto; width: min(620px, 100%); background: var(--panel); border-left: 1px solid var(--line-2); z-index: 60; overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) 40px 22px; transform: translateX(100%); visibility: hidden; transition-property: transform, visibility; transition-duration: .25s; }
+.drawer.open { transform: none; visibility: visible; }
+.drawer h3 { margin: 6px 0 10px; font: 500 26px/1.15 var(--serif); }
+.shade { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 55; }
+.quoted { background: #0d0d0f; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14px; color: var(--mute); max-height: 320px; overflow: auto; }
+.sub-h { display: flex; align-items: center; gap: 8px; font: 600 11px/1 var(--mono); color: var(--acc); letter-spacing: .12em; text-transform: uppercase; margin: 20px 0 10px; }
+.sub-h::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--acc); flex: none; }
+.close { position: sticky; top: 0; float: right; }
+/* forms */
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.form label { display: grid; gap: 6px; font-size: 12.5px; color: var(--mute); }
+.form label.wide { grid-column: 1 / -1; }
+.form .field { padding: 10px 12px; border-radius: 10px; }
+.drafts { display: grid; gap: 8px; margin-top: 14px; }
+.draft { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); }
+.draft b { font-weight: 600; } .draft small { color: var(--dim); display: block; }
+/* chat */
+.chat { display: grid; grid-template-rows: 1fr auto; min-height: 520px; }
+.msgs { padding: 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: 560px; }
+.msg { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: 14.5px; }
+.msg p { margin: 0 0 6px; } .msg p:last-child { margin: 0; }
+.msg.me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+.msg.bot { align-self: flex-start; background: #202024; border-bottom-left-radius: 6px; }
+.msg ul { margin: 4px 0; padding-left: 18px; } .msg .bh { font-weight: 600; } .msg .srcs { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 12.5px; }
+.msg table { border-collapse: collapse; font-size: 12.5px; } .msg td { padding: 4px 8px 4px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.msg .acts { margin-top: 8px; } .msg blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--acc); color: var(--mute); white-space: pre-wrap; }
+.composer { display: flex; gap: 8px; padding: 14px; border-top: 1px solid rgba(255,255,255,.06); flex-wrap: wrap; }
+.composer input { flex: 1; min-width: 200px; border-radius: 999px; padding: 12px 18px; background: rgba(0,0,0,.35); }
+.sugg { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 14px 10px; }
+/* audit */
+.chain { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+@media (max-width: 900px) {
+  .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--line-2); }
+  .grid2 { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; }
+  .tabs { border-left: 0; border-top: 1px solid var(--line-2); width: 100%; margin-left: 0; order: 3; } .tabs button { min-height: 48px; }
+  .insight { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" style="padding-top: max(16px, env(safe-area-inset-top, 0px))">
+  <div class="frame">
+    <header class="top">
+      <a class="brand" href="./" aria-label="Adal Baspana">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23V10l7-5 7 5v13M17 23V3l6 3v17M7 14h3M7 18h3M20 10h1M20 14h1M20 18h1" fill="none" stroke="#f3f2ee" stroke-width="1.4"/><circle cx="21" cy="21" r="4.2" fill="#ff9a2e"/><path d="m19.2 21 1.3 1.3 2.4-2.6" fill="none" stroke="#160b00" stroke-width="1.4"/></svg>
+        <span>Adal Baspana<small data-i="brand_sub"></small></span>
+      </a>
+      <nav class="tabs" id="tabs" role="tablist" hidden></nav>
+      <span class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="kk">ҚАЗ</button></span>
+      <button class="btn sm ghost logout" id="logout" type="button" data-i="logout" hidden></button>
+    </header>
+  </div>
+
+  <section class="gate" id="gate">
+    <div class="panel glow-warm login">
+      <span class="kicker2" data-i="gate_k"></span>
+      <h1 data-i="gate_h"></h1>
+      <p data-i="gate_p"></p>
+      <form id="loginForm"><label class="sr" for="pin" data-i="pin"></label><input id="pin" class="field" type="password" inputmode="numeric" autocomplete="one-time-code" data-ph="pin_ph"><button class="btn primary" data-i="enter"></button></form>
+      <div class="err" id="loginErr" role="alert"></div>
+      <p class="small mute" style="margin-top:14px"><a class="link" href="./" data-i="to_public"></a></p>
+    </div>
+  </section>
+
+  <main id="app" hidden>
+    <!-- overview -->
+    <section class="view" data-view="home">
+      <h2 data-i="v_home"></h2><p class="sub" id="scanned"></p>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="panel pad">
+          <p class="sub-h" style="margin-top:0" data-i="ad23_h"></p>
+          <div class="insight"><span class="big2" id="ad23n"></span><p class="mute" id="ad23t"></p></div>
+          <p class="sub-h" data-i="prio_h"></p>
+          <div class="dist" id="dist"></div><div class="legend2" id="distl"></div>
+        </div>
+        <div class="panel pad">
+          <p class="sub-h" style="margin-top:0" data-i="do_h"></p>
+          <div class="acts">
+            <button class="btn primary" id="scanBtn" type="button" data-i="scan"></button>
+            <button class="btn" type="button" data-dl="/api/export/xlsx" data-name="adal-baspana.xlsx" data-i="xlsx"></button>
+            <button class="btn" type="button" data-dl="/api/export/json" data-name="adal-baspana.json" data-i="json"></button>
+            <button class="btn" type="button" data-doc="/api/report" data-i="brief"></button>
+            <button class="btn" type="button" data-doc="/api/act" data-i="act"></button>
+            <button class="btn" type="button" id="anchorBtn" data-i="anchor"></button>
+          </div>
+          <p class="mute small" id="anchorOut" data-i="anchor_p"></p>
+          <div class="scanlog" id="scanlog"></div>
+          <p class="sub-h" data-i="queue_h"></p>
+          <div class="q-chips" id="queue"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- feed -->
+    <section class="view" data-view="feed" hidden>
+      <h2 data-i="v_feed"></h2><p class="sub" data-i="feed_p"></p>
+      <div class="filters">
+        <input id="fq" class="field" type="search" data-ph="search_ph" aria-label="search">
+        <select id="fp" class="field" aria-label="priority"></select>
+        <label class="chip"><input type="checkbox" id="f23"> <span data-i="f23"></span></label>
+      </div>
+      <div class="tw"><table class="t"><thead><tr><th data-i="th_p"></th><th data-i="th_t"></th><th data-i="th_r"></th><th data-i="th_f"></th><th data-i="th_s"></th><th data-i="th_d"></th></tr></thead><tbody id="feedRows"></tbody></table></div>
+    </section>
+
+    <!-- registry -->
+    <section class="view" data-view="reg" hidden>
+      <h2 data-i="v_reg"></h2><p class="sub" data-i="reg_p"></p>
+      <div class="filters"><input id="rq" class="field" type="search" data-ph="search_ph" aria-label="search"><button class="btn primary" id="addReg" type="button" data-i="add"></button><label class="chip"><input type="checkbox" id="rhist"> <span data-i="hist"></span></label></div>
+      <div class="tw"><table class="t"><thead><tr><th>ID</th><th data-i="th_name"></th><th data-i="th_dev"></th><th data-i="th_stage"></th><th data-i="th_basis"></th><th data-i="th_valid"></th><th data-i="th_s"></th><th></th></tr></thead><tbody id="regRows"></tbody></table></div>
+    </section>
+
+    <!-- import a notice -->
+    <section class="view" data-view="notice" hidden>
+      <h2 data-i="v_notice"></h2><p class="sub" data-i="notice_p"></p>
+      <div class="panel pad">
+        <div class="form">
+          <label class="wide"><span data-i="n_text"></span><textarea id="nText" class="field" rows="8" data-ph="n_ph"></textarea></label>
+          <label><span data-i="n_url"></span><input id="nUrl" class="field" type="url" placeholder="https://www.gov.kz/…"></label>
+          <label><span data-i="n_date"></span><input id="nDate" class="field" type="date"></label>
+        </div>
+        <div class="acts" style="margin-top:14px"><button class="btn primary" id="nGo" type="button" data-i="n_go"></button><button class="btn ghost" id="nEx" type="button" data-i="n_ex"></button></div>
+        <div class="drafts" id="drafts"></div>
+      </div>
+    </section>
+
+    <!-- add data -->
+    <section class="view" data-view="add" hidden>
+      <h2 data-i="v_add"></h2><p class="sub" data-i="add_p"></p>
+      <div class="grid2">
+        <div class="panel pad">
+          <p class="sub-h" style="margin-top:0" data-i="post_h"></p>
+          <div class="form"><label class="wide"><span data-i="post_url"></span><input id="pUrl" class="field" type="url" placeholder="https://www.instagram.com/p/…"></label>
+          <label class="wide"><span data-i="post_text"></span><textarea id="pText" class="field" rows="7"></textarea></label></div>
+          <div class="acts" style="margin-top:12px"><button class="btn primary" id="pGo" type="button" data-i="post_go"></button></div>
+        </div>
+        <div class="panel pad">
+          <p class="sub-h" style="margin-top:0" data-i="file_h"></p>
+          <p class="mute small" data-i="file_p"></p>
+          <input id="file" type="file" accept=".jsonl,.json,.txt" class="field">
+          <div class="acts" style="margin-top:12px"><button class="btn" id="fGo" type="button" data-i="file_go"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- assistant -->
+    <section class="view" data-view="ai" hidden>
+      <h2 data-i="v_ai"></h2><p class="sub" data-i="ai_p"></p>
+      <div class="panel glow-blue chat"><div class="msgs" id="msgs"></div>
+        <div><div class="sugg" id="sugg"></div><form class="composer" id="chatForm"><label class="sr" for="msg">msg</label><input id="msg" class="field" autocomplete="off" data-ph="ai_ph"><button class="btn primary" data-i="send"></button></form></div>
+      </div>
+    </section>
+
+    <!-- audit -->
+    <section class="view" data-view="log" hidden>
+      <h2 data-i="v_log"></h2><p class="sub" data-i="log_p"></p>
+      <div class="chain" id="chain"></div>
+      <div class="tw"><table class="t"><thead><tr><th><span data-i="th_time"></span> <small class="mute">UTC+5</small></th><th data-i="th_who"></th><th data-i="th_what"></th><th data-i="th_detail"></th><th>hash</th></tr></thead><tbody id="logRows"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="foot"><span data-i="foot"></span><a class="link" href="./" data-i="to_public"></a></footer>
+</div>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog"><button class="btn sm close" id="dclose" type="button">✕</button><div id="dbody"></div></aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="assets/common.js"></script>
+<script>
+const T = {
+ru: {
+  brand_sub: "кабинет специалиста", gate_k: "Управление строительства, архитектуры и градостроительства Мангистауской области", gate_h: "Вход для специалистов",
+  gate_p: "Лента объявлений из открытых источников, реестр разрешений, акты и выгрузки. Вход по коду доступа.", pin: "Код доступа", pin_ph: "Код", enter: "Войти",
+  bad_pin: "Неверный код или слишком много попыток. Подождите минуту.", logout: "Выйти", expired: "Сессия завершена после 30 минут без действий. Введите код снова.", to_public: "← Страница для граждан",
+  tabs: [["home", "Обзор"], ["feed", "Лента"], ["reg", "Реестр"], ["notice", "Сообщение → реестр"], ["add", "Добавить данные"], ["ai", "Ассистент"], ["log", "Журнал"]],
+  v_home: "Обзор", scanned: "Последнее сканирование: ", never: "ещё не запускалось",
+  st: [["registry", "ЖК в реестре"], ["problem", "без основания продажи"], ["high", "проверить первыми"], ["items", "записей в ленте"]],
+  ad23_h: "Реклама по ст. 23", ad23_t: "публикаций застройщиков без номера и даты разрешения в тексте (из {n} проверенных). Это повод запросить документы, сведения могут быть на картинке.",
+  prio_h: "Приоритет записей", pr: { high: "высокий", medium: "средний", low: "низкий" },
+  do_h: "Действия", scan: "Сканировать источники", scanning: "Сканирую…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Акт выявления", anchor: "Записать акт в Solana", anchor_p: "Отпечаток SHA-256 акта по записям высокого приоритета уходит в блокчейн Solana: потом можно доказать, что акт не меняли.", anchored: "Записано в Solana:", already: "Этот акт уже записан:",
+  queue_h: "Жители искали, а в реестре нет", queue_empty: "Очередь пуста.", to_reg: "в реестр →",
+  v_feed: "Лента", feed_p: "Записи из открытых источников, сверенные с реестром на дату публикации. Нажмите строку, чтобы увидеть текст с цитатами.",
+  search_ph: "Поиск по тексту, ЖК, застройщику", all: "Все приоритеты", f23: "без реквизитов по ст. 23",
+  th_p: "Приоритет", th_t: "Запись", th_r: "Риск", th_f: "Признаки", th_s: "Источник", th_d: "Дата",
+  risk: { red: "высокий", yellow: "есть риски", green: "нет рисков", insufficient_data: "мало данных", not_applicable: "дом сдан" },
+  v_reg: "Реестр", reg_p: "Изменение статуса не перезаписывает историю: прежняя запись закрывается датой, новая добавляется. Так старые объявления оцениваются по записи на свою дату.",
+  add: "Добавить ЖК", hist: "показать историю", th_name: "Название", th_dev: "Застройщик", th_stage: "Стадия", th_basis: "Основание", th_valid: "Действует", new_ver: "Новая версия",
+  stage: { building: "строится", completed: "сдан", problem: "проблемный", unknown: "не определена" },
+  basis: { confirmed_absent: "нет разрешения", permit: "разрешение", guarantee: "гарантия КЖК", unknown: "не подтверждено" },
+  form_h: "Запись реестра", f: { complex_id: "ID (латиница)", name_variants: "Названия через |", address_or_plot: "Адрес / участок", developer: "Застройщик", developer_bin: "БИН застройщика",
+    construction_status: "Стадия", basis_status: "Основание продажи", valid_from: "Действует с", valid_to: "Действует по (пусто — открыто)", source_ref: "Источник: ссылка и дата обращения", document_ref: "Документ-основание, примечание" },
+  save: "Сохранить", saved: { added: "Добавлено в реестр", versioned: "Сохранено как новая версия, прежняя запись закрыта", unchanged: "Без изменений" },
+  v_notice: "Сообщение → реестр", notice_p: "Вставьте официальное сообщение (gov.kz, акимат, прокуратура). Правила берут названия в кавычках, KazLLM находит остальные; код оставляет только названия, которые дословно есть в тексте. Ничего не сохраняется без вас.",
+  n_text: "Текст сообщения", n_ph: "Например: «В социальных сетях выявлены факты продажи квартир в недостроенных жилых комплексах…»", n_url: "Ссылка на сообщение", n_date: "Дата сообщения",
+  n_go: "Разобрать", n_ex: "Пример: сообщение от 02.09.2026", found_rule: "правило", found_llm: "KazLLM", known: "уже в реестре", fresh: "новый", open_form: "Открыть в форме", none: "Названий не найдено.",
+  basis_found: "Основание по тексту: ",
+  v_add: "Добавить данные", add_p: "Посты за логином робот не читает: вставьте ссылку и текст. Файл JSONL — в формате ТЗ (listing_id, text, date, url).",
+  post_h: "Публикация", post_url: "Ссылка", post_text: "Текст публикации", post_go: "Добавить и проверить", file_h: "Файл JSONL", file_p: "Одна запись на строку. Записи добавятся в ленту и будут проверены.", file_go: "Загрузить",
+  added: "Добавлено записей: ", need_text: "Нужен текст публикации.",
+  v_ai: "Ассистент", ai_p: "KazLLM понимает запрос, код выполняет: выгрузки, брифинг, приоритеты, конфликты источников, письмо застройщику, разбор любого ЖК.", ai_ph: "Например: брифинг на сегодня",
+  sugg: ["Брифинг на сегодня", "Что проверить первым?", "Конфликты источников", "Письмо застройщику Terra Nova", "Выгрузи Excel"], send: "Отправить", hello: "Готов к работе. Спросите про любой ЖК или попросите брифинг, выгрузку, письмо.",
+  v_log: "Журнал действий", log_p: "Каждое действие записывается с хешем предыдущей записи: удаление или правка строки ломает цепочку.", intact: "Цепочка целостна", broken: "Цепочка нарушена", total: "записей",
+  th_time: "Время", th_who: "Кто", th_what: "Действие", th_detail: "Детали",
+  au: { login: "Вход", logout: "Выход", login_fail: "Неудачный вход", scan: "Сканирование", upload: "Загрузка", export_xlsx: "Excel", export_json: "JSON", report: "Брифинг", act: "Акт", anchor: "Solana", unknown: "Запрос жителя", registry_save: "Реестр: сохранение", notice: "Разбор сообщения" },
+  err: "Ошибка: ", doc_open: "Открыт в новой вкладке", text: "Текст", ad23: "Ст. 23", source: "Открыть источник", act_one: "Акт по записи", foot: "Adal Baspana · кабинет специалиста · справочные данные, решение принимает специалист"
+},
+kk: {
+  brand_sub: "маман кабинеті", gate_k: "Маңғыстау облысының құрылыс, сәулет және қала құрылысы басқармасы", gate_h: "Мамандарға арналған кіру",
+  gate_p: "Ашық дереккөздердегі хабарландырулар, рұқсаттар реестрі, актілер мен жүктеулер. Кіру коды арқылы.", pin: "Кіру коды", pin_ph: "Код", enter: "Кіру",
+  bad_pin: "Код қате немесе әрекет тым көп. Бір минут күтіңіз.", logout: "Шығу", expired: "30 минут әрекетсіз болғандықтан сессия аяқталды. Кодты қайта енгізіңіз.", to_public: "← Азаматтарға арналған бет",
+  tabs: [["home", "Шолу"], ["feed", "Лента"], ["reg", "Реестр"], ["notice", "Хабарлама → реестр"], ["add", "Дерек қосу"], ["ai", "Көмекші"], ["log", "Журнал"]],
+  v_home: "Шолу", scanned: "Соңғы сканерлеу: ", never: "әлі іске қосылмаған",
+  st: [["registry", "реестрдегі ТК"], ["problem", "сату негіздемесі жоқ"], ["high", "алдымен тексеру"], ["items", "лентадағы жазба"]],
+  ad23_h: "23-бап бойынша жарнама", ad23_t: "мәтінінде рұқсат нөмірі мен күні жоқ құрылысшы жарияланымдары ({n} тексерілгеннің ішінде). Бұл құжат сұрауға себеп, мәліметтер суретте болуы мүмкін.",
+  prio_h: "Жазбалардың басымдығы", pr: { high: "жоғары", medium: "орташа", low: "төмен" },
+  do_h: "Әрекеттер", scan: "Дереккөздерді сканерлеу", scanning: "Сканерлеп жатырмын…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Анықтау актісі", anchor: "Актіні Solana-ға жазу", anchor_p: "Жоғары басымдықтағы жазбалар актісінің SHA-256 ізі Solana блокчейніне жазылады: кейін актінің өзгермегенін дәлелдеуге болады.", anchored: "Solana-ға жазылды:", already: "Бұл акт бұрын жазылған:",
+  queue_h: "Тұрғындар іздеді, реестрде жоқ", queue_empty: "Кезек бос.", to_reg: "реестрге →",
+  v_feed: "Лента", feed_p: "Жариялану күніне реестрмен салыстырылған ашық дереккөздердегі жазбалар. Дәйексөздері бар мәтінді көру үшін жолды басыңыз.",
+  search_ph: "Мәтін, ТК, құрылысшы бойынша іздеу", all: "Барлық басымдық", f23: "23-бап деректемелерінсіз",
+  th_p: "Басымдық", th_t: "Жазба", th_r: "Тәуекел", th_f: "Белгілер", th_s: "Дереккөз", th_d: "Күні",
+  risk: { red: "жоғары", yellow: "тәуекел бар", green: "тәуекел жоқ", insufficient_data: "дерек аз", not_applicable: "үй берілген" },
+  v_reg: "Реестр", reg_p: "Мәртебені өзгерту тарихты өшірмейді: бұрынғы жазба күнмен жабылады, жаңасы қосылады. Ескі хабарландырулар өз күніндегі жазба бойынша бағаланады.",
+  add: "ТК қосу", hist: "тарихты көрсету", th_name: "Атауы", th_dev: "Құрылысшы", th_stage: "Кезең", th_basis: "Негіздеме", th_valid: "Жарамды", new_ver: "Жаңа нұсқа",
+  stage: { building: "салынып жатыр", completed: "берілген", problem: "проблемалық", unknown: "анықталмаған" },
+  basis: { confirmed_absent: "рұқсат жоқ", permit: "рұқсат", guarantee: "ҚТК кепілдігі", unknown: "расталмаған" },
+  form_h: "Реестр жазбасы", f: { complex_id: "ID (латынша)", name_variants: "Атаулары | арқылы", address_or_plot: "Мекенжай / учаске", developer: "Құрылысшы", developer_bin: "Құрылысшының БСН",
+    construction_status: "Кезең", basis_status: "Сату негіздемесі", valid_from: "Жарамды күні", valid_to: "Аяқталу күні (бос — ашық)", source_ref: "Дереккөз: сілтеме және қаралған күні", document_ref: "Негіздеме құжаты, ескерту" },
+  save: "Сақтау", saved: { added: "Реестрге қосылды", versioned: "Жаңа нұсқа ретінде сақталды, бұрынғы жазба жабылды", unchanged: "Өзгеріс жоқ" },
+  v_notice: "Хабарлама → реестр", notice_p: "Ресми хабарламаны қойыңыз (gov.kz, әкімдік, прокуратура). Ережелер тырнақшадағы атауларды алады, KazLLM қалғанын табады; код тек мәтінде сөзбе-сөз бар атауларды қалдырады. Сізсіз ештеңе сақталмайды.",
+  n_text: "Хабарлама мәтіні", n_ph: "Мысалы: «Әлеуметтік желілерде аяқталмаған тұрғын үй кешендерінде пәтер сату фактілері анықталды…»", n_url: "Хабарламаға сілтеме", n_date: "Хабарлама күні",
+  n_go: "Талдау", n_ex: "Мысал: 02.09.2026 хабарламасы", found_rule: "ереже", found_llm: "KazLLM", known: "реестрде бар", fresh: "жаңа", open_form: "Формада ашу", none: "Атау табылмады.",
+  basis_found: "Мәтін бойынша негіздеме: ",
+  v_add: "Дерек қосу", add_p: "Логиннің артындағы жазбаларды робот оқымайды: сілтеме мен мәтінді қойыңыз. JSONL файлы — тапсырма форматында (listing_id, text, date, url).",
+  post_h: "Жарияланым", post_url: "Сілтеме", post_text: "Жарияланым мәтіні", post_go: "Қосу және тексеру", file_h: "JSONL файлы", file_p: "Әр жолда бір жазба. Жазбалар лентаға қосылып, тексеріледі.", file_go: "Жүктеу",
+  added: "Қосылған жазбалар: ", need_text: "Жарияланым мәтіні қажет.",
+  v_ai: "Көмекші", ai_p: "KazLLM сұрауды түсінеді, код орындайды: жүктеулер, брифинг, басымдықтар, дереккөздер қайшылығы, құрылысшыға хат, кез келген ТК талдауы.", ai_ph: "Мысалы: бүгінгі брифинг",
+  sugg: ["Бүгінгі брифинг", "Алдымен не тексеру керек?", "Дереккөздер қайшылығы", "Terra Nova құрылысшысына хат", "Excel жүкте"], send: "Жіберу", hello: "Жұмысқа дайынмын. Кез келген ТК туралы сұраңыз немесе брифинг, жүктеу, хат сұраңыз.",
+  v_log: "Әрекеттер журналы", log_p: "Әр әрекет алдыңғы жазбаның хэшімен жазылады: жолды жою немесе түзету тізбекті бұзады.", intact: "Тізбек бүтін", broken: "Тізбек бұзылған", total: "жазба",
+  th_time: "Уақыты", th_who: "Кім", th_what: "Әрекет", th_detail: "Толығырақ",
+  au: { login: "Кіру", logout: "Шығу", login_fail: "Сәтсіз кіру", scan: "Сканерлеу", upload: "Жүктеу", export_xlsx: "Excel", export_json: "JSON", report: "Брифинг", act: "Акт", anchor: "Solana", unknown: "Тұрғын сұрауы", registry_save: "Реестр: сақтау", notice: "Хабарламаны талдау" },
+  err: "Қате: ", doc_open: "Жаңа қойындыда ашылды", text: "Мәтін", ad23: "23-бап", source: "Дереккөзді ашу", act_one: "Жазба бойынша акт", foot: "Adal Baspana · маман кабинеті · анықтамалық деректер, шешімді маман қабылдайды"
+}};
+const NOTICE_EX = "В социальных сетях выявлены факты продажи квартир в недостроенных жилых комплексах «Centrium», «SK Towers», «Ырыс», «Batys Park», «Noya», «ESG Plaza» и «Taras».\n\nВ связи с этим Управление строительства, архитектуры и градостроительства Мангистауской области сообщает, что в отношении организаций-застройщиков указанных жилых комплексов приняты меры в соответствии со статьей 320 Кодекса Республики Казахстан об административных правонарушениях в связи с отсутствием разрешения, предусмотренного Законом Республики Казахстан «О долевом участии в жилищном строительстве».";
+
+const { $, esc, annotate } = AB;
+const api = (...x) => AB.api(...x), post = (path, body) => AB.api(path, { method: "POST", body: JSON.stringify(body) });
+let LANG = "ru", DASH = null, REG = [], VIEW = "home";
+try { LANG = localStorage.getItem("ab_lang") || "ru"; sessionStorage.removeItem("ab_tok"); } catch (e) { }   // the code is asked on every visit
+if (!T[LANG]) LANG = "ru";
+const t = () => T[LANG];
+
+function applyLang() {
+  document.documentElement.lang = LANG === "kk" ? "kk" : "ru";
+  document.querySelectorAll("[data-i]").forEach((el) => { const v = t()[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-ph]").forEach((el) => (el.placeholder = t()[el.dataset.ph]));
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  $("fp").innerHTML = '<option value="">' + esc(t().all) + "</option>" + Object.entries(t().pr).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
+  renderTabs(); if (DASH) { renderHome(); renderFeed(); } renderReg(); resetChat();
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { LANG = b.dataset.lang; try { localStorage.setItem("ab_lang", LANG); } catch (e) { } applyLang(); if (VIEW === "log") loadLog(); }));
+
+/* auth */
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("loginErr").textContent = "";
+  try { const r = await post("/api/auth", { pin: $("pin").value }); AB.token = r.token; $("pin").value = ""; start(); }
+  catch (x) { $("loginErr").textContent = t().bad_pin; }
+});
+function lock(msg) {
+  AB.token = ""; DASH = null; $("gate").hidden = false; $("app").hidden = true; $("tabs").hidden = true; $("logout").hidden = true;
+  $("loginErr").textContent = msg || ""; $("pin").focus();
+}
+/* any 401 later (idle timeout, server restart) returns to the login screen */
+const apiRaw = AB.api;
+AB.api = async (path, opts) => { try { return await apiRaw(path, opts); } catch (e) { if (e.status === 401 && AB.token) lock(t().expired); throw e; } };
+$("logout").addEventListener("click", async () => { try { await AB.post("/api/logout", {}); } catch (e) { } lock(); });
+async function start() {
+  try { await load(); } catch (e) { if (e.status === 401) { lock(); return; } }
+  $("gate").hidden = true; $("app").hidden = false; $("tabs").hidden = false; $("logout").hidden = false; renderTabs(); show(VIEW);
+}
+
+/* tabs */
+function renderTabs() {
+  const n = { feed: DASH ? DASH.items.length : "", reg: new Set(REG.map((r) => r.complex_id)).size || "", home: "" };
+  $("tabs").innerHTML = t().tabs.map(([k, v]) => '<button role="tab" type="button" data-v="' + k + '" aria-selected="' + (k === VIEW) + '">' + esc(v) + (n[k] ? '<span class="n">' + n[k] + "</span>" : "") + "</button>").join("");
+}
+$("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) show(b.dataset.v); });
+function show(v) {
+  VIEW = v; document.querySelectorAll("[data-view]").forEach((s) => (s.hidden = s.dataset.view !== v));
+  $("tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+  if (v === "log") loadLog();
+}
+
+async function load() {
+  const [d, r] = await Promise.all([api("/api/dashboard"), api("/api/registry")]);
+  DASH = d; REG = r; renderHome(); renderFeed(); renderReg(); renderTabs();
+}
+
+/* overview */
+function renderHome() {
+  const c = DASH.counts, x = t();
+  $("scanned").textContent = x.scanned + (DASH.scanned_at ? AB.fmtDate(DASH.scanned_at, LANG) + ", " + AB.localTime(DASH.scanned_at).slice(11) + " (" + (LANG === "kk" ? "Ақтау" : "Актау") + ")" : x.never);
+  $("stats").innerHTML = x.st.map(([k, v]) => '<div class="stat ' + (k === "high" ? "hot" : "") + '"><span>' + esc(v) + "</span><b>" + (c[k] ?? 0) + "</b></div>").join("");
+  const a = DASH.ad23 || { checked: 0, no_permit: 0 };
+  $("ad23n").innerHTML = a.no_permit + "<small> / " + a.checked + "</small>";
+  $("ad23t").textContent = x.ad23_t.replace("{n}", a.checked);
+  const pc = { high: 0, medium: 0, low: 0 }; DASH.items.forEach((i) => { const k = i.priority === "info" ? "low" : i.priority; pc[k] = (pc[k] || 0) + 1; });
+  const tot = pc.high + pc.medium + pc.low || 1, col = { high: "var(--red)", medium: "var(--yel)", low: "var(--gray)" };
+  $("dist").innerHTML = Object.keys(pc).map((k) => '<i style="width:' + (100 * pc[k] / tot) + "%;background:" + col[k] + '"></i>').join("");
+  $("distl").innerHTML = Object.keys(pc).map((k) => "<span>" + esc(x.pr[k]) + " <b>" + pc[k] + "</b></span>").join("");
+  const q = DASH.unknown_queue || [];
+  $("queue").innerHTML = q.length ? q.map((r) => '<button type="button" class="chip" data-q="' + esc(r.name) + '">' + esc(r.name) + " <b>×" + r.count + "</b> · " + esc(x.to_reg) + "</button>").join("") : '<span class="mute small">' + esc(x.queue_empty) + "</span>";
+}
+$("queue").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) regForm({ name_variants: b.dataset.q, valid_from: new Date().toISOString().slice(0, 10) }); });
+
+/* downloads and documents need the token header, so they go through fetch */
+async function fetchBlob(path) {
+  const res = await fetch(path + (path.includes("?") ? "&" : "?") + "lang=" + LANG, { headers: { "X-Token": AB.token } });
+  if (!res.ok) throw new Error(res.statusText);
+  return res.blob();
+}
+document.addEventListener("click", async (e) => {
+  const dl = e.target.closest("[data-dl]"), doc = e.target.closest("[data-doc]"), act = e.target.closest(".msg .acts a");
+  if (!dl && !doc && !act) return;
+  e.preventDefault();
+  try {
+    if (act) { const href = act.getAttribute("href"); const b = await fetchBlob(href.split("?")[0] + (href.includes("format=md") ? "?format=md" : "")); return save(b, href.includes("xlsx") ? "adal-baspana.xlsx" : href.includes("format=md") ? "briefing.md" : href.includes("report") ? "briefing.html" : "adal-baspana.json", href.includes("report") && !href.includes("md")); }
+    if (dl) return save(await fetchBlob(dl.dataset.dl), dl.dataset.name, false);
+    const w = window.open("", "_blank"); const b = await fetchBlob(doc.dataset.doc);
+    if (w) { w.location = URL.createObjectURL(b); AB.toast(t().doc_open); } else save(b, "document.html", true);
+  } catch (x) { AB.toast(t().err + x.message); }
+});
+function save(blob, name, openIt) {
+  const url = URL.createObjectURL(blob);
+  if (openIt) { window.open(url, "_blank"); return; }
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* Solana: only the act's SHA-256 goes on chain */
+$("anchorBtn").addEventListener("click", async () => {
+  $("anchorBtn").disabled = true;
+  try {
+    const r = await post("/api/anchor", {});
+    const url = "https://explorer.solana.com/tx/" + encodeURIComponent(r.signature) + "?cluster=" + encodeURIComponent(r.cluster || "devnet");
+    $("anchorOut").innerHTML = esc(t().anchored) + ' <a class="link ext" target="_blank" rel="noopener" href="' + url + '">' + esc(r.signature.slice(0, 18)) + "…</a> · SHA-256 " + esc((r.manifest || "").slice(0, 16)) + "…";
+  } catch (e) { $("anchorOut").textContent = t().err + e.message; }
+  $("anchorBtn").disabled = false;
+});
+
+/* scan */
+$("scanBtn").addEventListener("click", async () => {
+  try { await post("/api/scan", {}); } catch (e) { AB.toast(t().err + e.message); return; }
+  $("scanBtn").disabled = true; $("scanBtn").textContent = t().scanning;
+  const poll = setInterval(async () => {
+    try {
+      const s = await api("/api/scan/status");
+      $("scanlog").innerHTML = (s.log || []).slice(-6).map((l) => "<div>" + esc(typeof l === "string" ? l : JSON.stringify(l)) + "</div>").join("");
+      if (!s.running) { clearInterval(poll); $("scanBtn").disabled = false; $("scanBtn").textContent = t().scan; await load(); }
+    } catch (e) { clearInterval(poll); $("scanBtn").disabled = false; $("scanBtn").textContent = t().scan; }
+  }, 1500);
+});
+
+/* feed */
+function feedRows() {
+  const q = $("fq").value.trim().toLowerCase(), p = $("fp").value, only23 = $("f23").checked;
+  return DASH.items.filter((i) => (!p || i.priority === p || (p === "low" && i.priority === "info")) && (!q || (i.title + " " + i.text + " " + (i.developer || "") + " " + (i.account || "")).toLowerCase().includes(q))
+    && (!only23 || (i.ad23 && i.ad23.find((r) => r.id === "permit").state !== "found")));
+}
+function renderFeed() {
+  if (!DASH) return;
+  const x = t(), order = { high: 0, medium: 1, low: 2, info: 3 };
+  $("feedRows").innerHTML = feedRows().sort((a, b) => (order[a.priority] ?? 9) - (order[b.priority] ?? 9)).map((i) => {
+    const p = i.prediction || {}, k = i.priority === "info" ? "low" : i.priority;
+    const pc = { high: "red", medium: "yel", low: "gray" }[k] || "gray";
+    const day = i.published_at ? String(i.published_at).slice(0, 10) : AB.localTime(i.fetched_at).slice(0, 10);
+    const src = i.url ? '<a class="link ext" target="_blank" rel="noopener" href="' + esc(i.url) + '" onclick="event.stopPropagation()">' + esc(i.account ? "@" + i.account.replace(/^@/, "") : (i.url.split("/")[2] || "")) + "</a>" : '<span class="mute">' + esc(i.source || "") + "</span>";
+    return '<tr class="click" data-id="' + esc(i.id) + '"><td><span class="pill ' + pc + '">' + esc(x.pr[k] || k) + '</span></td><td class="ttl">' + esc(i.title) + "</td><td>" + esc(x.risk[p.risk] || "—") + "</td><td>" + esc((p.flags || []).join(", ")) + "</td><td>" + src + '</td><td class="mono">' + esc(day) + "</td></tr>";
+  }).join("");
+}
+["fq", "fp", "f23"].forEach((id) => $(id).addEventListener("input", renderFeed));
+$("feedRows").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openItem(tr.dataset.id); });
+function openItem(id) {
+  const i = DASH.items.find((x) => x.id === id); if (!i) return;
+  const p = i.prediction || {}, x = t(), quotes = (p.evidence || []).filter((ev) => ev.quote).map((ev) => ev.quote).concat((i.ad23 || []).map((r) => r.quote).filter(Boolean));
+  const lab = { permit: LANG === "kk" ? "Рұқсат нөмірі мен күні" : "Номер и дата разрешения", developer: LANG === "kk" ? "Құрылысшы" : "Застройщик", authorized: LANG === "kk" ? "Уәкілетті компания" : "Уполномоченная компания" };
+  drawer('<span class="pill ' + (AB.RISK[p.risk] || "gray") + '">' + esc(x.risk[p.risk] || "—") + "</span><h3>" + esc(i.title) + "</h3>" +
+    '<p class="sub-h">' + esc(x.text) + '</p><div class="quoted">' + annotate(i.text || "", quotes) + "</div>" +
+    (i.ad23 ? '<p class="sub-h">' + esc(x.ad23) + "</p>" + i.ad23.map((r) => "<div>" + (r.state === "found" ? "✓ " : "✕ ") + esc(lab[r.id] || r.id) + "</div>").join("") : "") +
+    '<div class="acts" style="margin-top:18px">' + (i.url ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(i.url) + '">' + esc(x.source) + "</a>" : "") + '<button class="btn sm" type="button" data-doc="/api/act?id=' + encodeURIComponent(i.id) + '">' + esc(x.act_one) + "</button></div>");
+}
+function drawer(html) { $("dbody").innerHTML = html; $("drawer").classList.add("open"); $("shade").hidden = false; $("dclose").focus(); }
+function closeDrawer() { $("drawer").classList.remove("open"); $("shade").hidden = true; }
+$("dclose").addEventListener("click", closeDrawer); $("shade").addEventListener("click", closeDrawer);
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+/* registry */
+function renderReg() {
+  if (!REG.length) return;
+  const x = t(), q = $("rq").value.trim().toLowerCase(), hist = $("rhist").checked, today = new Date().toISOString().slice(0, 10);
+  const rows = REG.filter((r) => (hist || !r.valid_to || r.valid_to > today) && (!q || (r.names.join(" ") + " " + r.developer + " " + r.complex_id).toLowerCase().includes(q)));
+  const pc = (b) => (b === "confirmed_absent" ? "red" : b === "permit" || b === "guarantee" ? "grn" : "gray");
+  $("regRows").innerHTML = rows.map((r) => {
+    const idx = REG.indexOf(r), url = (r.source_ref.match(/https?:\/\/[^\s;)]+/) || [""])[0], old = r.valid_to && r.valid_to <= today;
+    return '<tr class="' + (old ? "old" : "") + '"><td class="mono">' + esc(r.complex_id) + "</td><td><b>" + esc(r.names[0]) + "</b>" + (r.names.length > 1 ? '<br><small class="mute">' + esc(r.names.slice(1).join(", ")) + "</small>" : "") + "</td><td>" + esc(r.developer !== "unknown" ? r.developer : "—") + "</td><td>" + esc(x.stage[r.construction_status] || r.construction_status) +
+      '</td><td><span class="pill ' + pc(r.basis_status) + '">' + esc(x.basis[r.basis_status] || r.basis_status) + '</span></td><td class="mono">' + esc(r.valid_from) + " → " + esc(r.valid_to || "…") + "</td><td>" + (url ? '<a class="link ext" target="_blank" rel="noopener" href="' + esc(url) + '">' + esc(url.split("/")[2]) + "</a>" : "") + "</td><td>" + (old ? "" : '<button class="btn sm" type="button" data-ver="' + idx + '">' + esc(x.new_ver) + "</button>") + "</td></tr>";
+  }).join("");
+}
+["rq", "rhist"].forEach((id) => $(id).addEventListener("input", renderReg));
+$("regRows").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ver]"); if (!b) return; const r = REG[+b.dataset.ver];
+  regForm({ complex_id: r.complex_id, name_variants: r.names.join("|"), address_or_plot: r.address, developer: r.developer, developer_bin: r.developer_bin, construction_status: r.construction_status, basis_status: r.basis_status, valid_from: new Date().toISOString().slice(0, 10), valid_to: "", source_ref: "", document_ref: r.document_ref });
+});
+$("addReg").addEventListener("click", () => regForm({ valid_from: new Date().toISOString().slice(0, 10) }));
+function regForm(v) {
+  const x = t(), sel = (name, opts) => '<select class="field" name="' + name + '">' + opts.map((o) => '<option value="' + o + '"' + ((v[name] || "unknown") === o ? " selected" : "") + ">" + esc((name === "basis_status" ? x.basis : x.stage)[o] || o) + "</option>").join("") + "</select>";
+  const inp = (name, type = "text", wide = false) => '<label class="' + (wide ? "wide" : "") + '"><span>' + esc(x.f[name]) + '</span><input class="field" name="' + name + '" type="' + type + '" value="' + esc(v[name] && v[name] !== "unknown" ? v[name] : "") + '"></label>';
+  drawer("<h3>" + esc(x.form_h) + '</h3><form class="form" id="regF">' + inp("complex_id") + inp("name_variants") + inp("developer") + inp("developer_bin") + inp("address_or_plot", "text", true) +
+    '<label><span>' + esc(x.f.construction_status) + "</span>" + sel("construction_status", ["building", "problem", "completed", "unknown"]) + '</label><label><span>' + esc(x.f.basis_status) + "</span>" + sel("basis_status", ["confirmed_absent", "permit", "guarantee", "unknown"]) + "</label>" +
+    inp("valid_from", "date") + inp("valid_to", "date") + inp("source_ref", "text", true) + inp("document_ref", "text", true) +
+    '<div class="wide acts"><button class="btn primary">' + esc(x.save) + '</button></div><div class="wide err" id="regErr"></div></form>');
+  $("regF").addEventListener("submit", async (e) => {
+    e.preventDefault(); const entry = Object.fromEntries(new FormData(e.target).entries());
+    try { const r = await post("/api/registry/save", { entry }); AB.toast(t().saved[r.action] + " · " + r.complex_id); closeDrawer(); REG = await api("/api/registry"); renderReg(); renderTabs(); }
+    catch (x2) { $("regErr").textContent = x2.message; }
+  });
+}
+
+/* notice → registry */
+$("nEx").addEventListener("click", () => { $("nText").value = NOTICE_EX; $("nUrl").value = "https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru"; $("nDate").value = "2026-09-02"; });
+$("nGo").addEventListener("click", async () => {
+  const text = $("nText").value.trim(); if (!text) return;
+  $("nGo").disabled = true; $("drafts").innerHTML = '<p class="mute">…</p>';
+  try {
+    const r = await post("/api/notice", { text, url: $("nUrl").value.trim(), date: $("nDate").value });
+    const x = t();
+    $("drafts").innerHTML = r.drafts.length ? '<p class="mute small">' + esc(x.basis_found) + esc(x.basis[r.basis] || r.basis) + " · " + esc(x.stage[r.stage] || r.stage) + "</p>" + r.drafts.map((d, k) =>
+      '<div class="draft"><div><b>' + esc(d.name) + "</b><small>" + esc(d.found_by === "rule" ? x.found_rule : x.found_llm) + " · " + esc(d.existing ? x.known + " (" + d.existing + ")" : x.fresh) + '</small></div><button class="btn sm" type="button" data-d="' + k + '">' + esc(x.open_form) + "</button></div>").join("") : '<p class="mute">' + esc(x.none) + "</p>";
+    $("drafts").onclick = (e) => { const b = e.target.closest("[data-d]"); if (b) regForm(r.drafts[+b.dataset.d].draft); };
+  } catch (e) { $("drafts").innerHTML = '<p class="err">' + esc(t().err + e.message) + "</p>"; }
+  $("nGo").disabled = false;
+});
+
+/* add data */
+async function upload(body, append) {
+  const res = await fetch("/api/upload" + (append ? "?append=1" : ""), { method: "POST", headers: { "X-Token": AB.token, "Content-Type": "text/plain" }, body });
+  const r = await res.json(); if (!res.ok) throw new Error(r.error || res.statusText); return r;
+}
+$("pGo").addEventListener("click", async () => {
+  const text = $("pText").value.trim(); if (!text) { AB.toast(t().need_text); return; }
+  try { const r = await upload(JSON.stringify({ listing_id: "post-" + Date.now(), text, url: $("pUrl").value.trim(), date: new Date().toISOString().slice(0, 10) }), true); AB.toast(t().added + r.added); $("pText").value = ""; $("pUrl").value = ""; await load(); show("feed"); }
+  catch (e) { AB.toast(t().err + e.message); }
+});
+$("fGo").addEventListener("click", async () => {
+  const f = $("file").files[0]; if (!f) return;
+  try { const r = await upload(await f.text(), true); AB.toast(t().added + r.added + (r.errors && r.errors.length ? " · " + r.errors.length + " !" : "")); await load(); show("feed"); }
+  catch (e) { AB.toast(t().err + e.message); }
+});
+
+/* assistant */
+function bubble(cls, html) { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; $("msgs").appendChild(d); $("msgs").scrollTop = $("msgs").scrollHeight; return d; }
+let SHIST = [];
+function resetChat() { SHIST = []; $("msgs").innerHTML = ""; bubble("bot", "<p>" + esc(t().hello) + "</p>"); $("sugg").innerHTML = t().sugg.map((s) => '<button type="button" class="chip">' + esc(s) + "</button>").join(""); }
+async function ask(text) {
+  if (!text.trim()) return; bubble("me", "<p>" + esc(text) + "</p>"); const w = bubble("bot", '<p class="mute">…</p>');
+  try { const r = await post("/api/chat", { message: text, lang: LANG, strict: true, history: SHIST.slice(-6) }); w.innerHTML = AB.blocks(r.blocks, t()) || "<p>—</p>"; SHIST.push({ role: "user", text: text.slice(0, 600) }, { role: "assistant", text: w.innerText.slice(0, 600) }); if (r.action === "scan") $("scanBtn").click(); }
+  catch (e) { w.innerHTML = "<p>" + esc(t().err + e.message) + "</p>"; }
+  $("msgs").scrollTop = $("msgs").scrollHeight;
+}
+$("chatForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("msg").value; $("msg").value = ""; ask(v); });
+$("sugg").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) ask(b.textContent); });
+
+/* audit log */
+async function loadLog() {
+  try {
+    const a = await api("/api/audit"), x = t();
+    $("chain").innerHTML = '<span class="pill ' + (a.intact ? "grn" : "red") + '">' + esc(a.intact ? x.intact : x.broken) + '</span><span class="mute small mono">' + a.total + " " + esc(x.total) + " · head " + esc((a.head || "").slice(0, 12)) + "…</span>";
+    $("logRows").innerHTML = a.entries.map((r) => '<tr><td class="mono">' + esc(AB.localTime(r.ts, true)) + "</td><td>" + esc(r.actor) + "</td><td>" + esc(x.au[r.action] || r.action) + '</td><td class="mono">' + esc(Object.entries(r.detail || {}).map(([k, v]) => k + ": " + v).join(", ")) + '</td><td class="mono">' + esc(r.hash.slice(0, 10)) + "</td></tr>").join("");
+  } catch (e) { AB.toast(t().err + e.message); }
+}
+
+applyLang();
+$("pin").focus();
+</script>
+</body>
+</html>
