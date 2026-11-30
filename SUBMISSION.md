@@ -8,7 +8,7 @@
 
 **Репозиторий:** https://github.com/Alem-AI-Hackathon/hack-13240e65-zerolatency (ветка `main`, код и документы на коммите `0acdde5`; последующие коммиты меняют только этот файл).
 
-**Живая версия:** https://adal-baspana-zerolatency.netlify.app (для граждан) и https://adal-baspana-zerolatency.netlify.app/specialist (кабинет специалиста, код `123`). **Видео-демо:** https://www.youtube.com/watch?v=UpUv7N83_sA **Презентация:** https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing **Команда:** ZeroLatency, София Ахметова, соло.
+**Живая версия:** https://adal-baspana-zerolatency.netlify.app (для граждан) и https://adal-baspana-zerolatency.netlify.app/specialist (кабинет специалиста, код `123`). **Видео-демо:** https://www.youtube.com/watch?v=1duRExa5rX4 **Презентация:** https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing **Команда:** ZeroLatency, София Ахметова, соло.
 
 ## Как запустить
 
