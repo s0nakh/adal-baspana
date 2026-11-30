@@ -236,7 +236,9 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         if intent == "complex_detail" or intent == "lookup":
             intent = "unknown" if not mention.complex else intent
 
-    if intent == "help" and len(text) > 25 and TOPIC.search(text):
+    if mention.complex and not long_text and intent in (None, "help", "stats", "top", "converse", "howto:ways", "howto:permit", "howto:check"):
+        intent = "complex_detail" if specialist else "lookup"   # a named complex (even misspelt): its registry status comes first
+    elif intent == "help" and len(text) > 25 and TOPIC.search(text):
         intent = "converse"   # "привет, мне предлагают квартиру…": a greeting with a real question is a conversation
     if intent.startswith("howto:") and qa_llm is not None and qa_llm.api_key:
         intent = "converse"   # a free answer from the sources instead of a fixed template, still checked by code
@@ -344,14 +346,24 @@ TOPIC = re.compile(
     re.IGNORECASE)
 
 
+TRANSLIT = str.maketrans({"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "э": "e", "ж": "j", "з": "z", "и": "i", "й": "i",
+                          "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f",
+                          "х": "h", "ц": "s", "ч": "ch", "ш": "sh", "щ": "sh", "ы": "y", "ю": "yu", "я": "ya", "ь": "", "ъ": "", "c": "s"})
+
+
+def phonetic(word: str) -> str:
+    """Spelling-independent key: 'Сэнтриум', 'Центриум' and 'Centrium' all become 'sentrium'."""
+    return compact(word).translate(TRANSLIT)
+
+
 def fuzzy_complex(text: str, registry: list[Complex]) -> Complex | None:
     """A registry complex named with a typo ("тера нова", "сентриум"): close match of a word run to a known name."""
     from difflib import SequenceMatcher
-    words = [compact(w) for w in re.findall(r"[\w-]+", text)]
+    words = [phonetic(w) for w in re.findall(r"[\w-]+", text)]
     best, score = None, 0.0
     for item in registry:
         for name in item.names:
-            target, size = compact(name), max(1, len(name.split()))
+            target, size = phonetic(name), max(1, len(name.split()))
             if len(target) < 5:
                 continue
             for i in range(len(words)):

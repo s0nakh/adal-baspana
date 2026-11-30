@@ -44,7 +44,7 @@
       const src = (items) => '<div class="srcs">' + items.map((s) => '<a class="link ext" target="_blank" rel="noopener" href="' + A.esc(s.url) + '">' + A.esc(s.label) + "</a>").join("") + "</div>";
       switch (b.type) {
         case "heading": return '<p class="bh">' + A.esc(b.text) + "</p>";
-        case "text": return "<p>" + A.esc(b.text) + "</p>";
+        case "text": return "<p>" + A.esc(b.text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") + "</p>";
         case "quote": return '<blockquote>' + A.esc(b.text) + "</blockquote>";
         case "list": return "<ul>" + b.items.map((i) => "<li>" + A.esc(i) + "</li>").join("") + "</ul>";
         case "checklist": return '<p class="bh">' + A.esc(b.title) + "</p><ul class=\"tick\">" + b.items.map((i) => "<li>" + A.esc(i) + "</li>").join("") + "</ul>" + (b.links && b.links.length ? src(b.links) : "");

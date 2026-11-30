@@ -60,3 +60,11 @@ def test_resident_question_with_specialist_words_is_answered():
     for question in ("сколько стоит квартира в актау?", "что проверить у застройщика первым делом?"):
         answer = respond(question, lang="ru", specialist=False, registry=REGISTRY, feed=load_feed(), qa_llm=LlmConfig(api_key=None), strict_lang=True)
         assert answer["intent"] == "converse", question
+
+
+def test_misspelt_complex_name_shows_its_registry_status():
+    from adal.chat import respond
+    from adal.monitor import load_feed
+    answer = respond("привет можно купить квартиру в жк сэнтриум?", lang="ru", specialist=False, registry=REGISTRY, feed=load_feed(),
+                     qa_llm=LlmConfig(api_key=None), strict_lang=True)
+    assert answer["intent"] == "lookup" and answer["blocks"][0]["title"] == "Centrium"
