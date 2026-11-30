@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-84%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-103%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 **[🌐 Живая версия](https://adal-baspana-zerolatency.netlify.app)** · [**💡 Суть**](#-суть) · [**🏗 Архитектура**](#-архитектура) · [**🔌 API**](#-api) · [**🧾 Акт и Solana**](#-акт-выявления-и-отметка-времени-в-solana) · [**📊 Метрики**](#-метрики-на-валидации) · [**🗂 Реестр**](#-реестр-и-его-актуализация) · [**🚀 Запуск**](#-запуск-и-развёртывание) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -30,9 +30,10 @@ _Проверка объявления по реестру разрешений 
 
 | | |
 |---|---|
-| 🌐 **Живой сайт** | <https://adal-baspana-zerolatency.netlify.app> · код специалиста `123` |
+| 🌐 **Живой сайт (для граждан)** | <https://adal-baspana-zerolatency.netlify.app> |
+| 🏛 **Кабинет специалиста** | <https://adal-baspana-zerolatency.netlify.app/specialist> · код `123` |
 | 🎥 **Видео-демо (2:04, с озвучкой)** | [смотреть на YouTube](https://www.youtube.com/watch?v=UpUv7N83_sA) |
-| 📊 **Презентация (9 слайдов, PDF)** | [открыть на Google Drive](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
+| 📊 **Презентация (11 слайдов, PDF)** | [открыть на Google Drive](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
 | 🔊 **Озвучка видео** | ElevenLabs, голос **Marusya G**; текст: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
 Видео записано автоматически: системный WebKit проигрывает сценарий [`tools/demo_script.js`](tools/demo_script.js) на живом сайте ([`tools/record_demo.swift`](tools/record_demo.swift)), звук добавлен [`tools/merge_av.swift`](tools/merge_av.swift).
@@ -43,20 +44,32 @@ _Проверка объявления по реестру разрешений 
 
 Вход: текст объявления (ru, kk или смешанный). Выход: ЖК из реестра, риск (красный, жёлтый, зелёный, «недостаточно данных», «дом сдан»), схемы оплаты без защиты, проверка рекламы по ст. 23 и дословные цитаты, на которых всё основано. Для специалиста управления строительства то же самое работает на потоке: радар, таблица с источником у каждой записи, выгрузки, акт выявления.
 
+### 🧭 Что на сайте
+
+| Для граждан ([главная](https://adal-baspana-zerolatency.netlify.app)) | Для специалиста Управления ([/specialist](https://adal-baspana-zerolatency.netlify.app/specialist), код `123`) |
+|---|---|
+| 🔎 **Проверка объявления**: светофор риска, цитаты подсвечены в тексте, проверка рекламы по ст. 23, вопросы продавцу | 📊 **Обзор**: цифры, приоритеты, реклама без реквизитов, очередь «жители искали, а в реестре нет» |
+| ⚖️ **Как законно покупать**: 3 способа (ст. 8–10) и договоры, которые не стоит подписывать | 📰 **Лента**: записи радара и загруженные посты, фильтры, текст с подсвеченными цитатами |
+| 📄 **Что проверить у застройщика**: 5 проверок со ссылками на закон и порталы | 🗂 **Реестр с историей**: новая запись закрывает прежнюю датой, история не стирается |
+| 🗂 **Реестр ЖК Актау**: статус на дату источника, поиск и фильтры | 📨 **Сообщение → реестр**: из официального сообщения правила и модель находят ЖК, код сверяет каждое название с текстом, специалист сохраняет |
+| 🤖 **Ассистент** (AlemLLM + Embedder): отвечает только по теме и только по Актау, понимает опечатки, каждый ответ со ссылками и проверкой цифр | 🧾 **Акт выявления**, Excel, JSON, брифинг, ⛓ **запись акта в Solana** |
+| 🏛 **Официальные источники**: госсайты, официальные сообщения, телефоны для жалоб | 📜 **Журнал действий** (хеш-цепочка, время Актау), вход по коду, выход, сессия 30 минут |
+
+
 | Показатель | Значение |
 |---|---|
 | 🗂 Реестр / лента радара | **18** ЖК Актау с источником и датой / **76** записей (55 постов Instagram, 21 страница Korter) |
 | 🎯 Сопоставление ЖК, система против базового варианта | **0,964** против 0,036 |
 | 🚦 FPR(red), система против базового варианта | **0,000** против 0,136 |
 | 📢 Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| 🧪 Код / тесты / зависимости | 2 700 строк ядра / **84** тест / **0** (только stdlib) |
+| 🧪 Код / тесты / зависимости | 2 700 строк ядра / **103** тест / **0** (только stdlib) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Лестница риска и флаги из ТЗ: [`adal/risk.py`](adal/risk.py), приложение А в [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); вывод по [`schemas/prediction.schema.json`](schemas/prediction.schema.json); страница жителя RU/KK, таблица специалиста с Excel и JSON |
-| Техническая реализация | 25 | [Архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); 84 тест, `Dockerfile`, `make predict`, статическая сборка |
+| Техническая реализация | 25 | [Архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); 103 тест, `Dockerfile`, `make predict`, статическая сборка |
 | Использование ИИ | 20 | KazLLM (Alem Plus) в трёх ролях под контролем кода: [второй читатель, классификатор намерений, ответы по корпусу](#-использование-alem-plus); замер слабых мест |
 | Применимость и масштаб | 15 | Автоматизирует ручной мониторинг соцсетей; [регламент пополнения реестра](#-реестр-и-его-актуализация); акт выявления с отметкой времени в блокчейне |
 | Презентация | 15 | [Живая версия](https://adal-baspana-zerolatency.netlify.app) на RU/KK, [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), README на трёх языках, [SUBMISSION](SUBMISSION.md) |
@@ -82,6 +95,18 @@ flowchart LR
     QA[qa.py<br/>BM25 + KazLLM] --> API
     API --> UI[web/index.html<br/>житель · специалист · чат]
 ```
+
+```mermaid
+flowchart LR
+    U[Житель / специалист] --> N[Netlify<br/>adal-baspana-zerolatency.netlify.app]
+    N -->|прокси| V[Vercel serverless<br/>api/index.py = тот же adal.web]
+    V <-->|реестр · журнал · очередь · посты| H[(Hugging Face<br/>приватный датасет)]
+    V --> A[Alem Plus<br/>AlemLLM · KazLLM · Embedder]
+    V --> S[(Solana devnet)]
+```
+
+Живой сайт: Netlify пересылает запросы на бессерверную функцию Vercel ([`api/index.py`](api/index.py)), которая запускает тот же обработчик, что `python3 -m adal.web`. Диск там только для чтения, поэтому изменяемые данные (реестр, журнал, очередь жителей, загруженные посты, записи Solana) лежат в приватном датасете Hugging Face и синхронизируются после каждого изменения ([`adal/hfsync.py`](adal/hfsync.py), [`adal/state.py`](adal/state.py)). Без этих настроек код работает с папкой `data/`, как раньше.
+
 
 ```mermaid
 sequenceDiagram
@@ -162,10 +187,12 @@ sequenceDiagram
 | `POST /api/auth` `{pin}` | публично | токен специалиста (лимит 6 попыток в минуту) |
 | `GET /api/audit` · `/api/dashboard` · `/api/scan/status` · `/api/export/xlsx` · `/api/export/json` · `/api/report` · `/api/act` | токен `X-Token` | лента, выгрузки, брифинг, акт выявления |
 | `POST /api/scan` · `/api/upload` · `/api/anchor` | токен | сканирование, загрузка JSONL, отметка времени в Solana |
+| `GET /api/guide?lang=` | публично | справочник покупателя: способы, документы, официальные сообщения, телефоны |
+| `POST /api/registry/save` · `/api/notice` · `/api/logout` | токен | новая версия записи реестра, черновики из официального сообщения, выход |
 
 Формат ответа проверки ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (типы `text`, `registry`, `lookup`), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Конфигурация (переменные окружения или `.env`): `KAZLLM_API_KEY` (или `ALEM_API_KEY`), `ALEM_URL`, `ALEM_MODEL`, `ADAL_CHAT_LLM=1` (модель определяет намерение), `ADAL_QA_LLM=0` (выключить ответы моделью), `SPECIALIST_PIN`, `SOLANA_KEY_FILE`.
+Конфигурация (переменные окружения или `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` и `ALEM_CHAT_MODEL` (AlemLLM для ассистента), `ALEM_EMBED_API_KEY` (Embedder), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` и `HF_DATASET` (хранилище состояния), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. Ключ-заглушка `...` игнорируется.
 
 ---
 
@@ -216,7 +243,7 @@ sequenceDiagram
 
 Единственная ошибка: пост без названия ЖК, но со словами «тұрғын үй кешені» система считает «ЖК не найден», а метка «ЖК не назван». **Честная оговорка:** разметчик Claude Code того же ассистента, что писал правила, а источник тот же; набор показывает отсутствие подгонки под 28 текстов, но не заменяет независимую разметку людьми.
 
-> 🤖 **Модель как читатель:** на 28 текстах точность 0,11, с двумя проверками 1,00, полнота 0,22 ([эксперимент](docs/llm_experiment.json)); поэтому модель не заменяет правила.
+> 🤖 **Модель как читатель:** на 28 текстах KazLLM одна отметила 24 схемы оплаты, из них верны 3 (точность 0,125); после двух проверок кода осталось 2, обе верные (точность 1,00), но найдено 2 из 9 (полнота 0,22) ([эксперимент](docs/llm_experiment.json)); поэтому модель не заменяет правила.
 
 ---
 
@@ -268,12 +295,21 @@ sequenceDiagram
 | 🤖 Злоупотребление роботом | `robots.txt`, 1 запрос/с, честный `User-Agent`, закрытые площадки не читаются |
 | 🧠 Галлюцинации модели | цитаты проверяются как подстроки, ответы по корпусу подтверждаются фрагментами; риск считает код |
 | ⚖️ Ложное обвинение | формулировки «повод проверить», акт помечен справочным и требующим оценки юриста |
+| 🔐 Чужой доступ к кабинету | код спрашивается при каждом входе; подписанный токен живёт 30 минут без действий и продлевается при работе; кнопка «Выйти» |
 
 ---
 
 ## 🧪 Использование Alem Plus
 
-Ключ даёт доступ к одной модели: `kazllm` (проверено запросом `/v1/models`); эмбеддингов, распознавания речи и изображений на ключе нет. KazLLM работает в трёх местах: (1) второй читатель текста (`--llm`), (2) классификатор намерений чата, когда правила не справились (`ADAL_CHAT_LLM=1`), (3) формулировка ответа по найденным фрагментам, включено по умолчанию при наличии ключа. Во всех случаях результат проверяет код. Текст вопроса уходит в Alem Plus только при заданном ключе; в статической версии ключа нет, работает поиск по фрагментам. Модель основана на Llama 3.1: условия её лицензии нужно проверить отдельно. Условия хранения данных у Alem Plus мы не проверяли, поэтому по умолчанию тексты объявлений в модель не отправляются: `make predict` и `bin/adal check` работают на правилах и без сети.
+Используются три сервиса Alem Plus (OpenAI-совместимый API `llm.alem.ai`):
+
+| Модель | Где работает | Что проверяет код |
+|---|---|---|
+| **AlemLLM** | ассистент на сайте: отвечает своими словами, понимает опечатки и смесь русского и казахского, помнит последние реплики | ответ принимается, только если ссылки `[n]` ведут на найденные источники, а каждое число есть в источниках или в вопросе; выдуманные адреса сайтов вырезаются; вне темы — вежливый отказ; другой город — «сервис работает по Актау» и общие правила закона |
+| **Embedder** (`text-1024`) | поиск по смыслу в корпусе (закон, справочник покупателя, официальные сообщения, карточки ЖК) | векторы корпуса посчитаны заранее ([`tools/build_embeddings.py`](tools/build_embeddings.py)), на запрос — один вызов; без ключа работает BM25 |
+| **KazLLM** | второй читатель объявления (`--llm`), разбор официального сообщения в черновики реестра, классификатор намерений | цитата — точная подстрока текста и содержит слова схемы; название ЖК из сообщения принимается, только если оно дословно есть в тексте |
+
+Риск никогда не назначает модель: это делают правила. Без ключей всё работает: ассистент показывает найденные фрагменты, `make predict` и `bin/adal check` не обращаются к сети. Модели основаны на открытых моделях (KazLLM — Llama 3.1): условия лицензий нужно проверить отдельно. Условия хранения данных у Alem Plus мы не проверяли, поэтому тексты объявлений из `make predict` в модель не отправляются.
 
 ---
 
@@ -283,11 +319,11 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # команда из ТЗ (5.2)
-python3 -m pytest -q           # 84 passed
+python3 -m pytest -q           # 103 passed
 python3 -m adal.evaluate       # метрики по формулам ТЗ
 python3 tools/check_links.py   # проверка ссылок README
 make predict                   # то же в чистом Docker без сети; свои файлы: make predict INPUT=x.jsonl OUTPUT=y.jsonl
-python3 tools/build_static.py  # dist/ для статического хостинга
+python3 tools/deploy_vercel.py # живая версия: Vercel + прокси Netlify (ключи из .env)
 ```
 
 ### 🐳 Docker
@@ -299,17 +335,18 @@ python3 tools/build_static.py  # dist/ для статического хост�
 
 Оба образа проверены сборкой с нуля: `make predict` даёт тот же файл, что локальный запуск, байт в байт; `GET /api/health` → `{"ok": true}`.
 
-**Живая версия:** <https://adal-baspana-zerolatency.netlify.app>. Netlify отдаёт только статику, поэтому там проверка работает на JavaScript-порте ядра ([`web/static_api.js`](web/static_api.js), данные собирает `python3 tools/build_static.py`). Порт сверен с Python командой `node tools/parity_static.js`: 91 проверка текста, 91 проверка по ст. 23 и 33 ответа чата, расхождений 0. Страница весит около 1 МБ, без WebAssembly и сторонних CDN. В этом режиме сканирование и запись в Solana недоступны (нужны сервер и ключ), ответы по корпусу идут без модели, загруженные публикации живут до закрытия вкладки. Демо-код специалиста: `123`.
+**Живая версия:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, см. схему выше). Сканирование источников на бессерверном хостинге недоступно (нужен постоянный процесс): оно работает в `Dockerfile.web` и при локальном запуске, новые посты на живой версии специалист добавляет через «Добавить данные». JavaScript-порт ядра проверки ([`web/static_api.js`](web/static_api.js)) сверен с Python командой `node tools/parity_static.js`: 91 проверка текста, 91 проверка по ст. 23 и 33 ответа чата, расхождений 0.
 
-**Полная версия на сервере** (с моделью, сканированием и записью в Solana): [`Dockerfile.web`](Dockerfile.web) и [`render.yaml`](render.yaml) для Render или любого Docker-хостинга; `python3 tools/build_space.py` собирает пакет для Hugging Face Spaces (загрузить содержимое `build/space/` в новый Space с SDK Docker). Секреты (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) задаются в настройках хостинга, не в репозитории.
+**Полная версия на своём сервере** (со сканированием): [`Dockerfile.web`](Dockerfile.web) для любого Docker-хостинга. Секреты задаются в настройках хостинга, не в репозитории.
 
 ```
-adal/        ядро: match · extract · risk · pipeline · ad_law · qa · knowledge · chat · act · solana · monitor · images · reports · xlsx · web · audit
-web/         index.html (сайт), static_api.js (JS-порт для статики)
+adal/        ядро: match · extract · risk · pipeline · ad_law · qa · assistant · guide · knowledge · chat · registry_edit · act · solana · monitor · reports · xlsx · web · audit · hfsync · state
+web/         index.html (граждане) · specialist.html (кабинет) · assets/ · static_api.js (JS-порт ядра)
+api/         index.py (точка входа Vercel)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       84 тест: приложение А ТЗ, сопоставление, схемы, чат, акт, QA, ст. 23, Ed25519 (RFC 8032)
-tools/       check_links.py · build_static.py
+tests/       103 теста: приложение А ТЗ, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
+tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
 ## ⚠️ Ограничения
@@ -322,6 +359,7 @@ tools/       check_links.py · build_static.py
 | 💰 | `price_anomaly` по ТЗ: полная цена из карточки (`price_kzt` / `area_m2`, при `price_kind = full`) или цена за м² из текста против медианы за 12 полных месяцев до месяца объявления, по `district_id` из `--prices` | в наших открытых данных медианы есть только по городу, поэтому без района берётся городская |
 | 🏢 | `developer_mismatch` срабатывает, только когда объявление прямо называет застройщика | упоминание без слова «застройщик» флаг не даёт: меньше ложных срабатываний |
 | 🔐 | Instagram за логином робот не читает | без токена Graph API специалист добавляет пост кнопкой «Добавить пост» (ссылка и текст) |
+| 📡 | На живой версии нет кнопки «Сканировать источники» в работе: бессерверный хостинг не держит фоновый процесс | сканирование работает в `Dockerfile.web` и локально; на живой версии посты добавляются через «Добавить данные» |
 | 🇰🇿 | Казахские шаблонные ответы стоит вычитать носителю языка | — |
 
 ## 🗺 План
@@ -333,16 +371,19 @@ tools/       check_links.py · build_static.py
 | 🖼 | Распознавание текста на картинках | номер и дата разрешения часто есть только на картинке поста | офлайн-OCR (Tesseract, kaz + rus); текст проходит тот же конвейер, цитата помечается «с картинки» |
 | 📈 | Медианы цен по микрорайонам | точнее `price_anomaly` | источник цен с разбивкой по районам |
 | ⏰ | Ежедневный запуск радара | специалист узнаёт о новых записях в тот же день | планировщик и уведомление специалисту |
-| ✏️ | Правка реестра из интерфейса специалиста | без ручной правки CSV | форма с `valid_from` / `valid_to`, каждое изменение в журнале действий |
+| ✅ | Правка реестра из интерфейса специалиста | без ручной правки CSV | **уже работает**: форма с `valid_from` / `valid_to`, прежняя запись закрывается, каждое изменение в журнале |
 
 ## 🤖 ИИ и сторонние компоненты
 
 | Компонент | Роль |
 |---|---|
 | **Claude Code** (Anthropic, Claude Opus 5.5 и Sonnet 5.5) | ИИ-помощник разработки: код, тесты, поиск и проверка источников. Решения и проверку результата принимает автор |
-| **KazLLM** (Alem Plus, `llm.alem.ai`) | второй читатель, классификатор намерений, ответы по корпусу под контролем кода |
+| **AlemLLM** (Alem Plus) | ассистент на сайте: ответы по найденным источникам под проверкой кода |
+| **Embedder** (Alem Plus, `text-1024`) | поиск по смыслу в корпусе ассистента |
+| **KazLLM** (Alem Plus, `llm.alem.ai`) | второй читатель, разбор официальных сообщений, классификатор намерений |
 | Solana RPC и программа Memo | публичная отметка времени |
-| Плагин ECC для Claude Code; Firecrawl (MCP); Netlify | инструменты разработки, сбора данных и хостинга, в репозиторий не входят |
+| Netlify (сайт, прокси), Vercel (бессерверная функция), Hugging Face (приватный датасет состояния) | хостинг, бесплатные тарифы |
+| Плагин ECC для Claude Code; Firecrawl (MCP) | инструменты разработки и сбора данных, в репозиторий не входят |
 | **ElevenLabs**, голос Marusya G | озвучка видео-демо |
 | Шрифты Inter и Source Serif 4 (Google Fonts, OFL) | оформление сайта |
 | Python (stdlib), pytest | среда выполнения и тесты |

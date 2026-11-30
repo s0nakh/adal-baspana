@@ -13,7 +13,7 @@ _Хабарландыруды рұқсаттар реестрімен және �
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-84%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-103%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Мәні**](#-мәні) · [**🖥 Сайт**](#-сайт) · [**⚖️ 23-бап бойынша рентген**](#️-жарнаманың-рентгені-23-бап) · [**🏗 Архитектура**](#-архитектура) · [**📊 Метрикалар**](#-метрикалар) · [**🗂 Дерек**](#-дерек-және-дереккөздер) · [**🚀 Іске қосу**](#-іске-қосу) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -30,9 +30,10 @@ _Хабарландыруды рұқсаттар реестрімен және �
 
 | | |
 |---|---|
-| 🌐 **Тікелей сайт** | <https://adal-baspana-zerolatency.netlify.app> · маман коды `123` |
+| 🌐 **Тікелей сайт (азаматтарға)** | <https://adal-baspana-zerolatency.netlify.app> |
+| 🏛 **Маман кабинеті** | <https://adal-baspana-zerolatency.netlify.app/specialist> · код `123` |
 | 🎥 **Видео-демо (2:04, дыбыспен)** | [YouTube-та көру](https://www.youtube.com/watch?v=UpUv7N83_sA) |
-| 📊 **Презентация (9 слайд, PDF, орыс тілінде)** | [Google Drive-та ашу](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
+| 📊 **Презентация (11 слайд, PDF, орыс тілінде)** | [Google Drive-та ашу](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
 | 🔊 **Дыбыстау** | ElevenLabs, **Marusya G** дауысы; мәтін: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
 Видео автоматты түрде жазылды: жүйелік WebKit тікелей сайтта [`tools/demo_script.js`](tools/demo_script.js) сценарийін ойнатады ([`tools/record_demo.swift`](tools/record_demo.swift)), дыбысты [`tools/merge_av.swift`](tools/merge_av.swift) қосты.
@@ -43,20 +44,32 @@ _Хабарландыруды рұқсаттар реестрімен және �
 
 Кіріс: хабарландыру мәтіні (ru, kk немесе аралас). Шығыс: реестрдегі ТК, қауіп деңгейі (қызыл, сары, жасыл, «деректер жеткіліксіз», «үй берілген»), қорғалмаған төлем схемалары, жарнаманың 23-бап бойынша тексерілуі және бәрі сүйенетін сөзбе-сөз дәйексөздер. Құрылыс басқармасының маманы үшін дәл осы жұмыс ағынмен істейді: радар, әр жазбада дереккөзі бар кесте, жүктеулер және анықтау актісі.
 
+### 🧭 Сайтта не бар
+
+| Азаматтарға ([басты бет](https://adal-baspana-zerolatency.netlify.app)) | Басқарма маманына ([/specialist](https://adal-baspana-zerolatency.netlify.app/specialist), код `123`) |
+|---|---|
+| 🔎 **Хабарландыруды тексеру**: тәуекел бағдаршамы, мәтіндегі белгіленген дәйексөздер, 23-бап бойынша жарнаманы тексеру, сатушыға сұрақтар | 📊 **Шолу**: сандар, басымдықтар, деректемесіз жарнама, «тұрғындар іздеді, реестрде жоқ» кезегі |
+| ⚖️ **Заңды түрде қалай сатып алу**: 3 тәсіл (8–10-баптар) және қол қоюға болмайтын шарттар | 📰 **Лента**: радар жазбалары мен жүктелген жазбалар, сүзгілер, белгіленген дәйексөздері бар мәтін |
+| 📄 **Құрылысшыдан не тексеру керек**: заң мен порталдарға сілтемесі бар 5 тексеру | 🗂 **Тарихы бар реестр**: жаңа жазба бұрынғысын күнмен жабады, тарих өшірілмейді |
+| 🗂 **Ақтау ТК реестрі**: дереккөз күніндегі мәртебе, іздеу және сүзгілер | 📨 **Хабарлама → реестр**: ресми хабарламадан ережелер мен модель ТК табады, код әр атауды мәтінмен салыстырады, маман сақтайды |
+| 🤖 **Көмекші** (AlemLLM + Embedder): тек тақырып бойынша және тек Ақтау бойынша, қателерді түсінеді, әр жауап дереккөздермен және сандарды тексерумен | 🧾 **Анықтау актісі**, Excel, JSON, брифинг, ⛓ **актіні Solana-ға жазу** |
+| 🏛 **Ресми дереккөздер**: мемлекеттік сайттар, ресми хабарламалар, шағым телефондары | 📜 **Әрекеттер журналы** (хэш тізбегі, Ақтау уақыты), кодпен кіру, шығу, 30 минуттық сессия |
+
+
 | Көрсеткіш | Мәні |
 |---|---|
 | 🗂 Реестр / радар лентасы | дереккөзі мен күні бар **18** Ақтау ТК / **76** жазба (55 Instagram жазбасы, 21 Korter беті) |
 | 🎯 ТК сәйкестендіру, жүйе мен кілт сөздерге негізделген базалық нұсқа | **0,964** және 0,036 |
 | 🚦 FPR(red), жүйе мен базалық нұсқа | **0,000** және 0,136 |
 | 📢 Мәтінінде рұқсат нөмірі мен күні бар құрылысшы жарияланымдары (23-бап) | **42-нің 0-і** |
-| 🧪 Код / тест / тәуелділік | ядроның 2 700 жолы / **84** тест / **0** (тек stdlib) |
+| 🧪 Код / тест / тәуелділік | ядроның 2 700 жолы / **103** тест / **0** (тек stdlib) |
 
 ### 🎯 Кейс өлшемдері → дәлел қайда
 
 | Өлшем | Балл | Не істелген және қайдан тексеруге болады |
 |---|---|---|
 | Тапсырманы шешу | 25 | Тапсырмадағы қауіп сатысы мен белгілер: [`adal/risk.py`](adal/risk.py), А қосымшасы [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); нәтиже [`schemas/prediction.schema.json`](schemas/prediction.schema.json) бойынша; тұрғынға RU/KK беті, маманға Excel және JSON бар кесте |
-| Техникалық іске асыру | 25 | [Архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); 84 тест, `Dockerfile`, `make predict`, статикалық жинақ |
+| Техникалық іске асыру | 25 | [Архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); 103 тест, `Dockerfile`, `make predict`, статикалық жинақ |
 | ЖИ қолдану | 20 | KazLLM (Alem Plus) кодтың бақылауындағы үш рөлде: [екінші оқырман, ниет жіктеуші, корпус бойынша жауаптар](#-alem-plus-қолдану); әлсіз тұстар өлшенген |
 | Қолданылуы мен ауқымы | 15 | Әлеуметтік желіні қолмен бақылауды автоматтандырады; [реестрді толықтыру регламенті](#-реестр-және-оны-жаңартып-отыру); блокчейндегі уақыт белгісі бар анықтау актісі |
 | Презентация | 15 | RU/KK [тікелей нұсқасы](https://adal-baspana-zerolatency.netlify.app), [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), үш тілді README, [SUBMISSION](SUBMISSION.md) |
@@ -82,6 +95,18 @@ flowchart LR
     QA[qa.py<br/>BM25 + KazLLM] --> API
     API --> UI[web/index.html<br/>тұрғын · маман · чат]
 ```
+
+```mermaid
+flowchart LR
+    U[Тұрғын / маман] --> N[Netlify<br/>adal-baspana-zerolatency.netlify.app]
+    N -->|прокси| V[Vercel serverless<br/>api/index.py = сол adal.web]
+    V <-->|реестр · журнал · кезек · жазбалар| H[(Hugging Face<br/>жабық датасет)]
+    V --> A[Alem Plus<br/>AlemLLM · KazLLM · Embedder]
+    V --> S[(Solana devnet)]
+```
+
+Тікелей сайт: Netlify сұраныстарды Vercel серверсіз функциясына ([`api/index.py`](api/index.py)) жібереді, ол `python3 -m adal.web` сияқты сол өңдеушіні іске қосады. Ондағы диск тек оқуға арналған, сондықтан өзгеретін деректер (реестр, журнал, тұрғындар кезегі, жүктелген жазбалар, Solana жазбалары) Hugging Face жабық датасетінде сақталады және әр өзгерістен кейін синхрондалады ([`adal/hfsync.py`](adal/hfsync.py), [`adal/state.py`](adal/state.py)). Бұл баптаулар болмаса, код бұрынғыдай `data/` қалтасымен жұмыс істейді.
+
 
 ```mermaid
 sequenceDiagram
@@ -162,10 +187,12 @@ sequenceDiagram
 | `POST /api/auth` `{pin}` | ашық | маман токені (минутына 6 әрекет) |
 | `GET /api/audit` · `/api/dashboard` · `/api/scan/status` · `/api/export/xlsx` · `/api/export/json` · `/api/report` · `/api/act` | `X-Token` | лента, жүктеулер, брифинг, анықтау актісі |
 | `POST /api/scan` · `/api/upload` · `/api/anchor` | токен | сканерлеу, JSONL жүктеу, Solana-дағы уақыт белгісі |
+| `GET /api/guide?lang=` | ашық | сатып алушы анықтамалығы: тәсілдер, құжаттар, ресми хабарламалар, телефондар |
+| `POST /api/registry/save` · `/api/notice` · `/api/logout` | токен | реестр жазбасының жаңа нұсқасы, ресми хабарламадан жобалар, шығу |
 
 Тексеру жауабының форматы ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (`text`, `registry`, `lookup` түрлері), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Баптау (орта айнымалылары немесе `.env`): `KAZLLM_API_KEY` (немесе `ALEM_API_KEY`), `ALEM_URL`, `ALEM_MODEL`, `ADAL_CHAT_LLM=1` (модель ниетті анықтайды), `ADAL_QA_LLM=0` (модель жауаптарын өшіру), `SPECIALIST_PIN`, `SOLANA_KEY_FILE`.
+Баптау (орта айнымалылары немесе `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` және `ALEM_CHAT_MODEL` (көмекші үшін AlemLLM), `ALEM_EMBED_API_KEY` (Embedder), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` және `HF_DATASET` (күй қоймасы), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. `...` түріндегі кілт-толтырғыш ескерілмейді.
 
 ---
 
@@ -216,7 +243,7 @@ sequenceDiagram
 
 Жалғыз қателік: ТК атауы жоқ, бірақ «тұрғын үй кешені» сөздері бар жазбаны жүйе «ТК табылмады» деп санайды, ал белгі «ТК аталмаған» дейді. **Адал ескерту:** таңбалаушы ережелерді жазған Claude Code көмекшісінің өзі, дереккөз де сол; жиын 28 мәтінге бейімделмегенін көрсетеді, бірақ адамдардың тәуелсіз таңбалауын алмастырмайды.
 
-> 🤖 **Модель оқырман ретінде:** 28 мәтінде дәлдігі 0,11, екі тексерумен 1,00, толықтығы 0,22 ([эксперимент](docs/llm_experiment.json)); сондықтан модель ережелерді алмастырмайды.
+> 🤖 **Модель оқырман ретінде:** 28 мәтінде KazLLM өзі 24 төлем схемасын белгіледі, оның 3-і ғана дұрыс (дәлдігі 0,125); кодтың екі тексеруінен кейін 2-і қалды, екеуі де дұрыс (дәлдігі 1,00), бірақ 9-дың 2-і ғана табылды (толықтығы 0,22) ([эксперимент](docs/llm_experiment.json)); сондықтан модель ережелерді алмастырмайды.
 
 ---
 
@@ -268,12 +295,21 @@ sequenceDiagram
 | 🤖 Роботты теріс пайдалану | `robots.txt`, 1 сұраныс/с, адал `User-Agent`, жабық алаңдар оқылмайды |
 | 🧠 Модель галлюцинациясы | дәйексөздер ішкі жол ретінде тексеріледі, корпус жауаптары үзінділермен расталады; қауіпті код есептейді |
 | ⚖️ Жалған айыптау | «тексеруге себеп» тұжырымы; акт заңгер бағалауын қажет ететін анықтама деп белгіленген |
+| 🔐 Кабинетке бөгде кіру | код әр кіргенде сұралады; қол қойылған токен 30 минут әрекетсіз тұрады және жұмыс кезінде жаңарады; «Шығу» батырмасы |
 
 ---
 
 ## 🧪 Alem Plus қолдану
 
-Кілт бір модельге қолжетімділік береді: `kazllm` (`/v1/models` сұранысымен тексерілген); кілтте эмбеддинг, сөйлеуді немесе кескінді тану модельдері жоқ. KazLLM үш жерде жұмыс істейді: (1) мәтінді екінші оқырман (`--llm`), (2) ережелер жеңбегенде чат ниетін жіктеуші (`ADAL_CHAT_LLM=1`), (3) табылған үзінділер бойынша жауапты тұжырымдау, кілт болса әдепкіде қосулы. Барлық жағдайда нәтижені код тексереді. Сұрақ мәтіні Alem Plus-қа тек кілт берілгенде жіберіледі; статикалық нұсқада кілт жоқ, үзінді іздеу жұмыс істейді. Модель Llama 3.1 негізінде: оның лицензия шарттарын бөлек тексеру керек. Alem Plus деректерді қалай сақтайтынын тексермедік, сондықтан әдепкіде хабарландыру мәтіндері модельге жіберілмейді: `make predict` және `bin/adal check` ережелермен, желісіз жұмыс істейді.
+Alem Plus-тың үш сервисі қолданылады (OpenAI-үйлесімді API `llm.alem.ai`):
+
+| Модель | Қайда жұмыс істейді | Код не тексереді |
+|---|---|---|
+| **AlemLLM** | сайттағы көмекші: өз сөзімен жауап береді, қателер мен орыс-қазақ аралас тілді түсінеді, соңғы сөздерді есте сақтайды | жауап `[n]` сілтемелері табылған дереккөздерге апарса және әр сан дереккөздерде немесе сұрақта болса ғана қабылданады; ойдан шығарылған сайт мекенжайлары алынып тасталады; тақырыптан тыс сұраққа сыпайы бас тарту; басқа қала туралы — «сервис Ақтау бойынша жұмыс істейді» және заңның жалпы ережелері |
+| **Embedder** (`text-1024`) | корпус бойынша мағыналық іздеу (заң, сатып алушы анықтамалығы, ресми хабарламалар, ТК карточкалары) | корпус векторлары алдын ала есептелген ([`tools/build_embeddings.py`](tools/build_embeddings.py)), сұраққа бір шақыру; кілтсіз BM25 жұмыс істейді |
+| **KazLLM** | хабарландыруды екінші оқырман (`--llm`), ресми хабарламаны реестр жобаларына талдау, ниет жіктеуші | дәйексөз мәтіннің дәл ішкі жолы және схема сөздерін қамтиды; хабарламадағы ТК атауы мәтінде сөзбе-сөз болса ғана қабылданады |
+
+Тәуекел деңгейін модель ешқашан тағайындамайды: мұны ережелер жасайды. Кілтсіз бәрі жұмыс істейді: көмекші табылған үзінділерді көрсетеді, `make predict` және `bin/adal check` желіге жүгінбейді. Модельдер ашық модельдерге негізделген (KazLLM — Llama 3.1): лицензия шарттарын бөлек тексеру керек. Alem Plus-та деректерді сақтау шарттарын тексермедік, сондықтан `make predict` хабарландыру мәтіндері модельге жіберілмейді.
 
 ---
 
@@ -283,11 +319,11 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, маман коды 123 (өз кодыңыз: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # тапсырмадағы команда (5.2)
-python3 -m pytest -q           # 84 passed
+python3 -m pytest -q           # 103 passed
 python3 -m adal.evaluate       # тапсырма формулалары бойынша метрикалар
 python3 tools/check_links.py   # README сілтемелерін тексеру
 make predict                   # дәл осы таза Docker ішінде, желісіз; өз файлдарыңыз: make predict INPUT=x.jsonl OUTPUT=y.jsonl
-python3 tools/build_static.py  # статикалық хостинг үшін dist/
+python3 tools/deploy_vercel.py # тікелей нұсқа: Vercel + Netlify прокси (кілттер .env-тен)
 ```
 
 ### 🐳 Docker
@@ -299,17 +335,18 @@ python3 tools/build_static.py  # статикалық хостинг үшін di
 
 Екі образ да нөлден жинау арқылы тексерілген: `make predict` жергілікті іске қосумен байтқа дейін бірдей файл береді; `GET /api/health` → `{"ok": true}`.
 
-**Тікелей нұсқа:** <https://adal-baspana-zerolatency.netlify.app>. Netlify тек статика береді, сондықтан онда тексеру ядроның JavaScript-портында жұмыс істейді ([`web/static_api.js`](web/static_api.js), деректерді `python3 tools/build_static.py` жинайды). `node tools/parity_static.js` оны Python-мен салыстырады: 91 мәтін тексеруі, 23-бап бойынша 91 тексеру және чаттың 33 жауабы, айырмашылық 0. Бет шамамен 1 МБ, WebAssembly мен бөгде CDN жоқ. Бұл режимде сканерлеу мен Solana-ға жазу қолжетімсіз (сервер мен кілт қажет), корпус жауаптары модельсіз беріледі, жүктелген жарияланымдар қойынды жабылғанға дейін тұрады. Маманның демо-коды: `123`.
+**Тікелей нұсқа:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, жоғарыдағы сызбаны қараңыз). Дереккөздерді сканерлеу серверсіз хостингте қолжетімсіз (тұрақты процесс қажет): ол `Dockerfile.web`-те және жергілікті жұмыс істейді; тікелей нұсқада маман жаңа жазбаларды «Дерек қосу» арқылы қосады. Тексеру ядросының JavaScript-порты ([`web/static_api.js`](web/static_api.js)) Python-мен `node tools/parity_static.js` арқылы салыстырылған: 91 мәтін тексеруі, 23-бап бойынша 91 тексеру және чаттың 33 жауабы, айырмашылық 0.
 
-**Серверде толық нұсқа** (модельмен, сканерлеумен және Solana-ға жазумен): Render немесе кез келген Docker хостинг үшін [`Dockerfile.web`](Dockerfile.web) және [`render.yaml`](render.yaml); `python3 tools/build_space.py` Hugging Face Spaces үшін пакет жинайды (`build/space/` мазмұнын Docker SDK бар жаңа Space-ке жүктеңіз). Құпиялар (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) репозиторийде емес, хостинг баптауларында беріледі.
+**Өз серверіңіздегі толық нұсқа** (сканерлеумен): кез келген Docker хостингі үшін [`Dockerfile.web`](Dockerfile.web). Құпиялар репозиторийде емес, хостинг баптауларында беріледі.
 
 ```
-adal/        ядро: match · extract · risk · pipeline · ad_law · qa · knowledge · chat · act · solana · monitor · images · reports · xlsx · web · audit
-web/         index.html (сайт), static_api.js (статика үшін JS-порт)
+adal/        ядро: match · extract · risk · pipeline · ad_law · qa · assistant · guide · knowledge · chat · registry_edit · act · solana · monitor · reports · xlsx · web · audit · hfsync · state
+web/         index.html (азаматтар) · specialist.html (кабинет) · assets/ · static_api.js (ядроның JS-порты)
+api/         index.py (Vercel кіру нүктесі)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       84 тест: тапсырма А қосымшасы, сәйкестендіру, схемалар, чат, акт, QA, 23-бап, Ed25519 (RFC 8032)
-tools/       check_links.py · build_static.py
+tests/       103 тест: тапсырма А қосымшасы, сәйкестендіру, схемалар, чат және көмекші, реестр тарихы, сессиялар, акт, QA, 23-бап, Ed25519 (RFC 8032)
+tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
 ## ⚠️ Шектеулер
@@ -322,6 +359,7 @@ tools/       check_links.py · build_static.py
 | 💰 | `price_anomaly` тапсырма бойынша: карточкадағы толық баға (`price_kzt` / `area_m2`, `price_kind = full` болғанда) немесе мәтіндегі 1 м² бағасы хабарландыру айына дейінгі 12 толық айдың медианасымен салыстырылады, `--prices` ішіндегі `district_id` бойынша | ашық деректерімізде медиана тек қала бойынша, сондықтан аудан болмаса қалалық медиана алынады |
 | 🏢 | `developer_mismatch` хабарландыру құрылысшыны тікелей атағанда ғана іске қосылады | «құрылысшы» сөзі жоқ атау белгі бермейді: жалған дабыл азаяды |
 | 🔐 | Логиннің артындағы Instagram-ды робот оқымайды | Graph API токенінсіз маман жазбаны «Жазба қосу» батырмасымен қосады (сілтеме мен мәтін) |
+| 📡 | Тікелей нұсқада «Дереккөздерді сканерлеу» жұмыс істемейді: серверсіз хостинг фондық процесті ұстамайды | сканерлеу `Dockerfile.web`-те және жергілікті жұмыс істейді; тікелей нұсқада жазбалар «Дерек қосу» арқылы қосылады |
 | 🇰🇿 | Қазақша үлгі жауаптарды ана тілі иесі қарап шыққаны жөн | — |
 
 ## 🗺 Жоспар
@@ -333,16 +371,19 @@ tools/       check_links.py · build_static.py
 | 🖼 | Суреттегі мәтінді тану | рұқсат нөмірі мен күні көбіне тек жазбаның суретінде болады | офлайн OCR (Tesseract, kaz + rus); мәтін сол конвейерден өтеді, дәйексөз «суреттен» деп белгіленеді |
 | 📈 | Шағын аудандар бойынша баға медианалары | `price_anomaly` дәлірек болады | аудандарға бөлінген баға дереккөзі |
 | ⏰ | Радарды күн сайын іске қосу | маман жаңа жазбалар туралы сол күні біледі | жоспарлағыш және маманға хабарлама |
-| ✏️ | Реестрді маман интерфейсінен өңдеу | CSV-ді қолмен түзетпей | `valid_from` / `valid_to` өрістері бар форма, әр өзгеріс әрекеттер журналында |
+| ✅ | Реестрді маман интерфейсінен өңдеу | CSV-ді қолмен түзетпей | **жұмыс істеп тұр**: `valid_from` / `valid_to` өрістері бар форма, бұрынғы жазба жабылады, әр өзгеріс журналда |
 
 ## 🤖 ЖИ және үшінші тарап компоненттері
 
 | Компонент | Рөлі |
 |---|---|
 | **Claude Code** (Anthropic, Claude Opus 5.5 және Sonnet 5.5) | әзірлеудің ЖИ көмекшісі: код, тесттер, дереккөздерді іздеу және тексеру. Шешімдер мен нәтижені тексеру автордың қолында |
-| **KazLLM** (Alem Plus, `llm.alem.ai`) | екінші оқырман, ниет жіктеуші, кодтың бақылауындағы корпус жауаптары |
+| **AlemLLM** (Alem Plus) | сайттағы көмекші: кодтың тексеруімен табылған дереккөздер бойынша жауаптар |
+| **Embedder** (Alem Plus, `text-1024`) | көмекші корпусында мағыналық іздеу |
+| **KazLLM** (Alem Plus, `llm.alem.ai`) | екінші оқырман, ресми хабарламаларды талдау, ниет жіктеуші |
 | Solana RPC және Memo бағдарламасы | жария уақыт белгісі |
-| Claude Code үшін ECC плагині; Firecrawl (MCP); Netlify | әзірлеу, дерек жинау және хостинг құралдары, репозиторийге кірмейді |
+| Netlify (сайт, прокси), Vercel (серверсіз функция), Hugging Face (күйдің жабық датасеті) | хостинг, тегін тарифтер |
+| Claude Code үшін ECC плагині; Firecrawl (MCP) | әзірлеу және дерек жинау құралдары, репозиторийге кірмейді |
 | **ElevenLabs**, Marusya G дауысы | видео-демо дыбыстауы |
 | Inter және Source Serif 4 қаріптері (Google Fonts, OFL) | сайт безендірілуі |
 | Python (stdlib), pytest | орындау ортасы және тесттер |

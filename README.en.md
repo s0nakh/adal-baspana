@@ -13,7 +13,7 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-84%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-103%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=UpUv7N83_sA)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -30,9 +30,10 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 | | |
 |---|---|
-| 🌐 **Live site** | <https://adal-baspana-zerolatency.netlify.app> · specialist code `123` |
+| 🌐 **Live site (residents)** | <https://adal-baspana-zerolatency.netlify.app> |
+| 🏛 **Specialist cabinet** | <https://adal-baspana-zerolatency.netlify.app/specialist> · code `123` |
 | 🎥 **Video demo (2:04, voiced)** | [watch on YouTube](https://www.youtube.com/watch?v=UpUv7N83_sA) |
-| 📊 **Slides (9 slides, PDF, Russian)** | [open on Google Drive](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
+| 📊 **Slides (11 slides, PDF, Russian)** | [open on Google Drive](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
 | 🔊 **Voice-over** | ElevenLabs, voice **Marusya G**; script: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
 The video was recorded automatically: the system WebKit plays the script [`tools/demo_script.js`](tools/demo_script.js) on the live site ([`tools/record_demo.swift`](tools/record_demo.swift)); the sound was added by [`tools/merge_av.swift`](tools/merge_av.swift).
@@ -43,20 +44,32 @@ The video was recorded automatically: the system WebKit plays the script [`tools
 
 Input: the text of an advertisement (ru, kk or mixed). Output: the complex from the registry, a risk (red, yellow, green, “insufficient data”, “completed”), payment schemes without protection, the art. 23 check of the advertisement and the verbatim quotes everything rests on. For the construction department specialist the same works on a stream: a radar, a table with a source for every record, exports and an evidence act.
 
+### 🧭 What the site does
+
+| For residents ([home](https://adal-baspana-zerolatency.netlify.app)) | For the Department specialist ([/specialist](https://adal-baspana-zerolatency.netlify.app/specialist), code `123`) |
+|---|---|
+| 🔎 **Ad check**: risk light, quotes highlighted in the text, art. 23 advertising check, questions for the seller | 📊 **Overview**: figures, priorities, ads without permit details, the queue “residents searched, not in the registry” |
+| ⚖️ **How to buy legally**: 3 ways (art. 8–10) and contracts not to sign | 📰 **Feed**: radar records and uploaded posts, filters, text with highlighted quotes |
+| 📄 **What to check with the developer**: 5 checks linked to the law and portals | 🗂 **Registry with history**: a new record closes the previous one with a date, history is never erased |
+| 🗂 **Aktau registry**: status on the source date, search and filters | 📨 **Notice → registry**: rules and a model find complexes in an official notice, code checks every name against the text, the specialist saves |
+| 🤖 **Assistant** (AlemLLM + Embedder): on topic and Aktau only, understands typos, every answer with sources and a number check | 🧾 **Detection act**, Excel, JSON, briefing, ⛓ **act anchored on Solana** |
+| 🏛 **Official sources**: government sites, official notices, phone numbers for complaints | 📜 **Audit log** (hash chain, Aktau time), code login, logout, 30-minute session |
+
+
 | Indicator | Value |
 |---|---|
 | 🗂 Registry / radar feed | **18** Aktau complexes with source and date / **76** records (55 Instagram posts, 21 Korter pages) |
 | 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
 | 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| 🧪 Code / tests / dependencies | 2,700 lines of core / **84** tests / **0** (standard library only) |
+| 🧪 Code / tests / dependencies | 2,700 lines of core / **103** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
 | Task solved | 25 | Risk ladder and flags from the brief: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page RU/KK, specialist table with Excel and JSON |
-| Technical implementation | 25 | [Architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); 84 tests, `Dockerfile`, `make predict`, a static build |
+| Technical implementation | 25 | [Architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); 103 tests, `Dockerfile`, `make predict`, a static build |
 | Use of AI | 20 | KazLLM (Alem Plus) in three roles under code control: [second reader, intent classifier, answers over a corpus](#-use-of-alem-plus); weak spots measured |
 | Applicability and scale | 15 | Automates manual social-media monitoring; a [registry maintenance procedure](#-the-registry-and-how-to-keep-it-current); an evidence act with a blockchain timestamp |
 | Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), README in three languages, [SUBMISSION](SUBMISSION.md) |
@@ -82,6 +95,18 @@ flowchart LR
     QA[qa.py<br/>BM25 + KazLLM] --> API
     API --> UI[web/index.html<br/>buyer · specialist · chat]
 ```
+
+```mermaid
+flowchart LR
+    U[Resident / specialist] --> N[Netlify<br/>adal-baspana-zerolatency.netlify.app]
+    N -->|proxy| V[Vercel serverless<br/>api/index.py = the same adal.web]
+    V <-->|registry · audit log · queue · posts| H[(Hugging Face<br/>private dataset)]
+    V --> A[Alem Plus<br/>AlemLLM · KazLLM · Embedder]
+    V --> S[(Solana devnet)]
+```
+
+Live site: Netlify forwards requests to a Vercel serverless function ([`api/index.py`](api/index.py)) that runs the same handler as `python3 -m adal.web`. Its disk is read-only, so mutable data (registry, audit log, residents' queue, uploaded posts, Solana records) lives in a private Hugging Face dataset and is synced after every change ([`adal/hfsync.py`](adal/hfsync.py), [`adal/state.py`](adal/state.py)). Without these settings the code uses the `data/` folder as before.
+
 
 ```mermaid
 sequenceDiagram
@@ -162,10 +187,12 @@ Record priority: `high` (red risk, or the object not found while selling under a
 | `POST /api/auth` `{pin}` | public | specialist token (6 attempts per minute) |
 | `GET /api/audit` · `/api/dashboard` · `/api/scan/status` · `/api/export/xlsx` · `/api/export/json` · `/api/report` · `/api/act` | `X-Token` | feed, exports, briefing, evidence act |
 | `POST /api/scan` · `/api/upload` · `/api/anchor` | token | scan, JSONL upload, Solana timestamp |
+| `GET /api/guide?lang=` | public | buyer's guide: legal ways, documents, official notices, phone numbers |
+| `POST /api/registry/save` · `/api/notice` · `/api/logout` | token | new version of a registry record, drafts from an official notice, logout |
 
 Check response ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (types `text`, `registry`, `lookup`), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Configuration (environment or `.env`): `KAZLLM_API_KEY` (or `ALEM_API_KEY`), `ALEM_URL`, `ALEM_MODEL`, `ADAL_CHAT_LLM=1` (the model detects intent), `ADAL_QA_LLM=0` (turn model answers off), `SPECIALIST_PIN`, `SOLANA_KEY_FILE`.
+Configuration (environment or `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` and `ALEM_CHAT_MODEL` (AlemLLM for the assistant), `ALEM_EMBED_API_KEY` (Embedder), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` and `HF_DATASET` (state store), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. A placeholder key `...` is ignored.
 
 ---
 
@@ -216,7 +243,7 @@ Public Instagram posts collected by the radar after the rules were written. Labe
 
 The only error: a post with no complex name but with the words “тұрғын үй кешені” is treated by the system as “complex not found” while the label says “complex not named”. **Honest caveat:** the annotator is Claude Code, the same assistant that wrote the rules, and the source is the same; the set shows there is no overfitting to the 28 texts but does not replace independent labelling by humans.
 
-> 🤖 **The model as a reader:** on the 28 texts precision 0.11, with the two checks 1.00, recall 0.22 ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
+> 🤖 **The model as a reader:** on the 28 texts KazLLM alone marked 24 payment schemes, 3 of them correct (precision 0.125); after the two code checks 2 remained, both correct (precision 1.00), but only 2 of 9 were found (recall 0.22) ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
 
 ---
 
@@ -268,12 +295,21 @@ Scanning extends the feed, not the registry: a deliberate split, so that automat
 | 🤖 Robot misuse | `robots.txt`, 1 request/s, an honest `User-Agent`, closed platforms are not read |
 | 🧠 Model hallucination | quotes are checked as substrings, corpus answers are supported by passages; code computes the risk |
 | ⚖️ False accusation | wording “a reason to check”; the act is marked as a reference needing a lawyer's review |
+| 🔐 Someone else in the cabinet | the code is asked at every visit; a signed token lives 30 idle minutes and is renewed while working; a “Log out” button |
 
 ---
 
 ## 🧪 Use of Alem Plus
 
-The key gives access to one model: `kazllm` (checked with a `/v1/models` request); there are no embeddings, speech or vision models on the key. KazLLM works in three places: (1) a second reader of the text (`--llm`), (2) the chat intent classifier when the rules fail (`ADAL_CHAT_LLM=1`), (3) phrasing an answer from retrieved passages, on by default when a key exists. In every case code verifies the result. A question text goes to Alem Plus only when a key is set; the static version has no key and uses passage retrieval. The model is based on Llama 3.1: its licence terms must be checked separately. We have not checked how Alem Plus stores data, so by default ad texts are not sent to the model: `make predict` and `bin/adal check` run on rules with no network.
+Three Alem Plus services are used (OpenAI-compatible API `llm.alem.ai`):
+
+| Model | Where it works | What code checks |
+|---|---|---|
+| **AlemLLM** | the site assistant: answers in its own words, understands typos and mixed Russian and Kazakh, remembers the last turns | an answer is accepted only if its `[n]` references point to retrieved sources and every number occurs in the sources or the question; invented web addresses are cut out; off-topic gets a polite refusal; another city gets “the service covers Aktau” plus the general rules of the law |
+| **Embedder** (`text-1024`) | meaning-based search over the corpus (law, buyer's guide, official notices, complex cards) | corpus vectors are precomputed ([`tools/build_embeddings.py`](tools/build_embeddings.py)), one call per question; without a key BM25 is used |
+| **KazLLM** | second reader of an ad (`--llm`), parsing an official notice into registry drafts, intent classifier | a quote is an exact substring and contains the scheme's words; a complex name from a notice is accepted only if it occurs verbatim in the text |
+
+The model never sets a risk level: the rules do. Everything works without keys: the assistant shows the retrieved passages, `make predict` and `bin/adal check` never use the network. The models are based on open models (KazLLM on Llama 3.1): their licence terms need a separate check. We have not checked Alem Plus data retention terms, so ad texts from `make predict` are not sent to a model.
 
 ---
 
@@ -283,11 +319,11 @@ The key gives access to one model: `kazllm` (checked with a `/v1/models` request
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # the brief's command (5.2)
-python3 -m pytest -q           # 84 passed
+python3 -m pytest -q           # 103 passed
 python3 -m adal.evaluate       # brief-formula metrics
 python3 tools/check_links.py   # README link check
 make predict                   # the same in a clean Docker with no network; own files: make predict INPUT=x.jsonl OUTPUT=y.jsonl
-python3 tools/build_static.py  # dist/ for a static host
+python3 tools/deploy_vercel.py # live version: Vercel + Netlify proxy (keys from .env)
 ```
 
 ### 🐳 Docker
@@ -299,17 +335,18 @@ python3 tools/build_static.py  # dist/ for a static host
 
 Both images were checked with a build from scratch: `make predict` produces the same file as a local run, byte for byte; `GET /api/health` → `{"ok": true}`.
 
-**Live version:** <https://adal-baspana-zerolatency.netlify.app>. Netlify serves only static files, so there the checker runs on a JavaScript port of the core ([`web/static_api.js`](web/static_api.js), data built by `python3 tools/build_static.py`). `node tools/parity_static.js` compares it with Python: 91 text checks, 91 art. 23 checks and 33 chat answers, 0 mismatches. The page weighs about 1 MB, with no WebAssembly and no third-party CDN. In this mode scanning and the Solana write are unavailable (they need a server and a key), corpus answers come without the model, and uploaded posts live until the tab closes. Demo specialist code: `123`.
+**Live version:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, see the diagram above). Scanning sources is not available on serverless hosting (it needs a long-running process): it works in `Dockerfile.web` and locally; on the live version a specialist adds new posts with “Add data”. The JavaScript port of the check core ([`web/static_api.js`](web/static_api.js)) is compared with Python by `node tools/parity_static.js`: 91 text checks, 91 art. 23 checks and 33 chat answers, 0 mismatches.
 
-**Full version on a server** (with the model, scanning and the Solana write): [`Dockerfile.web`](Dockerfile.web) and [`render.yaml`](render.yaml) for Render or any Docker host; `python3 tools/build_space.py` packs it for Hugging Face Spaces (upload the contents of `build/space/` to a new Space with the Docker SDK). Secrets (`KAZLLM_API_KEY`, `SPECIALIST_PIN`, `SOLANA_SEED_HEX`) go into the host settings, never the repository.
+**Full version on your own server** (with scanning): [`Dockerfile.web`](Dockerfile.web) for any Docker host. Secrets are set in the host settings, not in the repository.
 
 ```
-adal/        core: match · extract · risk · pipeline · ad_law · qa · knowledge · chat · act · solana · monitor · images · reports · xlsx · web · audit
-web/         index.html (site), static_api.js (JS port for static hosting)
+adal/        core: match · extract · risk · pipeline · ad_law · qa · assistant · guide · knowledge · chat · registry_edit · act · solana · monitor · reports · xlsx · web · audit · hfsync · state
+web/         index.html (residents) · specialist.html (cabinet) · assets/ · static_api.js (JS port of the core)
+api/         index.py (Vercel entry point)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       84 tests: brief Appendix A, matching, schemas, chat, act, QA, art. 23, Ed25519 (RFC 8032)
-tools/       check_links.py · build_static.py
+tests/       103 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
+tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
 ## ⚠️ Limitations
@@ -322,6 +359,7 @@ tools/       check_links.py · build_static.py
 | 💰 | `price_anomaly` per the brief: the card's full price (`price_kzt` / `area_m2`, when `price_kind = full`) or the m² price stated in the text against the median of the 12 full months before the listing month, for the `district_id` in `--prices` | our open data has city-level medians only, so without a district the city median is used |
 | 🏢 | `developer_mismatch` fires only when the ad names the developer explicitly | a mention without the word “developer” gives no flag: fewer false alarms |
 | 🔐 | Instagram behind a login is not read by robots | without a Graph API token a specialist adds new posts with the “Add post” button (link and text) |
+| 📡 | “Scan sources” does not run on the live version: serverless hosting keeps no background process | scanning works in `Dockerfile.web` and locally; on the live version posts are added with “Add data” |
 | 🇰🇿 | The Kazakh template answers should be proofread by a native speaker | — |
 
 ## 🗺 Plan
@@ -333,16 +371,19 @@ tools/       check_links.py · build_static.py
 | 🖼 | Text recognition on images | the permit number and date often appear only on the post image | offline OCR (Tesseract, kaz + rus); the text goes through the same pipeline, the quote is marked “from image” |
 | 📈 | District-level price medians | a more precise `price_anomaly` | a price source broken down by district |
 | ⏰ | Daily radar run | the specialist learns about new records the same day | a scheduler and a notice to the specialist |
-| ✏️ | Registry editing from the specialist interface | no manual CSV edits | a form with `valid_from` / `valid_to`, every change in the audit log |
+| ✅ | Registry editing from the specialist interface | no manual CSV edits | **already live**: a form with `valid_from` / `valid_to`, the previous record is closed, every change in the audit log |
 
 ## 🤖 AI and third-party components
 
 | Component | Role |
 |---|---|
 | **Claude Code** (Anthropic, Claude Opus 5.5 and Sonnet 5.5) | AI development assistant: code, tests, finding and checking sources. Decisions and result review stay with the author |
-| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader, intent classifier, corpus answers under code control |
+| **AlemLLM** (Alem Plus) | the site assistant: answers from retrieved sources under code checks |
+| **Embedder** (Alem Plus, `text-1024`) | meaning-based search in the assistant corpus |
+| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader, parsing official notices, intent classifier |
 | Solana RPC and the Memo program | a public timestamp |
-| ECC plugin for Claude Code; Firecrawl (MCP); Netlify | development, data-collection and hosting tools, not part of the repository |
+| Netlify (site, proxy), Vercel (serverless function), Hugging Face (private state dataset) | hosting, free plans |
+| ECC plugin for Claude Code; Firecrawl (MCP) | development and data-collection tools, not part of the repository |
 | **ElevenLabs**, voice Marusya G | video demo voice-over |
 | Inter and Source Serif 4 fonts (Google Fonts, OFL) | site typography |
 | Python (stdlib), pytest | runtime and tests |
