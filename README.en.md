@@ -68,11 +68,11 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
-| Task solved | 25 | Risk ladder and flags from the brief: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); output per [`schemas/prediction.schema.json`](schemas/prediction.schema.json); buyer page RU/KK, specialist table with Excel and JSON |
-| Technical implementation | 25 | [Architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); 103 tests, `Dockerfile`, `make predict`, a static build |
-| Use of AI | 20 | KazLLM (Alem Plus) in three roles under code control: [second reader, intent classifier, answers over a corpus](#-use-of-alem-plus); weak spots measured |
-| Applicability and scale | 15 | Automates manual social-media monitoring; a [registry maintenance procedure](#-the-registry-and-how-to-keep-it-current); an evidence act with a blockchain timestamp |
-| Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), README in three languages, [SUBMISSION](SUBMISSION.md) |
+| Task solved | 25 | All 9 flags and 5 risk levels by the brief's ladder: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); registry with validity dates; output by [`schemas/prediction.schema.json`](schemas/prediction.schema.json), checked by `make validate`; [data and labelling](#-data-and-labelling) documented; [buyer page](https://adal-baspana-zerolatency.netlify.app) in RU/KK and [specialist cabinet](https://adal-baspana-zerolatency.netlify.app/specialist) with a table, Excel and JSON |
+| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 103 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
+| Use of AI | 20 | [Alem Plus](#-use-of-alem-plus): AlemLLM (assistant), Embedder (meaning-based search), KazLLM (second reader, parsing official notices); code checks every answer (quotes, links, numbers); rules set the risk; [measured weak spots of the model](#-metrics-on-validation) |
+| Applicability and scale | 15 | Automates manual social media monitoring; registry with history and an [update procedure](#-the-registry-and-how-to-keep-it-current); official notice → registry drafts; detection act with a Solana timestamp; audit log; a new region needs only its registry |
+| Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), demo video, README in three languages, [SUBMISSION](SUBMISSION.md) |
 
 ---
 
@@ -211,6 +211,23 @@ Every specialist action (login, failed login, scan, upload and adding a post, ex
 
 ---
 
+## 🏷 Data and labelling
+
+| | How it was done |
+|---|---|
+| 📥 **Ads** | 28 real public Instagram posts selling flats in Aktau complexes ([`data/listings_val.jsonl`](data/listings_val.jsonl), `source: real`): 18 Kazakh, 7 mixed, 3 Russian. Second set: 55 posts collected by the radar after the rules were written ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl)). Collected by hand and by the radar, open pages only, no logins |
+| 🧪 **Synthetic data** | **0%** in the metrics. Synthetic texts exist only in the regression tests ([`tests/`](tests/)) and are not counted |
+| 🕶 **Anonymisation** | before publishing, phone numbers were replaced with `<phone>` and personal accounts with `<handle>`; complex and developer names are kept (brief 6.2) |
+| ✍️ **Who labelled** | the first set — the author, by section 4 of the brief: complex, flags, risk and a quote as evidence for every flag ([`data/labels_proposed.jsonl`](data/labels_proposed.jsonl)); the second set — the AI assistant (Claude Code) from the text, without seeing the system's answers |
+| ❔ **Disputed cases** | 15 of 28 are marked `needs_review` with a note. Rule: when sources disagree or the text is not enough, the label is “undetermined”, not a confident verdict |
+
+Examples that raised doubts:
+- **AKT-R-004/005/006** — the Department's notice of 02.09.2026 says the house is unfinished, the video shows it lived in: recorded as a source conflict.
+- **AKT-R-011/012** — the akimat says “unfinished”, the Korter catalogue says “4 houses delivered”: the complex status is undetermined.
+- **AKT-R-014/015** — a reseller selling below the developer's price (possibly an assignment of rights), not a sale by the developer.
+- **AKT-R-022** — “first payment 15%” may mean a mortgage, not the developer's instalment plan: no flag without an explicit offer.
+- **AKT-R-001/023** — the scheme is named only by a hashtag or in general words (“convenient payment terms”): no flag.
+
 ## 📊 Metrics on validation
 
 **Sample:** 28 real texts (25 Kazakh or mixed), labels set by the author and checked against the registry. **Honest warning:** the rules were written on these same texts, so this is a training-set estimate; there is no independent validation by humans; a second set of 55 posts is described below. Formulas of the brief: `python3 -m adal.evaluate` ([`docs/metrics.json`](docs/metrics.json)).
@@ -289,7 +306,7 @@ Scanning extends the feed, not the registry: a deliberate split, so that automat
 | Threat | Measure |
 |---|---|
 | 🔑 Guessing the specialist code | 6 attempts per minute, `hmac.compare_digest`, in-memory token; the demo code `123` is replaced with `SPECIALIST_PIN` |
-| 🗝 Key leakage | `.env` and `.solana/` stay out of git; the server logs no request bodies; the static build was checked to contain no `.env` values |
+| 🗝 Key leakage | `.env` and `.solana/` stay out of git; the server logs no request bodies; live keys are kept in the host's secrets, never in the repository |
 | 👤 People's data | phones and names in texts are replaced; only a short name without digit runs enters the registry queue |
 | 🛡 XSS | all output is escaped; ad text is inserted only through `esc()`/`annotate()` |
 | 🤖 Robot misuse | `robots.txt`, 1 request/s, an honest `User-Agent`, closed platforms are not read |
