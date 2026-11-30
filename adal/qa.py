@@ -10,6 +10,7 @@ from collections import Counter
 from dataclasses import dataclass
 from math import log
 
+from adal.guide import passages as guide_passages
 from adal.knowledge import LAW, SOURCES, TOPICS
 from adal.llm import LlmConfig, LlmUnavailable, chat
 from adal.match import KK_TO_RU, Complex
@@ -20,6 +21,7 @@ STEM = 5
 TOKEN = re.compile(r"[a-zа-яё]{3,}|\d{1,3}", re.IGNORECASE)
 REF = re.compile(r"\[(\d{1,2})\]")
 NO_DATA = "НЕТ_ДАННЫХ"
+PLACE = {"актау", "мангы", "манги", "мангс"}
 
 ARTICLES = {
     "ru": [
@@ -62,6 +64,7 @@ def corpus(lang: str, registry: list[Complex]) -> list[Passage]:
         body = topic[lang]
         url = SOURCES[topic["sources"][0]]["url"]
         out.append(Passage(body["title"], " ".join(body["paras"]), url))
+    out += [Passage(title, text, url) for title, text, url in guide_passages(lang)]
     for item in registry:
         dev = "" if item.developer == "unknown" else f" Застройщик: {item.developer}." if lang == "ru" else f" Құрылысшы: {item.developer}."
         text = f"{item.names[0]}: {STAGE[lang].get(item.construction_status, '')}, {BASIS[lang].get(item.basis_status, '')}. Данные на {item.valid_from}.{dev}" if lang == "ru" \
@@ -81,7 +84,7 @@ def retrieve(question: str, lang: str, registry: list[Complex], k: int = TOP_K) 
     docs = [Counter(_tokens(p.title + " " + p.text)) for p in passages]
     df = Counter(t for d in docs for t in d)
     avg = sum(sum(d.values()) for d in docs) / len(docs)
-    query = set(_tokens(question))
+    query = set(_tokens(question)) - PLACE  # the city and region names occur everywhere and say nothing about the topic
     scored = []
     for passage, doc in zip(passages, docs):
         length = sum(doc.values())
@@ -137,8 +140,6 @@ def answer(question: str, lang: str, registry: list[Complex], llm: LlmConfig | N
             engine = "llm" if text else "retrieval"
         except LlmUnavailable:
             text = None
-    if llm and llm.api_key and not text:
-        return {"found": False, "blocks": [], "engine": "refused"}
     if text:
         blocks = [{"type": "text", "text": text}, {"type": "sources", "items": [{"label": passages[i - 1].title, "url": passages[i - 1].url} for i in support]}]
     else:

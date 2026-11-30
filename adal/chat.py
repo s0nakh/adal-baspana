@@ -9,9 +9,10 @@ import re
 from adal.knowledge import SOURCES, answer as knowledge_answer, topic_for
 from adal.llm import LlmConfig, LlmUnavailable, chat as llm_chat
 from adal.ad_law import check_ad, labels as ad_labels
-from adal.match import Complex, match_complex
+from adal.match import Complex, MatchResult, compact, match_complex
 from adal.pipeline import EXPLAIN, QUESTIONS, _lookup_key, check
 from adal.qa import answer as qa_answer
+from adal.assistant import chat_config, converse
 from adal.reports import LABELS, briefing, catalog_candidates, problem_complexes
 from adal.risk import assess
 
@@ -37,7 +38,7 @@ T = {
         "hello_v": "Здравствуйте! Я помогу проверить жилой комплекс в Актау. Назовите ЖК или вставьте текст объявления.",
         "hello_s": "Готов к работе. Могу выгрузить таблицу, составить брифинг, показать приоритеты, запустить сканирование или разобрать любой ЖК.",
         "need_login": "Выгрузки и отчёты доступны специалистам. Войдите по коду доступа.",
-        "unknown": "Не понял запрос. Назовите ЖК, вставьте текст объявления или спросите, как проверить застройщика.",
+        "unknown": "Я отвечаю только на вопросы о проверке ЖК перед покупкой: законные способы продажи, документы застройщика, договоры, реестр ЖК Актау. Назовите ЖК, вставьте текст объявления или спросите, например: «Какие документы проверить у застройщика?»",
         "not_in_registry": "Этого ЖК нет в нашем реестре. Это не значит, что он безопасен: проверьте его на портале КЖК, раздел «Объекты долевого строительства».",
         "safe_q": "Безопасно ли покупать",
         "stage": "Стадия", "basis": "Основание продажи", "dev": "Застройщик", "bin": "БИН", "addr": "Адрес", "asof": "Статус по источнику от", "source": "Источник",
@@ -54,7 +55,7 @@ T = {
         "howto": ["Законных способов привлекать деньги дольщиков три: гарантия Единого оператора (КЖК), решение банка второго уровня плюс разрешение акимата, либо готовый каркас дома плюс разрешение акимата.",
                   "Бронь, предварительный договор, инвестиционное соглашение и «рассрочка напрямую» до ввода дома законной защиты не дают.",
                   "Проверить объект можно на homeportal.kz (реестр объектов долевого строительства) или в eGov mobile."],
-        "list_public": "В нашем реестре {n} ЖК Актау без подтверждённого разрешения или гарантии (по официальному списку Управления от 02.09.2026 и открытым каталогам):",
+        "list_public": "В нашем реестре {n} ЖК Актау без подтверждённого разрешения или гарантии (по двум сообщениям Управления строительства от 02.09.2026 и сообщению акимата Актау от 13.10.2026):",
         "list_note": "Это справочная информация, она может устареть. Перед сделкой проверьте объект на портале КЖК.",
         "text_hint": "Вставьте текст объявления целиком, и я найду ЖК, схемы оплаты и приведу цитаты.",
         "scan_started": "Запустил сканирование открытых источников. Через минуту обновлю данные: спросите «приоритеты» или «брифинг».",
@@ -75,7 +76,7 @@ T = {
         "hello_v": "Сәлеметсіз бе! Ақтаудағы тұрғын үй кешенін тексеруге көмектесемін. ТК атауын жазыңыз немесе хабарландыру мәтінін қойыңыз.",
         "hello_s": "Жұмысқа дайынмын. Кестені жүктей аламын, брифинг жасай аламын, басымдықтарды көрсете аламын, сканерлеуді іске қоса аламын немесе кез келген ТК-ны талдай аламын.",
         "need_login": "Жүктеулер мен есептер мамандарға қолжетімді. Қол жеткізу коды арқылы кіріңіз.",
-        "unknown": "Сұрауды түсінбедім. ТК атауын жазыңыз, хабарландыру мәтінін қойыңыз немесе құрылысшыны қалай тексеру керегін сұраңыз.",
+        "unknown": "Мен тек сатып алар алдында ТК-ны тексеру туралы сұрақтарға жауап беремін: заңды сату тәсілдері, құрылысшының құжаттары, шарттар, Ақтау ТК реестрі. ТК атауын жазыңыз, хабарландыру мәтінін қойыңыз немесе мысалы: «Құрылысшының қандай құжаттарын тексеру керек?» деп сұраңыз.",
         "not_in_registry": "Бұл ТК біздің реестрде жоқ. Бұл оның қауіпсіз екенін білдірмейді: ТҮК порталында, «Үлестік құрылыс объектілері» бөлімінде тексеріңіз.",
         "safe_q": "Сатып алу қауіпсіз бе",
         "stage": "Кезең", "basis": "Сату негіздемесі", "dev": "Құрылысшы", "bin": "БСН", "addr": "Мекенжай", "asof": "Дереккөз күні бойынша мәртебе", "source": "Дереккөз",
@@ -92,7 +93,7 @@ T = {
         "howto": ["Үлескерлердің ақшасын тартудың заңды жолы үшеу: Бірыңғай оператордың (ТҮК) кепілдігі, екінші деңгейдегі банктің шешімі мен әкімдік рұқсаты, не үйдің дайын каркасы мен әкімдік рұқсаты.",
                   "Бронь, алдын ала шарт, инвестициялық келісім және «құрылысшыдан тікелей бөліп төлеу» үй пайдалануға берілгенге дейін заңды қорғау бермейді.",
                   "Нысанды homeportal.kz сайтында (үлестік құрылыс нысандарының реестрі) немесе eGov mobile-да тексеруге болады."],
-        "list_public": "Біздің реестрде рұқсаты немесе кепілдігі расталмаған {n} Ақтау ТК (Басқармының 02.09.2026 ресми тізімі және ашық каталогтар бойынша):",
+        "list_public": "Біздің реестрде рұқсаты немесе кепілдігі расталмаған {n} Ақтау ТК (Құрылыс басқармасының 02.09.2026 екі хабарламасы және Ақтау әкімдігінің 13.10.2026 хабарламасы бойынша):",
         "list_note": "Бұл анықтамалық ақпарат, ол ескіруі мүмкін. Мәміле алдында нысанды ТҮК порталында тексеріңіз.",
         "text_hint": "Хабарландыру мәтінін толық қойыңыз, мен ТК-ны, төлем схемаларын тауып, дәйексөз келтіремін.",
         "scan_started": "Ашық дереккөздерді сканерлеуді іске қостым. Бір минуттан кейін деректерді жаңартамын: «басымдықтар» немесе «брифинг» деп сұраңыз.",
@@ -179,19 +180,54 @@ def _unknown_blocks(t: dict, lang: str, count: int) -> list[dict]:
             {"type": "checklist", "title": t["ask_title"], "items": t["ask_items"], "links": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "bin")]}]
 
 
+AD_SIGNS = re.compile(r"<phone>|<handle>|#\w|тг\b|₸|тенге|м²|м2|кв\.?\s?м|звоните|пишите|директ|direct|сатылым|продаж|продаю|продаётся|в продаже|акция|успейте", re.IGNORECASE)
+TALK = re.compile(r"\?|^(привет|здравств|сәлем|салем)|поможе|подскаж|помоги|как мне|что делать|стоит ли|можно ли|мне предлага|мне сказали|я хочу|хочу купить|"
+                  r"көмектес|қалай|не істеу|бола ма|маған ұсын|сатып алғым", re.IGNORECASE)
+
+
+SMALL_TALK = re.compile(r"^\W*(спасибо|спс|пасиб|благодар|рахмет|ок|окей|ok|понятно|ясно|хорошо|жақсы|түсінікті|привет|здравствуйте|салем|сәлем|hi|hello)\W*$", re.IGNORECASE)
+THANKS = re.compile(r"спасиб|спс|пасиб|благодар|рахмет|ок|понятно|ясно|хорошо|жақсы|түсінікті", re.IGNORECASE)
+OTHER_CITY = re.compile(r"алмат|астан|нур-султан|шымкент|атырау|караганд|қарағанд|актоб|ақтөбе|уральск|орал|павлодар|семей|костанай|қостанай|кызылорд|қызылорда|тараз|туркестан|түркістан|кокшетау|көкшетау|петропавл|усть-каменогорск|өскемен|жанаозен|жаңаөзен", re.IGNORECASE)
+SMALL_REPLY = {
+    "ru": {"thanks": "Пожалуйста! Если появятся вопросы о ЖК, договоре или документах застройщика — спрашивайте.",
+           "hello": "Здравствуйте! Спросите про ЖК Актау, договор, бронь или документы застройщика — или вставьте текст объявления."},
+    "kk": {"thanks": "Оқасы жоқ! ТК, шарт немесе құрылысшының құжаттары туралы сұрақ туындаса, сұраңыз.",
+           "hello": "Сәлеметсіз бе! Ақтау ТК-сы, шарт, бронь немесе құрылысшының құжаттары туралы сұраңыз немесе хабарландыру мәтінін қойыңыз."},
+}
+
+
+def conversational(text: str) -> bool:
+    """A question or a story about a deal, not a pasted advertisement."""
+    signs = len(AD_SIGNS.findall(text)) + text.count("\n") // 2
+    return bool(TALK.search(text)) and signs < 2
+
+
 def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex], feed: dict, scan_running: bool = False,
-            llm: LlmConfig | None = None, qa_llm: LlmConfig | None = None, strict_lang: bool = False) -> dict:
+            llm: LlmConfig | None = None, qa_llm: LlmConfig | None = None, strict_lang: bool = False, history: list | None = None, force_check: bool = False) -> dict:
     lang = (lang if lang in T else "ru") if strict_lang else detect_lang(message, lang)
     t = T[lang]
     text = message.strip()
     mention = match_complex(text, registry)
+    if mention.status != "matched":
+        near = fuzzy_complex(text, registry)
+        if near:
+            mention = MatchResult("matched", near, 0.8, near.names[0])
     intent = classify(text, specialist=specialist)
     long_text = len(text) > 140 or text.count("\n") >= 2 or (mention.status != "insufficient_data" and len(text) > 70)
 
-    if long_text and intent not in ("export_excel", "export_json", "briefing"):
+    if SMALL_TALK.match(text) and not force_check:
+        return {"blocks": [{"type": "text", "text": SMALL_REPLY[lang]["thanks" if THANKS.search(text) else "hello"]}], "intent": "small_talk",
+                "action": None, "lang": lang, "unknown_mention": None, "suggestions": _suggestions(lang, specialist)}
+    if force_check and text:
+        intent = "check_text"
+    elif long_text and conversational(text) and intent not in ("export_excel", "export_json", "briefing", "letter"):
+        intent = "converse"
+    elif long_text and intent not in ("export_excel", "export_json", "briefing"):
         intent = "check_text"
     elif mention.complex and intent in (None, "stats", "howto:ways"):
         intent = "complex_detail" if specialist else "lookup"
+    elif mention.status == "not_found" and intent in (None, "stats") and (OTHER_CITY.search(text) or TALK.search(text)) and qa_llm is not None and qa_llm.api_key:
+        intent = "converse"   # "а в Алматы как проверить ЖК?" is a question, not a complex name for the specialist's queue
     elif mention.status == "not_found" and intent in (None, "stats"):
         intent = "lookup"
     elif intent is None:
@@ -199,6 +235,14 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         intent = _llm_intent(text, llm, allowed) or "unknown"
         if intent == "complex_detail" or intent == "lookup":
             intent = "unknown" if not mention.complex else intent
+
+    if intent == "help" and len(text) > 25 and TOPIC.search(text):
+        intent = "converse"   # "привет, мне предлагают квартиру…": a greeting with a real question is a conversation
+    if intent.startswith("howto:") and qa_llm is not None and qa_llm.api_key:
+        intent = "converse"   # a free answer from the sources instead of a fixed template, still checked by code
+
+    if not specialist and intent in ("top", "conflicts", "stats", "letter"):
+        intent = "converse"   # "сколько стоит…", "что проверить…" from a resident are questions, not specialist commands
 
     if intent in SPECIALIST_INTENTS and not specialist and intent != "complex_detail":
         return {"blocks": [{"type": "text", "text": t["need_login"]}], "intent": intent, "suggestions": _suggestions(lang, False)}
@@ -284,9 +328,42 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         else:
             blocks.append({"type": "text", "text": t["which"] + ", ".join(r.names[0] for r in registry[:6])})
     else:
-        grounded = qa_answer(text, lang, registry, qa_llm)
-        blocks += grounded["blocks"] if grounded["found"] else [{"type": "text", "text": t["unknown"]}]
+        model = qa_llm if qa_llm is not None else None
+        if model and model.api_key and qa_llm is not None:
+            model = chat_config()
+        if (model and model.api_key) or on_topic(text, registry):
+            blocks += converse(text, lang, registry, history, model)["blocks"]
+        else:
+            blocks.append({"type": "text", "text": t["unknown"]})
     return {"blocks": blocks, "intent": intent, "action": action, "lang": lang, "unknown_mention": unknown_mention, "suggestions": _suggestions(lang, specialist)}
+
+
+TOPIC = re.compile(
+    r"жк|тк|квартир|жиль|дом|застро|строит|дол[еья]|договор|брон|рассроч|задат|взнос|ипотек|разреш|гаранти|кжк|реестр|документ|купи|покуп|прода|"
+    r"прокурат|жалоб|акимат|закон|реклам|бин|мошен|цен|деньг|оплат|плат|пәтер|үй|құрылыс|үлес|шарт|рұқсат|кепіл|сатып|сату|бронь|әкімдік|заң|жарнама|бсн|алаяқ",
+    re.IGNORECASE)
+
+
+def fuzzy_complex(text: str, registry: list[Complex]) -> Complex | None:
+    """A registry complex named with a typo ("тера нова", "сентриум"): close match of a word run to a known name."""
+    from difflib import SequenceMatcher
+    words = [compact(w) for w in re.findall(r"[\w-]+", text)]
+    best, score = None, 0.0
+    for item in registry:
+        for name in item.names:
+            target, size = compact(name), max(1, len(name.split()))
+            if len(target) < 5:
+                continue
+            for i in range(len(words)):
+                ratio = SequenceMatcher(None, "".join(words[i:i + size]), target).ratio()
+                if ratio > score:
+                    best, score = item, ratio
+    return best if score >= 0.82 else None
+
+
+def on_topic(text: str, registry: list[Complex]) -> bool:
+    """The public assistant answers only about checking a complex before buying: housing words or a registry name must be present."""
+    return bool(TOPIC.search(text)) or match_complex(text, registry).status == "matched"
 
 
 def _suggestions(lang: str, specialist: bool) -> list[str]:
