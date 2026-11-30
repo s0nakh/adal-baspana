@@ -21,29 +21,87 @@ from adal.match import load_registry
 from adal.monitor import Scan, load_feed
 from datetime import datetime, timezone
 
-from adal import audit
+from adal import audit, hfsync, state
 from adal.act import build as build_act, fingerprint, manifest
 from adal.solana import anchor as anchor_hash
 from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
 from adal.predict import load_env
 from adal.upload import parse_jsonl
+from adal.guide import guide
+from adal.registry_edit import EditError, notice_drafts, save as save_registry
 from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
 from adal.xlsx import build_xlsx
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "web" / "index.html"
+SPECIALIST_PAGE = ROOT / "web" / "specialist.html"
+ASSETS = ROOT / "web" / "assets"
+ASSET_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
 MAX_BODY = 20_000
 REGISTRY = load_registry()
 SCAN = Scan()
-TOKEN = secrets.token_urlsafe(24)
+SESSION_IDLE_S = 30 * 60
+SESSION_SECRET = (os.environ.get("SESSION_SECRET") or secrets.token_hex(32)).encode()
+REVOKED: set[str] = set()
+SERVERLESS = os.environ.get("ADAL_SERVERLESS") == "1"
+
+
+def _sign(payload: str) -> str:
+    return hmac.new(SESSION_SECRET, payload.encode(), "sha256").hexdigest()[:32]
+
+
+def new_session(sid: str | None = None) -> str:
+    """A signed token (session id + expiry): valid on any server instance that shares SESSION_SECRET, no server memory needed."""
+    payload = f"{sid or secrets.token_urlsafe(12)}.{int(time.time()) + SESSION_IDLE_S}"
+    return f"{payload}.{_sign(payload)}"
+
+
+def _parse(token: str) -> tuple[str, int] | None:
+    try:
+        sid, exp, sig = token.rsplit(".", 2)
+        return (sid, int(exp)) if hmac.compare_digest(sig, _sign(f"{sid}.{exp}")) else None
+    except ValueError:
+        return None
+
+
+def session_ok(token: str) -> bool:
+    parsed = _parse(token) if token else None
+    return bool(parsed) and parsed[1] > time.time() and parsed[0] not in REVOKED
+
+
+def end_session(token: str) -> bool:
+    parsed = _parse(token) if token else None
+    if parsed:
+        REVOKED.add(parsed[0])
+    return bool(parsed)
+
+
 PIN = ""
 UPLOADS: list[dict] = []
+UPLOADS_FILE = state.path("uploads.json")
 MAX_UPLOAD = 2_000_000
 DEFAULT_PIN = "123"
 _attempts: list[float] = []
 MAX_ATTEMPTS_PER_MIN = 6
 LOCKED_GET = ("/api/audit", "/api/act", "/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
+
+
+def save_uploads() -> None:
+    try:
+        UPLOADS_FILE.write_text(json.dumps(UPLOADS, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def reload_state() -> None:
+    """Re-read everything that lives in the state folder (after it was refreshed from the store)."""
+    REGISTRY[:] = load_registry()
+    audit.reset()
+    try:
+        UPLOADS[:] = json.loads(UPLOADS_FILE.read_text(encoding="utf-8")) if UPLOADS_FILE.exists() else []
+    except ValueError:
+        UPLOADS[:] = []
 
 
 def _pin_ok(candidate: str) -> bool:
@@ -77,7 +135,7 @@ def example_listing() -> dict:
     return {"text": ""}
 
 
-QUEUE = Path(__file__).resolve().parent.parent / "data" / "unknown_queue.json"
+QUEUE = state.path("unknown_queue.json")
 QUEUE_LOCK = threading.Lock()
 DIGITS = re.compile(r"\+?\d[\d\s()-]{4,}")
 
@@ -104,7 +162,7 @@ def unknown_queue() -> list[dict]:
     return sorted(rows, key=lambda r: (-r["count"], r["name"]))[:20]
 
 
-ANCHORS = Path(__file__).resolve().parent.parent / "data" / "anchors.jsonl"
+ANCHORS = state.path("anchors.jsonl")
 
 
 def act_entries(wanted: str) -> list[dict]:
@@ -162,6 +220,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        token = self.headers.get("X-Token", "") if self.headers else ""
+        if token and session_ok(token):   # sliding session: every authorised answer carries a renewed token
+            self.send_header("X-Token-Refresh", new_session(_parse(token)[0]))
         for key, value in (extra or {}).items():
             self.send_header(key, value)
         self.end_headers()
@@ -171,9 +232,25 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, json.dumps(payload, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
     def _specialist(self) -> bool:
-        return hmac.compare_digest(self.headers.get("X-Token", "").encode(), TOKEN.encode())
+        return session_ok(self.headers.get("X-Token", ""))
 
     def do_GET(self) -> None:  # noqa: N802
+        self._around(self._get)
+
+    def do_POST(self) -> None:  # noqa: N802
+        self._around(self._post)
+
+    def _around(self, handler) -> None:
+        """Fresh state before the request, durable state after it (no-op without a store)."""
+        if hfsync.stale():
+            hfsync.pull()
+            reload_state()
+        try:
+            handler()
+        finally:
+            hfsync.push_changed()
+
+    def _get(self) -> None:
         parts = urllib.parse.urlsplit(self.path)
         query = urllib.parse.parse_qs(parts.query)
         lang = query.get("lang", ["ru"])[0]
@@ -183,6 +260,17 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": "specialist access only"}, 401)
         elif path in ("/", "/index.html"):
             self._send(200, INDEX.read_bytes(), "text/html; charset=utf-8")
+        elif path in ("/specialist", "/specialist.html"):
+            self._send(200, SPECIALIST_PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif path.startswith("/assets/"):
+            name = path.rsplit("/", 1)[-1]
+            target = ASSETS / name
+            if re.fullmatch(r"[\w.-]+", name) and target.suffix in ASSET_TYPES and target.is_file():
+                self._send(200, target.read_bytes(), ASSET_TYPES[target.suffix])
+            else:
+                self._json({"error": "not found"}, 404)
+        elif path == "/api/guide":
+            self._json(guide(lang))
         elif path == "/api/registry":
             photos = load_images()
             self._json([asdict(c) | {"conflict": "КОНФЛИКТ" in c.document_ref, "image": photos.get(c.complex_id, {}).get("image", ""),
@@ -248,19 +336,25 @@ class Handler(BaseHTTPRequestHandler):
             threading.Thread(target=SCAN.run, daemon=True).start()
         return started
 
-    def do_POST(self) -> None:  # noqa: N802
+    def _post(self) -> None:
         if self.path == "/api/auth":
             body = self._body()
             if body is not None:
                 if _pin_ok(str(body.get("pin", ""))):
                     audit.log("login")
-                    self._json({"token": TOKEN})
+                    self._json({"token": new_session(), "idle_minutes": SESSION_IDLE_S // 60})
                 else:
                     audit.log("login_fail", actor="unknown")
                     self._json({"error": "wrong code or too many attempts"}, 401)
+        elif self.path == "/api/logout":
+            if end_session(self.headers.get("X-Token", "")):
+                audit.log("logout")
+            self._json({"ok": True})
         elif self.path == "/api/scan":
             if not self._specialist():
                 self._json({"error": "specialist access only"}, 401)
+            elif SERVERLESS:
+                self._json({"started": False, "error": "scan runs on the full server only"})
             else:
                 started = self._start_scan()
                 audit.log("scan", {"started": started})
@@ -280,6 +374,7 @@ class Handler(BaseHTTPRequestHandler):
                 UPLOADS.extend(items)
             else:
                 UPLOADS[:] = items
+            save_uploads()
             audit.log("upload", {"records": len(items), "errors": len(errors), "append": "append=1" in self.path})
             self._json({"added": len(items), "errors": errors[:5]})
         elif self.path == "/api/chat":
@@ -294,7 +389,8 @@ class Handler(BaseHTTPRequestHandler):
             specialist = self._specialist()
             answer = respond(message, lang=str(body.get("lang", "ru")), specialist=specialist, registry=REGISTRY,
                              feed=load_feed(), scan_running=SCAN.running, llm=config,
-                             qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None, strict_lang=bool(body.get("strict")))
+                             qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None, strict_lang=bool(body.get("strict")),
+                             history=body.get("history") if isinstance(body.get("history"), list) else None, force_check=bool(body.get("check")))
             if answer.get("unknown_mention"):
                 note_unknown(answer["unknown_mention"])
                 audit.log("unknown", {"name": answer["unknown_mention"][:60]}, actor="resident")
@@ -314,6 +410,27 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(result)
             except Exception as error:  # network, faucet limits, rpc errors: report, never crash the server
                 self._json({"error": f"{type(error).__name__}: {error}"}, 502)
+        elif self.path in ("/api/registry/save", "/api/notice"):
+            if not self._specialist():
+                self._json({"error": "specialist access only"}, 401)
+                return
+            body = self._body()
+            if body is None:
+                return
+            if self.path == "/api/notice":
+                text = str(body.get("text", ""))[:12000]
+                result = notice_drafts(text, str(body.get("url", "")), str(body.get("date", "")), REGISTRY, LlmConfig.from_env())
+                audit.log("notice", {"drafts": len(result["drafts"])})
+                self._json(result)
+                return
+            try:
+                result = save_registry(body.get("entry") or {})
+            except EditError as error:
+                self._json({"error": str(error)}, 400)
+                return
+            REGISTRY[:] = load_registry()
+            audit.log("registry_save", {"id": result["complex_id"], "action": result["action"]})
+            self._json(result)
         elif self.path == "/api/verify":
             body = self._body()
             if body is not None:
@@ -337,6 +454,8 @@ def main() -> None:
     global PIN
     load_env()
     PIN = os.environ.get("SPECIALIST_PIN") or DEFAULT_PIN
+    hfsync.pull()                        # with a store configured: restore registry, queue, audit log, anchors, uploads
+    reload_state()
     port = int(os.environ.get("PORT", "8000"))
     host = os.environ.get("HOST", "127.0.0.1")
     server = ThreadingHTTPServer((host, port), Handler)

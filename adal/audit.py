@@ -9,7 +9,9 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-PATH = Path(__file__).resolve().parent.parent / "data" / "audit.jsonl"
+from adal import state
+
+PATH = state.path("audit.jsonl")
 GENESIS = "0" * 64
 _LOCK = threading.Lock()
 _ENTRIES: list[dict] = []
@@ -27,6 +29,14 @@ def _load() -> None:
     _LOADED = True
     if PATH.exists():
         _ENTRIES.extend(json.loads(line) for line in PATH.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+def reset() -> None:
+    """Forget the in-memory copy; the next call reads the file again (after it was refreshed from the store)."""
+    global _LOADED
+    with _LOCK:
+        _ENTRIES.clear()
+        _LOADED = False
 
 
 def log(action: str, detail: dict | None = None, actor: str = "specialist") -> dict:
