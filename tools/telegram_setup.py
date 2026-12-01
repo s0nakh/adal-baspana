@@ -34,11 +34,24 @@ def main() -> None:
     token = env_token()
     me = call(token, "getMe", {})["result"]
     call(token, "setWebhook", {"url": SITE + "/api/telegram", "secret_token": webhook_secret(token),
-                               "allowed_updates": ["message", "edited_message"], "drop_pending_updates": True})
-    call(token, "setMyDescription", {"description": "Проверка ЖК Актау перед покупкой: перешлите текст объявления или скриншот — "
-                                                     "отвечу, есть ли разрешение и что спросить у продавца. RU · KK."})
-    call(token, "setMyShortDescription", {"short_description": "Проверка ЖК Актау перед покупкой квартиры"})
-    call(token, "setMyCommands", {"commands": [{"command": "start", "description": "Как пользоваться"}]})
+                               "allowed_updates": ["message", "edited_message", "callback_query"], "drop_pending_updates": True})
+    ru = ("Проверю ЖК Актау перед покупкой квартиры. Пришлите скриншот или текст объявления — отвечу, есть ли разрешение, "
+          "опасна ли схема оплаты и что спросить у продавца.\n\n"
+          "Пәтер алар алдында Ақтау ТК-сын тексеремін. Хабарландырудың скриншотын немесе мәтінін жіберіңіз.\n\n🔒 Сообщения не сохраняются · Хабарламалар сақталмайды")
+    kk = ("Пәтер сатып алар алдында Ақтау ТК-сын тексеремін. Хабарландырудың скриншотын немесе мәтінін жіберіңіз — рұқсаты бар ма, "
+          "төлем схемасы қауіпті ме және сатушыдан не сұрау керек екенін айтамын.\n\n🔒 Хабарламалар сақталмайды")
+    call(token, "setMyDescription", {"description": ru})
+    call(token, "setMyDescription", {"description": kk, "language_code": "kk"})
+    call(token, "setMyShortDescription", {"short_description": "Проверка ЖК Актау перед покупкой · Ақтау ТК-сын тексеру"})
+    call(token, "setMyShortDescription", {"short_description": "Пәтер алар алдында Ақтау ТК-сын тексеру", "language_code": "kk"})
+    call(token, "setMyName", {"name": "Adal Baspana · Проверка ЖК"})
+    call(token, "setMyName", {"name": "Adal Baspana · ТК тексеру", "language_code": "kk"})
+    call(token, "setMyCommands", {"commands": [{"command": "start", "description": "Начать · Бастау"},
+                                               {"command": "help", "description": "Как пользоваться"},
+                                               {"command": "privacy", "description": "Конфиденциальность"}]})
+    call(token, "setMyCommands", {"commands": [{"command": "start", "description": "Бастау"},
+                                               {"command": "help", "description": "Қалай пайдалану керек"},
+                                               {"command": "privacy", "description": "Құпиялық"}], "language_code": "kk"})
     info = call(token, "getWebhookInfo", {})["result"]
     print(f"bot @{me['username']}: webhook {'ok' if info.get('url') else 'missing'}, pending {info.get('pending_update_count', 0)}")
 

@@ -13,7 +13,7 @@ import os
 import urllib.request
 
 from adal import ocr
-from adal.chat import respond
+from adal.chat import detect_lang, respond
 from adal.match import Complex
 
 API = "https://api.telegram.org"
@@ -22,12 +22,45 @@ LONG_TEXT = 140                # longer than this: treated as a pasted advertise
 TIMEOUT_S = 20
 SITE = "https://adal-baspana-zerolatency.netlify.app"
 RISK_ICON = {"red": "🔴", "yellow": "🟡", "green": "🟢", "insufficient_data": "⚪", "not_applicable": "🏠"}
-START = {
-    "ru": ("Сәлеметсіз бе! Здравствуйте! Я <b>Adal Baspana</b> — проверяю ЖК Актау перед покупкой.\n\n"
-           "Перешлите мне <b>текст объявления</b> или <b>скриншот</b> из Instagram, WhatsApp, Krisha — отвечу, есть ли у ЖК разрешение, "
-           "какие схемы оплаты опасны и что спросить у продавца. Можно просто спросить: «можно купить в ЖК Centrium?»\n\n"
+START = ("<b>Adal Baspana</b> · Ақтау\n\n"
+         "🇷🇺 Проверю ЖК перед покупкой квартиры: есть ли разрешение, опасна ли схема оплаты, что спросить у продавца.\n\n"
+         "🇰🇿 Пәтер сатып алар алдында ТК-ны тексеремін: рұқсаты бар ма, төлем схемасы қауіпті ме, сатушыдан не сұрау керек.\n\n"
+         "Выберите язык · Тілді таңдаңыз 👇")
+LANG_BUTTONS = {"inline_keyboard": [[{"text": "🇷🇺 Русский", "callback_data": "lang:ru"}, {"text": "🇰🇿 Қазақша", "callback_data": "lang:kk"}]]}
+HOWTO = {
+    "ru": ("<b>Как пользоваться</b>\n\n"
+           "📷 Пришлите <b>скриншот</b> объявления из Instagram, WhatsApp или Krisha\n"
+           "✍️ или перешлите <b>текст</b> объявления\n"
+           "❓ или спросите: <i>«можно купить в ЖК Centrium?»</i>\n\n"
+           "В ответ: 🔴🟡🟢 уровень риска, цитаты из объявления, что спросить у продавца и ссылка на официальный источник.\n\n"
+           "Пишите на русском или казахском — отвечу на том же языке.\n"
+           "🔒 Я не храню ваши сообщения и фото: /privacy\n\n"
+           f"Сайт: {SITE}"),
+    "kk": ("<b>Қалай пайдалану керек</b>\n\n"
+           "📷 Instagram, WhatsApp немесе Krisha-дағы хабарландырудың <b>скриншотын</b> жіберіңіз\n"
+           "✍️ немесе хабарландыру <b>мәтінін</b> жіберіңіз\n"
+           "❓ немесе сұраңыз: <i>«Centrium ТК-дан пәтер алуға бола ма?»</i>\n\n"
+           "Жауабында: 🔴🟡🟢 тәуекел деңгейі, хабарландырудан дәйексөздер, сатушыдан не сұрау керек және ресми дереккөзге сілтеме.\n\n"
+           "Орысша немесе қазақша жазыңыз — сол тілде жауап беремін.\n"
+           "🔒 Хабарламалар мен суреттеріңізді сақтамаймын: /privacy\n\n"
            f"Сайт: {SITE}"),
 }
+PRIVACY = {
+    "ru": ("🔒 <b>Конфиденциальность</b>\n\n"
+           "• Я не храню ваши сообщения, фото, имя и номер телефона: ответ готовится и сразу забывается.\n"
+           "• Скриншот на время распознавания передаётся сервису Alem Plus (Казахстан) и не сохраняется.\n"
+           "• В журнал пишется только счётчик проверок, без текста.\n"
+           "• Не присылайте свои документы, ИИН и данные карт: для проверки ЖК они не нужны.\n\n"
+           "Сервис даёт справку, а не юридическое заключение."),
+    "kk": ("🔒 <b>Құпиялық</b>\n\n"
+           "• Хабарламаларыңызды, суреттеріңізді, атыңыз бен телефон нөміріңізді сақтамаймын: жауап дайындалады да, бірден ұмытылады.\n"
+           "• Скриншот тану кезінде ғана Alem Plus сервисіне (Қазақстан) беріледі және сақталмайды.\n"
+           "• Журналға мәтінсіз тек тексерулер саны жазылады.\n"
+           "• Өз құжаттарыңызды, ЖСН-ді және карта деректерін жібермеңіз: ТК-ны тексеруге олар қажет емес.\n\n"
+           "Сервис заңгерлік қорытынды емес, анықтама береді."),
+}
+NOTE = {"ru": "Это справка, а не юридическое заключение. Перед оплатой проверьте объект на портале КЖК.",
+        "kk": "Бұл заңгерлік қорытынды емес, анықтама. Төлем жасамас бұрын нысанды ҚТК порталында тексеріңіз."}
 PHOTO_ERROR = {"ru": "Не получилось прочитать текст на картинке. Пришлите текст объявления сообщением.",
                "kk": "Суреттегі мәтінді оқу мүмкін болмады. Хабарландыру мәтінін хабарлама етіп жіберіңіз."}
 
@@ -100,9 +133,14 @@ def answer(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa
     if not chat_id:
         return None, "", "ignored"
     text = (message.get("text") or message.get("caption") or "").strip()
-    lang = "kk" if (message.get("from") or {}).get("language_code") == "kk" else "ru"
-    if text.startswith("/start") or text.startswith("/help"):
-        return chat_id, START["ru"], "start"
+    lang = detect_lang(text, "kk" if (message.get("from") or {}).get("language_code") == "kk" else "ru") if text else \
+        ("kk" if (message.get("from") or {}).get("language_code") == "kk" else "ru")
+    if text.startswith("/start"):
+        return chat_id, START, "start"
+    if text.startswith("/help") or text.startswith("/lang"):
+        return chat_id, HOWTO[lang], "help"
+    if text.startswith("/privacy"):
+        return chat_id, PRIVACY[lang], "privacy"
     from_photo = False
     if message.get("photo"):
         try:
@@ -112,16 +150,35 @@ def answer(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa
         except (ocr.OcrError, OSError, KeyError, ValueError):
             return chat_id, PHOTO_ERROR[lang], "photo_failed"
     if not text:
-        return chat_id, START["ru"], "empty"
+        return chat_id, HOWTO[lang], "empty"
     check = from_photo or len(text) > LONG_TEXT or text.count("\n") >= 2
     result = respond(text[:4000], lang=lang, specialist=False, registry=registry, feed=feed, qa_llm=qa_llm,
                      strict_lang=False, force_check=check)
     reply = render(result.get("blocks", []))
     if from_photo:
-        reply = "📷 <i>Текст распознан с картинки (Deepseek OCR).</i>\n\n" + reply
-    return chat_id, reply + f"\n\n<i>Это справка, а не юридическое заключение. Перед оплатой проверьте объект на портале КЖК.</i>", \
+        reply = ("📷 <i>Текст распознан с картинки (Deepseek OCR).</i>" if lang == "ru" else "📷 <i>Мәтін суреттен танылды (Deepseek OCR).</i>") + "\n\n" + reply
+    return chat_id, reply + "\n\n<i>" + NOTE[lang] + "</i>", \
         "photo" if from_photo else ("check" if check else "question")
 
 
-def send(chat_id: int, text: str, bot_token: str) -> None:
-    _call("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}, bot_token)
+def send(chat_id: int, text: str, bot_token: str, keyboard: dict | None = None) -> None:
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
+    if keyboard:
+        payload["reply_markup"] = keyboard
+    _call("sendMessage", payload, bot_token)
+
+
+def handle(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa_llm=None) -> str:
+    """Answer one update (a message or a language button) and return what happened, for the audit counter."""
+    callback = update.get("callback_query")
+    if callback:
+        lang = "kk" if callback.get("data") == "lang:kk" else "ru"
+        _call("answerCallbackQuery", {"callback_query_id": callback["id"]}, bot_token)
+        chat_id = ((callback.get("message") or {}).get("chat") or {}).get("id")
+        if chat_id:
+            send(chat_id, HOWTO[lang], bot_token)
+        return "lang"
+    chat_id, reply, kind = answer(update, registry, feed, bot_token, qa_llm)
+    if chat_id:
+        send(chat_id, reply, bot_token, LANG_BUTTONS if kind == "start" else None)
+    return kind

@@ -360,10 +360,9 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         try:
             update = json.loads(self.rfile.read(min(length, 1_000_000)).decode("utf-8")) if length > 0 else {}
-            chat_id, reply, kind = telegram_bot.answer(update, REGISTRY, load_feed(), bot_token,
-                                                       qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None)
-            if chat_id:
-                telegram_bot.send(chat_id, reply, bot_token)
+            kind = telegram_bot.handle(update, REGISTRY, load_feed(), bot_token,
+                                       qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None)
+            if kind != "ignored":
                 audit.log("telegram", {"kind": kind})
         except (ValueError, OSError, KeyError) as error:
             print("telegram update failed:", type(error).__name__)   # Telegram must still get 200, or it retries the update forever

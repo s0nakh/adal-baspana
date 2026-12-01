@@ -22,7 +22,7 @@ def test_a_forwarded_advertisement_gets_the_red_verdict_with_quotes():
 
 def test_start_explains_how_to_use_the_bot():
     _, reply, kind = telegram_bot.answer(update("/start"), REGISTRY, {}, "token")
-    assert kind == "start" and "скриншот" in reply
+    assert kind == "start" and "Ақтау" in reply and "Выберите язык" in reply
 
 
 def test_an_unreadable_screenshot_is_explained(monkeypatch):
@@ -37,3 +37,13 @@ def test_html_from_an_advertisement_is_escaped():
 
 def test_the_webhook_secret_is_stable_and_depends_on_the_token():
     assert telegram_bot.webhook_secret("a") == telegram_bot.webhook_secret("a") != telegram_bot.webhook_secret("b")
+
+
+def test_a_question_in_kazakh_is_answered_in_kazakh():
+    _, reply, _ = telegram_bot.answer(update("Centrium ТК-дан пәтер алуға бола ма?"), REGISTRY, {}, "token")
+    assert "Бұл заңгерлік қорытынды емес" in reply
+
+
+def test_privacy_command_says_nothing_is_stored():
+    _, reply, kind = telegram_bot.answer(update("/privacy"), REGISTRY, {}, "token")
+    assert kind == "privacy" and "не храню" in reply
