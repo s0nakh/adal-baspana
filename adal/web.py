@@ -30,6 +30,7 @@ from adal.predict import load_env
 from adal.upload import parse_jsonl
 from adal import ocr, stt
 from adal.guide import guide
+from adal import telegram_bot
 from adal.registry_edit import EditError, import_registry, notice_drafts, restore_backup, save as save_registry
 from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
 from adal.xlsx import build_xlsx
@@ -300,7 +301,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/example":
             self._json(example_listing())
         elif path == "/api/health":
-            self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key), "ocr": bool(ocr.key()), "stt": bool(stt.key())})
+            self._json({"ok": True, "llm": bool(LlmConfig.from_env().api_key), "ocr": bool(ocr.key()), "stt": bool(stt.key()), "telegram": bool(telegram_bot.token())})
         elif path == "/api/dashboard":
             self._json(dashboard())
         elif path == "/api/scan/status":
@@ -349,7 +350,29 @@ class Handler(BaseHTTPRequestHandler):
             threading.Thread(target=SCAN.run, daemon=True).start()
         return started
 
+    def _telegram(self) -> None:
+        """Telegram webhook: only Telegram knows the secret header; the reply is sent back through the Bot API."""
+        bot_token = telegram_bot.token()
+        expected = telegram_bot.webhook_secret(bot_token) if bot_token else ""
+        if not bot_token or not hmac.compare_digest(self.headers.get("X-Telegram-Bot-Api-Secret-Token", ""), expected):
+            self._json({"error": "forbidden"}, 403)
+            return
+        length = int(self.headers.get("Content-Length", "0"))
+        try:
+            update = json.loads(self.rfile.read(min(length, 1_000_000)).decode("utf-8")) if length > 0 else {}
+            chat_id, reply, kind = telegram_bot.answer(update, REGISTRY, load_feed(), bot_token,
+                                                       qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None)
+            if chat_id:
+                telegram_bot.send(chat_id, reply, bot_token)
+                audit.log("telegram", {"kind": kind})
+        except (ValueError, OSError, KeyError) as error:
+            print("telegram update failed:", type(error).__name__)   # Telegram must still get 200, or it retries the update forever
+        self._json({"ok": True})
+
     def _post(self) -> None:
+        if self.path == "/api/telegram":
+            self._telegram()
+            return
         if self.path == "/api/auth":
             body = self._body()
             if body is not None:
