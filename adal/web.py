@@ -145,24 +145,18 @@ _signal_times: list[float] = []
 SIGNAL_SOURCE = {"telegram": "🚩 Сигнал жителя · Telegram", "site": "🚩 Сигнал жителя · сайт"}
 
 
-def add_signal(text: str, channel: str) -> bool:
-    """A resident's anonymous report: the depersonalised ad goes to the specialist's feed (no name, chat or phone)."""
+def add_signal(text: str, channel: str) -> "bool | str":
+    """A resident's anonymous report: the depersonalised ad goes to the specialist's feed (no name, chat or phone).
+    True: new report; "duplicate": the same ad (by a fingerprint of its depersonalised text) was already reported; False: refused."""
     now = time.time()
     _signal_times[:] = [t for t in _signal_times if now - t < 3600]
     text = mask(str(text or "").strip())[:MAX_TEXT]
     if len(text) < 10 or len(_signal_times) >= SIGNALS_PER_HOUR:
         return False
     key = "s-" + hashlib.sha256(text.encode()).hexdigest()[:12]
-    existing = next((i for i in UPLOADS if i.get("id") == "u:" + key), None)
+    if any(i.get("id") == "u:" + key for i in UPLOADS):
+        return "duplicate"                           # this ad was already reported: no copy, no second notice (no IP or name needed)
     _signal_times.append(now)
-    if existing is not None:                         # the same ad again: one record, the count grows, the specialist is told
-        updated = {**existing, "reports": int(existing.get("reports", 1)) + 1, "priority": "high",
-                   "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-        UPLOADS[:] = [updated] + [i for i in UPLOADS if i is not existing]
-        save_uploads()
-        audit.log("signal", {"channel": channel, "risk": updated["prediction"]["risk"], "repeat": updated["reports"], "record": updated["id"]}, actor="resident")
-        _notify_signal(updated, channel)
-        return True
     items, _ = parse_jsonl(json.dumps({"listing_id": key, "text": text}, ensure_ascii=False), REGISTRY,
                            now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if not items:
@@ -192,8 +186,7 @@ def _notify_signal(item: dict, channel: str) -> None:
     quote = item.get("quote") or next((e["quote"] for e in prediction.get("evidence", []) if e.get("type") == "text" and e.get("quote")), "")
     risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(prediction.get("risk"), "⚪ проверить")
     link = f"{telegram_bot.SITE}/specialist#item={urllib.parse.quote(item['id'])}"
-    count = int(item.get("reports", 1))
-    repeat = f"\n🔁 Повторный сигнал: жалоб на это объявление — {count}" if count > 1 else ""
+    repeat = ""
     try:
         telegram_bot.notify_specialists(
             f"🚩 <b>Сигнал жителя</b> ({'через Telegram-бот' if channel == 'telegram' else 'с сайта'}), анонимно{repeat}\n\n"
@@ -629,7 +622,12 @@ class Handler(BaseHTTPRequestHandler):
             if body is not None:
                 raw = body.get("text")
                 ok = add_signal(raw if isinstance(raw, str) else "", "site")
-                self._json({"ok": ok} if ok else {"error": "Сигнал не принят: вставьте текст объявления или попробуйте позже"}, 200 if ok else 400)
+                if ok == "duplicate":
+                    self._json({"ok": True, "duplicate": True, "message": "Это объявление уже передано специалисту — повторно отправлять не нужно"})
+                elif ok:
+                    self._json({"ok": True})
+                else:
+                    self._json({"error": "Сигнал не принят: вставьте текст объявления или попробуйте позже"}, 400)
         elif self.path == "/api/check":
             body = self._body()
             if body is not None:

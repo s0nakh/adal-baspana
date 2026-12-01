@@ -241,12 +241,12 @@ def test_empty_reports_are_refused(server, payload):
 
 def test_a_report_reaches_the_cabinet_once_and_without_the_phone(server):
     ad = "ЖК Centrium! Рассрочка 0% от застройщика, бронь 100 000 тг. Звоните +7 701 765 43 21"
-    assert call(server, "/api/signal", {"text": ad})[0] == 200
-    assert call(server, "/api/signal", {"text": ad})[0] == 200
+    assert call(server, "/api/signal", {"text": ad}) == (200, {"ok": True})
+    status, again = call(server, "/api/signal", {"text": ad})
+    assert status == 200 and again.get("duplicate") is True                # the same ad is not taken twice
     status, dash = call(server, "/api/dashboard", token=login(server))
     signals = [i for i in dash["items"] if i.get("kind") == "signal"]
     assert status == 200 and len(signals) == 1 and "765" not in signals[0]["text"] and signals[0]["priority"] == "high"
-    assert signals[0]["reports"] == 2                                       # the repeat is counted, not lost
     assert signals[0]["title"].startswith("🚩 Centrium — «") and "s-" not in signals[0]["title"]   # a readable title, not an id
 
 

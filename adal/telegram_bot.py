@@ -142,6 +142,8 @@ UNSUPPORTED = {"ru": "Голосовые, видео и стикеры я пок
 REPORT_BUTTON = {"ru": "🚩 Сообщить в Управление (анонимно)", "kk": "🚩 Басқармаға хабарлау (жасырын)"}
 REPORT_DONE = {"ru": "Спасибо! Сигнал анонимно передан специалисту Управления строительства. Ваше имя и номер не передаются.",
                "kk": "Рақмет! Белгі құрылыс басқармасының маманына жасырын жіберілді. Атыңыз бен нөміріңіз берілмейді."}
+REPORT_ALREADY = {"ru": "Это объявление уже передано специалисту Управления — повторно отправлять не нужно. Спасибо!",
+                  "kk": "Бұл хабарландыру басқарма маманына жіберілген — қайта жіберудің қажеті жоқ. Рақмет!"}
 REPORT_GONE = {"ru": "Этот сигнал уже отправлен или устарел. Перешлите объявление ещё раз.",
                "kk": "Бұл белгі жіберілген немесе ескірген. Хабарландыруды қайта жіберіңіз."}
 SPECIALIST_ON = ("✅ Этот чат подписан на уведомления Adal Baspana: новые сигналы жителей и сводка радара.\n/stop — отписаться.")
@@ -276,10 +278,10 @@ def handle(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa
         _call("answerCallbackQuery", {"callback_query_id": callback.get("id", "")}, bot_token)
         if data.startswith("report:"):
             text = take_draft(data.split(":", 1)[1])
-            ok = bool(text) and on_signal is not None and on_signal(text, "telegram")
+            result = on_signal(text, "telegram") if text and on_signal is not None else False
             if chat_id:
-                send(chat_id, REPORT_DONE[lang] if ok else REPORT_GONE[lang], bot_token)
-            return "signal" if ok else "signal_gone"
+                send(chat_id, REPORT_ALREADY[lang] if result == "duplicate" else REPORT_DONE[lang] if result else REPORT_GONE[lang], bot_token)
+            return "signal_duplicate" if result == "duplicate" else "signal" if result else "signal_gone"
         if chat_id and data.startswith("lang:"):
             send(chat_id, HOWTO[lang], bot_token)
         return "lang"

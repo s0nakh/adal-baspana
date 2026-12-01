@@ -114,3 +114,12 @@ def test_commands_as_people_type_them(bot, text, kind):
 def test_updates_without_a_chat_are_ignored(bot):
     assert telegram_bot.handle({"update_id": 1}, REGISTRY, {}, "t") == "ignored"
     assert telegram_bot.handle({"callback_query": {"id": "1", "data": "nonsense"}}, REGISTRY, {}, "t") == "lang"
+
+
+
+def test_a_report_of_an_already_reported_ad_says_so(bot):
+    telegram_bot.handle(update(AD), REGISTRY, {}, "t")
+    data = bot[-1][1]["reply_markup"]["inline_keyboard"][0][0]["callback_data"]
+    kind = telegram_bot.handle({"callback_query": {"id": "1", "data": data, "message": {"chat": {"id": 7}}}}, REGISTRY, {}, "t",
+                               on_signal=lambda text, channel: "duplicate")
+    assert kind == "signal_duplicate" and "уже передано" in bot[-1][1]["text"]
