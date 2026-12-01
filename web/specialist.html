@@ -188,7 +188,7 @@ td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
     <!-- registry -->
     <section class="view" data-view="reg" hidden>
       <h2 data-i="v_reg"></h2><p class="sub" data-i="reg_p"></p>
-      <div class="filters"><input id="rq" class="field" type="search" data-ph="search_ph" aria-label="search"><button class="btn primary" id="addReg" type="button" data-i="add"></button><label class="chip"><input type="checkbox" id="rhist"> <span data-i="hist"></span></label></div>
+      <div class="filters"><input id="rq" class="field" type="search" data-ph="search_ph" aria-label="search"><button class="btn primary" id="addReg" type="button" data-i="add"></button><label class="btn" id="impReg"><input type="file" id="impFile" accept=".xlsx,.csv,.json,.jsonl,.txt" hidden><span data-i="imp"></span></label><button class="btn ghost" id="restoreReg" type="button" data-i="restore"></button><label class="chip"><input type="checkbox" id="rhist"> <span data-i="hist"></span></label></div>
       <div class="tw"><table class="t"><thead><tr><th>ID</th><th data-i="th_name"></th><th data-i="th_dev"></th><th data-i="th_stage"></th><th data-i="th_basis"></th><th data-i="th_valid"></th><th data-i="th_s"></th><th></th></tr></thead><tbody id="regRows"></tbody></table></div>
     </section>
 
@@ -219,7 +219,7 @@ td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
         <div class="panel pad">
           <p class="sub-h" style="margin-top:0" data-i="file_h"></p>
           <p class="mute small" data-i="file_p"></p>
-          <input id="file" type="file" accept=".jsonl,.json,.csv,.txt" class="field">
+          <input id="file" type="file" accept=".xlsx,.csv,.jsonl,.json,.txt" class="field">
           <div class="acts" style="margin-top:12px"><button class="btn" id="fGo" type="button" data-i="file_go"></button></div>
         </div>
       </div>
@@ -266,7 +266,7 @@ ru: {
   th_p: "Приоритет", th_t: "Запись", th_r: "Риск", th_f: "Признаки", th_s: "Источник", th_d: "Дата",
   risk: { red: "высокий", yellow: "есть риски", green: "нет рисков", insufficient_data: "мало данных", not_applicable: "дом сдан" },
   v_reg: "Реестр", reg_p: "Изменение статуса не перезаписывает историю: прежняя запись закрывается датой, новая добавляется. Так старые объявления оцениваются по записи на свою дату.",
-  add: "Добавить ЖК", hist: "показать историю", th_name: "Название", th_dev: "Застройщик", th_stage: "Стадия", th_basis: "Основание", th_valid: "Действует", new_ver: "Новая версия",
+  add: "Добавить ЖК", imp: "Импорт реестра (Excel/CSV)", restore: "Вернуть прежний реестр", imp_h: "Импорт реестра", imp_p: "Файл проверен, в реестр ещё ничего не записано.", imp_rows: "Строк в файле", imp_add: "Новых ЖК", imp_ver: "Новых версий", imp_same: "Без изменений", imp_total: "ЖК после импорта", imp_err: "Ошибки — исправьте файл, импорт не выполнен:", imp_merge: "Дополнить (история сохранится)", imp_replace: "Заменить реестр целиком", imp_replace_p: "При замене текущий реестр сохранится в резервной копии, его можно вернуть кнопкой «Вернуть прежний реестр».", imp_done: "Реестр обновлён", imp_restored: "Прежний реестр возвращён", imp_nobackup: "Резервной копии нет: реестр не заменяли", imp_cols: "Колонки: Название (или name_variants), Застройщик, БИН, Адрес, Стадия (строится/сдан/проблемный), Основание (разрешение/гарантия/нет разрешения), Действует с, Источник. Подойдут и колонки ТЗ.", hist: "показать историю", th_name: "Название", th_dev: "Застройщик", th_stage: "Стадия", th_basis: "Основание", th_valid: "Действует", new_ver: "Новая версия",
   stage: { building: "строится", completed: "сдан", problem: "проблемный", unknown: "не определена" },
   basis: { confirmed_absent: "нет разрешения", permit: "разрешение", guarantee: "гарантия КЖК", unknown: "не подтверждено" },
   form_h: "Запись реестра", f: { complex_id: "ID (латиница)", name_variants: "Названия через |", address_or_plot: "Адрес / участок", developer: "Застройщик", developer_bin: "БИН застройщика",
@@ -277,7 +277,7 @@ ru: {
   n_go: "Разобрать", n_ex: "Пример: сообщение от 02.09.2026", found_rule: "правило", found_llm: "KazLLM", known: "уже в реестре", fresh: "новый", open_form: "Открыть в форме", none: "Названий не найдено.",
   basis_found: "Основание по тексту: ",
   v_add: "Добавить данные", add_p: "Посты за логином робот не читает: вставьте ссылку и текст. Файл JSONL — в формате ТЗ (listing_id, text, date, url).",
-  post_h: "Публикация", post_url: "Ссылка", post_text: "Текст публикации", post_go: "Добавить и проверить", file_h: "Файл JSONL", file_p: "Одна запись на строку. Записи добавятся в ленту и будут проверены.", file_go: "Загрузить",
+  post_h: "Публикация", post_url: "Ссылка", post_text: "Текст публикации", post_go: "Добавить и проверить", file_h: "Файл с объявлениями", file_p: "Excel (.xlsx), CSV, JSON или JSONL. Нужна колонка с текстом: text, «Текст» или «Текст объявления»; по желанию — номер, дата, ссылка. Записи добавятся в ленту и будут проверены.", file_go: "Загрузить",
   added: "Добавлено записей: ", need_text: "Нужен текст публикации.",
   v_ai: "Ассистент", ai_p: "KazLLM понимает запрос, код выполняет: выгрузки, брифинг, приоритеты, конфликты источников, письмо застройщику, разбор любого ЖК.", ai_ph: "Например: брифинг на сегодня",
   sugg: ["Брифинг на сегодня", "Что проверить первым?", "Конфликты источников", "Письмо застройщику Terra Nova", "Выгрузи Excel"], send: "Отправить", hello: "Готов к работе. Спросите про любой ЖК или попросите брифинг, выгрузку, письмо.",
@@ -302,7 +302,7 @@ kk: {
   th_p: "Басымдық", th_t: "Жазба", th_r: "Тәуекел", th_f: "Белгілер", th_s: "Дереккөз", th_d: "Күні",
   risk: { red: "жоғары", yellow: "тәуекел бар", green: "тәуекел жоқ", insufficient_data: "дерек аз", not_applicable: "үй берілген" },
   v_reg: "Реестр", reg_p: "Мәртебені өзгерту тарихты өшірмейді: бұрынғы жазба күнмен жабылады, жаңасы қосылады. Ескі хабарландырулар өз күніндегі жазба бойынша бағаланады.",
-  add: "ТК қосу", hist: "тарихты көрсету", th_name: "Атауы", th_dev: "Құрылысшы", th_stage: "Кезең", th_basis: "Негіздеме", th_valid: "Жарамды", new_ver: "Жаңа нұсқа",
+  add: "ТК қосу", imp: "Реестрді импорттау (Excel/CSV)", restore: "Бұрынғы реестрді қайтару", imp_h: "Реестрді импорттау", imp_p: "Файл тексерілді, реестрге әлі ештеңе жазылған жоқ.", imp_rows: "Файлдағы жолдар", imp_add: "Жаңа ТК", imp_ver: "Жаңа нұсқалар", imp_same: "Өзгеріссіз", imp_total: "Импорттан кейінгі ТК", imp_err: "Қателер — файлды түзетіңіз, импорт орындалмады:", imp_merge: "Толықтыру (тарих сақталады)", imp_replace: "Реестрді толық ауыстыру", imp_replace_p: "Ауыстырғанда қазіргі реестр сақтық көшірмеде қалады, оны «Бұрынғы реестрді қайтару» батырмасымен қайтаруға болады.", imp_done: "Реестр жаңартылды", imp_restored: "Бұрынғы реестр қайтарылды", imp_nobackup: "Сақтық көшірме жоқ: реестр ауыстырылмаған", imp_cols: "Бағандар: Атауы (немесе name_variants), Құрылысшы, БСН, Мекенжай, Кезең (строится/сдан/проблемный), Негіздеме (разрешение/гарантия/нет разрешения), Действует с, Дереккөз. ТЗ бағандары да жарайды.", hist: "тарихты көрсету", th_name: "Атауы", th_dev: "Құрылысшы", th_stage: "Кезең", th_basis: "Негіздеме", th_valid: "Жарамды", new_ver: "Жаңа нұсқа",
   stage: { building: "салынып жатыр", completed: "берілген", problem: "проблемалық", unknown: "анықталмаған" },
   basis: { confirmed_absent: "рұқсат жоқ", permit: "рұқсат", guarantee: "ҚТК кепілдігі", unknown: "расталмаған" },
   form_h: "Реестр жазбасы", f: { complex_id: "ID (латынша)", name_variants: "Атаулары | арқылы", address_or_plot: "Мекенжай / учаске", developer: "Құрылысшы", developer_bin: "Құрылысшының БСН",
@@ -313,7 +313,7 @@ kk: {
   n_go: "Талдау", n_ex: "Мысал: 02.09.2026 хабарламасы", found_rule: "ереже", found_llm: "KazLLM", known: "реестрде бар", fresh: "жаңа", open_form: "Формада ашу", none: "Атау табылмады.",
   basis_found: "Мәтін бойынша негіздеме: ",
   v_add: "Дерек қосу", add_p: "Логиннің артындағы жазбаларды робот оқымайды: сілтеме мен мәтінді қойыңыз. JSONL файлы — тапсырма форматында (listing_id, text, date, url).",
-  post_h: "Жарияланым", post_url: "Сілтеме", post_text: "Жарияланым мәтіні", post_go: "Қосу және тексеру", file_h: "JSONL файлы", file_p: "Әр жолда бір жазба. Жазбалар лентаға қосылып, тексеріледі.", file_go: "Жүктеу",
+  post_h: "Жарияланым", post_url: "Сілтеме", post_text: "Жарияланым мәтіні", post_go: "Қосу және тексеру", file_h: "Хабарландырулар файлы", file_p: "Excel (.xlsx), CSV, JSON немесе JSONL. Мәтіні бар баған керек: text, «Текст» немесе «Мәтін»; қаласаңыз — нөмір, күн, сілтеме. Жазбалар лентаға қосылып, тексеріледі.", file_go: "Жүктеу",
   added: "Қосылған жазбалар: ", need_text: "Жарияланым мәтіні қажет.",
   v_ai: "Көмекші", ai_p: "KazLLM сұрауды түсінеді, код орындайды: жүктеулер, брифинг, басымдықтар, дереккөздер қайшылығы, құрылысшыға хат, кез келген ТК талдауы.", ai_ph: "Мысалы: бүгінгі брифинг",
   sugg: ["Бүгінгі брифинг", "Алдымен не тексеру керек?", "Дереккөздер қайшылығы", "Terra Nova құрылысшысына хат", "Excel жүкте"], send: "Жіберу", hello: "Жұмысқа дайынмын. Кез келген ТК туралы сұраңыз немесе брифинг, жүктеу, хат сұраңыз.",
@@ -533,7 +533,38 @@ $("pGo").addEventListener("click", async () => {
 });
 $("fGo").addEventListener("click", async () => {
   const f = $("file").files[0]; if (!f) return;
-  try { const r = await upload(await f.text(), true); AB.toast(t().added + r.added + (r.errors && r.errors.length ? " · " + r.errors.length + " !" : "")); await load(); show("feed"); }
+  try { const r = await upload(f, true); AB.toast(t().added + r.added + (r.errors && r.errors.length ? " · " + r.errors.length + " !" : "")); await load(); show("feed"); }
+  catch (e) { AB.toast(t().err + e.message); }
+});
+
+/* whole registry from Excel/CSV: check first (dry run), then merge or replace; a replace can be undone */
+async function importReg(file, mode, dry) {
+  const res = await fetch("/api/registry/import?mode=" + mode + (dry ? "&dry=1" : ""), { method: "POST", headers: { "X-Token": AB.token, "Content-Type": "application/octet-stream" }, body: file });
+  const r = await res.json(); if (!res.ok) throw new Error(r.error || res.statusText); return r;
+}
+function impView(file, merge, replace) {
+  const x = t(), row = (k, v) => "<tr><td>" + esc(x[k]) + "</td><td><b>" + esc(v) + "</b></td></tr>";
+  const errs = (r) => r.errors.length ? '<p class="err">' + esc(x.imp_err) + "</p><ul>" + r.errors.map((e) => "<li>" + esc(e) + "</li>").join("") + "</ul>" : "";
+  const ok = !merge.errors.length;
+  drawer("<h3>" + esc(x.imp_h) + " · " + esc(file.name) + '</h3><p class="mute small">' + esc(x.imp_p) + "</p>" +
+    '<div class="tw"><table class="t">' + row("imp_rows", merge.rows) + row("imp_add", merge.added) + row("imp_ver", merge.versioned) + row("imp_same", merge.unchanged) + row("imp_total", merge.complexes) + "</table></div>" +
+    errs(merge) + (ok ? '<div class="acts" style="margin-top:14px"><button class="btn primary" id="impM" type="button">' + esc(x.imp_merge) + "</button>" +
+    (replace && !replace.errors.length ? '<button class="btn" id="impR" type="button">' + esc(x.imp_replace) + "</button>" : "") + "</div>" +
+    '<p class="mute small">' + esc(x.imp_replace_p) + "</p>" : "") + '<p class="mute small">' + esc(x.imp_cols) + "</p>");
+  const apply = (mode) => async () => {
+    try { await importReg(file, mode, false); AB.toast(x.imp_done); closeDrawer(); REG = await api("/api/registry"); renderReg(); renderTabs(); }
+    catch (e) { AB.toast(x.err + e.message); }
+  };
+  if ($("impM")) $("impM").onclick = apply("merge");
+  if ($("impR")) $("impR").onclick = apply("replace");
+}
+$("impFile").addEventListener("change", async (e) => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  try { const [merge, replace] = await Promise.all([importReg(file, "merge", true), importReg(file, "replace", true)]); impView(file, merge, replace); }
+  catch (x) { AB.toast(t().err + x.message); }
+});
+$("restoreReg").addEventListener("click", async () => {
+  try { const r = await post("/api/registry/restore", {}); AB.toast(r.restored ? t().imp_restored : t().imp_nobackup); REG = await api("/api/registry"); renderReg(); renderTabs(); }
   catch (e) { AB.toast(t().err + e.message); }
 });
 

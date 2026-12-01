@@ -30,7 +30,7 @@ from adal.predict import load_env
 from adal.upload import parse_jsonl
 from adal import ocr, stt
 from adal.guide import guide
-from adal.registry_edit import EditError, notice_drafts, save as save_registry
+from adal.registry_edit import EditError, import_registry, notice_drafts, restore_backup, save as save_registry
 from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
 from adal.xlsx import build_xlsx
 
@@ -46,6 +46,9 @@ SESSION_IDLE_S = 30 * 60
 SESSION_SECRET = (os.environ.get("SESSION_SECRET") or secrets.token_hex(32)).encode()
 REVOKED: set[str] = set()
 SERVERLESS = os.environ.get("ADAL_SERVERLESS") == "1"
+SERVERLESS_SCAN_S = 16          # Netlify proxy and Vercel (30 s, vercel.json) both wait less than the limit; the scan stops well before
+SERVERLESS_COMPLEXES = 6
+SERVERLESS_PAGES = 2
 
 
 def _sign(payload: str) -> str:
@@ -257,6 +260,15 @@ class Handler(BaseHTTPRequestHandler):
         lang = query.get("lang", ["ru"])[0]
         lang = lang if lang in ("ru", "kk") else "ru"
         path = parts.path
+        if path == "/api/cron/scan":
+            secret = os.environ.get("CRON_SECRET", "")
+            if not secret or not hmac.compare_digest(self.headers.get("Authorization", ""), "Bearer " + secret):
+                self._json({"error": "forbidden"}, 403)
+                return
+            SCAN.run(max_complexes=SERVERLESS_COMPLEXES, pages=SERVERLESS_PAGES, deadline=time.time() + SERVERLESS_SCAN_S)
+            audit.log("scan", {"started": True, "cron": True})
+            self._json({"ok": True, "items": len(load_feed().get("items", []))})
+            return
         if path in LOCKED_GET and not self._specialist():
             self._json({"error": "specialist access only"}, 401)
         elif path in ("/", "/index.html"):
@@ -378,8 +390,10 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/scan":
             if not self._specialist():
                 self._json({"error": "specialist access only"}, 401)
-            elif SERVERLESS:
-                self._json({"started": False, "error": "scan runs on the full server only"})
+            elif SERVERLESS:   # no background threads here: a short scan inside the request, bounded by the time limit
+                SCAN.run(max_complexes=SERVERLESS_COMPLEXES, pages=SERVERLESS_PAGES, deadline=time.time() + SERVERLESS_SCAN_S)
+                audit.log("scan", {"started": True, "serverless": True})
+                self._json({"started": True, "finished": True, **SCAN.state()})
             else:
                 started = self._start_scan()
                 audit.log("scan", {"started": started})
@@ -393,7 +407,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": "file must be 1..2000000 bytes"}, 400)
                 return
             from datetime import datetime, timezone
-            items, errors = parse_jsonl(self.rfile.read(length).decode("utf-8", errors="replace"), REGISTRY,
+            items, errors = parse_jsonl(self.rfile.read(length), REGISTRY,
                                         now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
             if "append=1" in self.path:
                 UPLOADS.extend(items)
@@ -435,6 +449,32 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(result)
             except Exception as error:  # network, faucet limits, rpc errors: report, never crash the server
                 self._json({"error": f"{type(error).__name__}: {error}"}, 502)
+        elif self.path.split("?", 1)[0] in ("/api/registry/import", "/api/registry/restore"):
+            if not self._specialist():
+                self._json({"error": "specialist access only"}, 401)
+                return
+            if self.path.startswith("/api/registry/restore"):
+                restored = restore_backup()
+                REGISTRY[:] = load_registry()
+                audit.log("registry_restore", {"restored": restored})
+                self._json({"restored": restored, "complexes": len({c.complex_id for c in REGISTRY})})
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > MAX_UPLOAD:
+                self._json({"error": "file must be 1..2000000 bytes"}, 400)
+                return
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            mode = query.get("mode", ["merge"])[0]
+            dry = query.get("dry", ["0"])[0] == "1"
+            try:
+                result = import_registry(self.rfile.read(length), mode, dry_run=dry)
+            except EditError as error:
+                self._json({"error": str(error)}, 400)
+                return
+            if result["applied"]:
+                REGISTRY[:] = load_registry()
+                audit.log("registry_import", {"mode": mode, "rows": result["rows"], "added": result["added"], "versioned": result["versioned"]})
+            self._json(result)
         elif self.path in ("/api/registry/save", "/api/notice"):
             if not self._specialist():
                 self._json({"error": "specialist access only"}, 401)

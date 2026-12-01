@@ -9,7 +9,7 @@ from pathlib import Path
 
 SHIPPED = Path(__file__).resolve().parent.parent / "data"
 DIR = Path(os.environ["ADAL_STATE_DIR"]) if os.environ.get("ADAL_STATE_DIR") else SHIPPED
-NAMES = ("registry.csv", "unknown_queue.json", "audit.jsonl", "anchors.jsonl", "feed.json", "uploads.json")
+NAMES = ("registry.csv", "registry_backup.csv", "unknown_queue.json", "audit.jsonl", "anchors.jsonl", "feed.json", "uploads.json")
 
 
 def path(name: str) -> Path:

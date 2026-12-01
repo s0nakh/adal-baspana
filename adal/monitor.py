@@ -171,12 +171,22 @@ class Scan:
         with self._lock:
             return {"running": self.running, "done": self.done, "total": self.total, "log": list(self.log)}
 
-    def run(self, max_complexes: int = 40, pages: int = 14) -> None:
+    def run(self, max_complexes: int = 40, pages: int = 14, deadline: float | None = None) -> None:
+        """Full scan; with a deadline (serverless request limit) it stops in time and keeps the rest of the previous feed."""
         self.running, self.done, self.total, self.log = True, 0, 0, []
         registry = load_registry()
         items: list[dict] = []
         sources: dict[str, int] = {"catalog": 0, "tg_posts": 0}
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        partial = False
+
+        def late() -> bool:
+            nonlocal partial
+            if deadline is not None and time.time() > deadline:
+                if not partial:
+                    self.say("Время запроса вышло: остальное обновится при следующем запуске")
+                partial = True
+            return partial
         try:
             self.say("Читаю список новостроек Актау на korter.kz")
             links = complex_links(fetch(KORTER_LIST))[:max_complexes]
@@ -186,6 +196,8 @@ class Scan:
             self.total = len(links) + pages
             self.say(f"Найдено ЖК в каталоге: {len(links)}")
             for link in links:
+                if late():
+                    break
                 time.sleep(DELAY_S)
                 try:
                     record = parse_complex_page(fetch(link), link)
@@ -204,6 +216,8 @@ class Scan:
                               "fetched_at": now, "text": record["text"], "prediction": prediction, "priority": priority})
             before = None
             for _ in range(pages):
+                if late():
+                    break
                 time.sleep(DELAY_S)
                 url = TG_CHANNEL + (f"?before={before}" if before else "")
                 self.say("Читаю официальный канал Центра общественных коммуникаций Мангистау")
@@ -225,6 +239,9 @@ class Scan:
                     break
             items += social_items(registry, now)
             items += graph_items(registry, now, self.say)
+            if partial:   # what this short run did not reach stays from the previous scan
+                fresh = {item["id"] for item in items}
+                items += [old for old in load_feed().get("items", []) if old.get("id") not in fresh]
             order = {"high": 0, "medium": 1, "info": 2, "low": 3}
             items.sort(key=lambda item: (order.get(item["priority"], 9), item.get("title", "")))
             FEED_PATH.write_text(json.dumps({"scanned_at": now, "sources": sources, "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

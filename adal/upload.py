@@ -1,10 +1,8 @@
 """Specialist upload: a JSONL file of listings becomes a table 'ads for review' (brief: summary from an uploaded JSONL)."""
-import csv
-import io
-import json
 import re
 
 from adal.match import Complex
+from adal.tables import excel_date, pick, read_rows
 from adal.pipeline import check, public_prediction
 
 MAX_LINES = 2000
@@ -30,54 +28,20 @@ DATE_KEYS = ("published_at", "date", "published", "дата", "дата публ
 URL_KEYS = ("url", "link", "source_url", "ссылка", "сілтеме")
 
 
-def _pick(row: dict, keys: tuple[str, ...]):
-    lowered = {str(k).strip().lower(): v for k, v in row.items()}
-    return next((lowered[k] for k in keys if lowered.get(k) not in (None, "")), None)
-
-
-def _rows(text: str) -> list[tuple[int, dict | Exception]]:
-    """Rows of a JSONL file, a JSON array or a CSV table saved from Excel (comma, semicolon or tab), each with its line number."""
-    text = text.lstrip("\ufeff")
-    head = text.lstrip()[:1]
-    if head == "[":
-        try:
-            data = json.loads(text)
-            return [(i, row if isinstance(row, dict) else TypeError("not an object")) for i, row in enumerate(data, start=1)]
-        except ValueError as error:
-            return [(1, error)]
-    if head == "{":
-        out = []
-        for number, line in enumerate(text.splitlines(), start=1):
-            if line.strip():
-                try:
-                    row = json.loads(line)
-                    out.append((number, row if isinstance(row, dict) else TypeError("not an object")))
-                except ValueError as error:
-                    out.append((number, error))
-        return out
-    sample = text[:4096]
-    try:
-        dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
-    except csv.Error:
-        dialect = csv.excel
-    reader = csv.DictReader(io.StringIO(text), dialect=dialect)
-    return [(number, row) for number, row in enumerate(reader, start=2) if any((v or "").strip() for v in row.values() if isinstance(v, str))]
-
-
-def parse_jsonl(text: str, registry: list[Complex], *, now: str) -> tuple[list[dict], list[str]]:
+def parse_jsonl(text: "str | bytes", registry: list[Complex], *, now: str) -> tuple[list[dict], list[str]]:
     items, errors = [], []
-    for number, row in _rows(text):
+    for number, row in read_rows(text):
         if len(items) >= MAX_LINES:
             errors.append(f"line {number}: limit {MAX_LINES} reached")
             break
         if isinstance(row, Exception):
             errors.append(f"line {number}: {type(row).__name__}")
             continue
-        body = str(_pick(row, TEXT_KEYS) or "").strip()
+        body = str(pick(row, TEXT_KEYS) or "").strip()
         if not body:
             errors.append(f"line {number}: no text column ({', '.join(TEXT_KEYS[:3])})")
             continue
-        row = {"listing_id": _pick(row, ID_KEYS), "published_at": _pick(row, DATE_KEYS), "url": _pick(row, URL_KEYS)}
+        row = {"listing_id": pick(row, ID_KEYS), "published_at": excel_date(pick(row, DATE_KEYS)) if pick(row, DATE_KEYS) else None, "url": pick(row, URL_KEYS)}
         lid = str(row.get("listing_id") or f"upload-{number}")
         try:
             prediction = public_prediction(check(body, listing_id=lid, published_at=row.get("published_at") or None, registry=registry))

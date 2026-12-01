@@ -34,7 +34,7 @@ def _clean(value) -> str:
     return " ".join(str(value or "").split())[:400]
 
 
-def validate(entry: dict) -> dict:
+def validate(entry: dict, require_link: bool = True) -> dict:
     row = {key: _clean(entry.get(key, "")) for key in FIELDS}
     row["complex_id"] = row["complex_id"].upper()
     names = [n.strip() for n in row["name_variants"].split("|") if n.strip()]
@@ -54,7 +54,7 @@ def validate(entry: dict) -> dict:
         problems.append("valid_from: дата ГГГГ-ММ-ДД")
     if row["valid_to"] and (not DAY.match(row["valid_to"]) or row["valid_to"] <= row["valid_from"]):
         problems.append("valid_to: пусто или дата позже valid_from")
-    if not LINK.search(row["source_ref"]):
+    if require_link and not LINK.search(row["source_ref"]):
         problems.append("source_ref: ссылка на первоисточник и дата обращения")
     if row["developer_bin"] != "unknown" and not re.fullmatch(r"\d{12}", row["developer_bin"]):
         problems.append("developer_bin: 12 цифр или пусто")
@@ -140,3 +140,139 @@ def notice_drafts(text: str, source_url: str, published: str, registry: list[Com
                                  "basis_status": status, "valid_from": day, "valid_to": "",
                                  "source_ref": f"{source_url} (accessed {date.today().isoformat()})" if source_url else "", "document_ref": ""}})
     return {"drafts": drafts, "basis": status, "stage": stage, "model_used": bool(llm and llm.api_key)}
+
+
+# ---- whole-registry import (an Excel or CSV file from the department) ----
+COLUMN_ALIASES = {
+    "complex_id": ("complex_id", "id", "код", "код жк", "идентификатор"),
+    "name_variants": ("name_variants", "name", "название", "наименование", "название жк", "жк", "атауы"),
+    "address_or_plot": ("address_or_plot", "address", "адрес", "адрес или участок", "мекенжай"),
+    "developer": ("developer", "застройщик", "құрылысшы"),
+    "developer_bin": ("developer_bin", "bin", "бин", "бин застройщика", "бсн"),
+    "construction_status": ("construction_status", "стадия", "статус строительства", "стадия строительства"),
+    "basis_status": ("basis_status", "основание", "разрешение", "основание продажи", "статус разрешения"),
+    "valid_from": ("valid_from", "действует с", "дата начала", "с даты", "дата"),
+    "valid_to": ("valid_to", "действует по", "дата окончания", "по дату"),
+    "source_ref": ("source_ref", "источник", "ссылка", "дереккөз"),
+    "document_ref": ("document_ref", "документ", "основание (документ)", "номер документа", "примечание"),
+}
+STAGE_WORDS = {"строится": "building", "строящийся": "building", "салынып жатыр": "building", "сдан": "completed", "введен": "completed",
+               "введён": "completed", "пайдалануға берілген": "completed", "проблемный": "problem", "неизвестно": "unknown", "": "unknown"}
+BASIS_WORDS = {"разрешение": "permit", "есть разрешение": "permit", "разрешение акимата": "permit", "гарантия": "guarantee",
+               "гарантия кжк": "guarantee", "есть гарантия": "guarantee", "нет разрешения": "confirmed_absent", "без разрешения": "confirmed_absent",
+               "отсутствует": "confirmed_absent", "рұқсат жоқ": "confirmed_absent", "неизвестно": "unknown", "": "unknown"}
+RU_DATE = re.compile(r"^(\d{1,2})[./](\d{1,2})[./](\d{4})$")
+BACKUP_PATH = REGISTRY_PATH.with_name("registry_backup.csv")
+MAX_IMPORT_ROWS = 2000
+
+
+def _iso(value) -> str:
+    from adal.tables import excel_date
+    text = excel_date(value or "")
+    match = RU_DATE.match(text)
+    return f"{match.group(3)}-{int(match.group(2)):02d}-{int(match.group(1)):02d}" if match else text[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", text) else text
+
+
+def _plain(name: str) -> str:
+    """'ЖК «Centrium»' and 'centrium' are the same complex."""
+    return re.sub(r"^(жк|тк|жилой комплекс)\s+", "", re.sub(r"[«»\"'“”]", "", name.lower())).strip()
+
+
+def _entry(raw: dict, today: str, known_ids: dict[str, str]) -> dict:
+    from adal.tables import pick
+    entry = {field: str(pick(raw, aliases) or "").strip() for field, aliases in COLUMN_ALIASES.items()}
+    entry["construction_status"] = STAGE_WORDS.get(entry["construction_status"].lower(), entry["construction_status"].lower())
+    entry["basis_status"] = BASIS_WORDS.get(entry["basis_status"].lower(), entry["basis_status"].lower())
+    entry["valid_from"] = _iso(entry["valid_from"]) or today
+    entry["valid_to"] = _iso(entry["valid_to"])
+    entry["name_variants"] = entry["name_variants"].replace(";", "|")
+    if not entry["complex_id"] and entry["name_variants"]:
+        entry["complex_id"] = known_ids.get(_plain(entry["name_variants"].split("|")[0])) or _slug(entry["name_variants"].split("|")[0])
+    if not entry["source_ref"]:
+        entry["source_ref"] = f"файл отдела строительства, импорт {today}"
+    return entry
+
+
+def pick_value(raw: dict, aliases: tuple[str, ...]):
+    from adal.tables import pick
+    return pick(raw, aliases)
+
+
+def import_registry(data, mode: str = "merge", dry_run: bool = False, path: Path = REGISTRY_PATH, today: str | None = None) -> dict:
+    """A whole registry from an .xlsx/CSV/JSON file. All rows are checked first; nothing is written if any row is wrong.
+
+    merge: every row goes through the same versioning as a single edit (history kept, identical rows skipped).
+    replace: the file becomes the registry; the previous one is kept in registry_backup.csv and can be restored.
+    """
+    from adal.tables import read_rows
+    if mode not in ("merge", "replace"):
+        raise EditError("mode: merge или replace")
+    today = today or date.today().isoformat()
+    parsed, errors = [], []
+    current_rows = _read(path) if path.exists() else []
+    known_ids = {_plain(n): r["complex_id"] for r in current_rows for n in r["name_variants"].split("|") if n.strip()}
+    for number, raw in read_rows(data)[:MAX_IMPORT_ROWS]:
+        if isinstance(raw, Exception):
+            errors.append(f"строка {number}: файл не читается ({type(raw).__name__})")
+            continue
+        try:
+            entry = _entry(raw, today, known_ids)
+            given = {k for k, aliases in COLUMN_ALIASES.items() if str(pick_value(raw, aliases) or "").strip()}
+            parsed.append((validate(entry, require_link=False), given))
+        except EditError as error:
+            errors.append(f"строка {number}: {error}")
+    if not parsed and not errors:
+        errors.append("в файле нет строк реестра: нужна строка заголовков и хотя бы одна запись")
+    rows = [] if mode == "replace" else current_rows
+    counts = {"added": 0, "versioned": 0, "unchanged": 0}
+    seen = set()
+    for row, given in sorted(parsed, key=lambda pair: (pair[0]["complex_id"], pair[0]["valid_from"])):
+        key = (row["complex_id"], row["valid_from"])
+        if key in seen:
+            errors.append(f"{row['complex_id']}: две записи с датой {row['valid_from']}")
+            continue
+        seen.add(key)
+        same = [r for r in rows if r["complex_id"] == row["complex_id"]]
+        if same:   # what the file leaves out is carried over from the latest record, names are merged
+            latest = max(same, key=lambda r: r["valid_from"])
+            for key in ("address_or_plot", "developer", "developer_bin", "document_ref"):
+                if key not in given:
+                    row[key] = latest.get(key, row[key])
+            names = latest["name_variants"].split("|") + [n for n in row["name_variants"].split("|") if _plain(n) not in {_plain(m) for m in latest["name_variants"].split("|")}]
+            row["name_variants"] = "|".join(n for n in names if n)
+        twin = next((r for r in same if r["valid_from"] == row["valid_from"]), None)
+        # only what the file states is compared: a shorter department file does not contradict a richer record
+        compare = [k for k in FIELDS if k not in ("valid_to", "source_ref", "complex_id", "valid_from", "name_variants") and (k in given or k in ("construction_status", "basis_status"))]
+        if twin and all(twin.get(k, "") == row[k] for k in compare):
+            counts["unchanged"] += 1
+            continue
+        if twin:
+            errors.append(f"{row['complex_id']}: запись на {row['valid_from']} уже есть с другими данными; новая версия нужна с более поздней датой")
+            continue
+        open_rows = [r for r in same if not r["valid_to"]]
+        if open_rows and not row["valid_to"]:
+            current = open_rows[-1]
+            if row["valid_from"] < current["valid_from"]:
+                errors.append(f"{row['complex_id']}: дата {row['valid_from']} раньше действующей записи {current['valid_from']}")
+                continue
+            current["valid_to"] = row["valid_from"]
+        rows.append(row)
+        counts["versioned" if same else "added"] += 1
+    result = {"mode": mode, "rows": len(parsed), **counts, "complexes": len({r["complex_id"] for r in rows}), "errors": errors[:20],
+              "applied": False}
+    if errors or dry_run:
+        return result
+    if mode == "replace" and path.exists():
+        BACKUP_PATH.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    _write(path, rows)
+    result["applied"] = True
+    return result
+
+
+def restore_backup(path: Path = REGISTRY_PATH) -> bool:
+    """Put back the registry saved before the last replace."""
+    if not BACKUP_PATH.exists():
+        return False
+    path.write_text(BACKUP_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    BACKUP_PATH.unlink()
+    return True
