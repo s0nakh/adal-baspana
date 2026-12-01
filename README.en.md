@@ -13,10 +13,10 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-130%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-134%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
-[**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
+[**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md) · [**🛡 Personal data**](#-personal-data)
 
 [🇷🇺 Русский](README.md) · [🇰🇿 Қазақша](README.kk.md) · **🇬🇧 English**
 
@@ -63,14 +63,14 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 | 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
 | 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| 🧪 Code / tests / dependencies | 2,700 lines of core / **130** tests / **0** (standard library only) |
+| 🧪 Code / tests / dependencies | 2,700 lines of core / **134** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
 | Task solved | 25 | All 9 flags and 5 risk levels by the brief's ladder: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); registry with validity dates; output by [`schemas/prediction.schema.json`](schemas/prediction.schema.json), checked by `make validate`; [data and labelling](#-data-and-labelling) documented; [buyer page](https://adal-baspana-zerolatency.netlify.app) in RU/KK and [specialist cabinet](https://adal-baspana-zerolatency.netlify.app/specialist) with a table, Excel and JSON |
-| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 130 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
+| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 134 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
 | Use of AI | 20 | [Alem Plus](#-use-of-alem-plus): AlemLLM (assistant), Embedder (meaning-based search), KazLLM (second reader, parsing official notices); code checks every answer (quotes, links, numbers); rules set the risk; [measured weak spots of the model](#-metrics-on-validation) |
 | Applicability and scale | 15 | Automates manual social media monitoring; registry with history and an [update procedure](#-the-registry-and-how-to-keep-it-current); official notice → registry drafts; detection act with a Solana timestamp; audit log; a new region needs only its registry |
 | Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), demo video, README in three languages, [SUBMISSION](SUBMISSION.md) |
@@ -317,6 +317,22 @@ Scanning extends the feed, not the registry: a deliberate split, so that automat
 
 ---
 
+## 🛡 Personal data
+
+The service follows the [Law of the Republic of Kazakhstan of 21.05.2013 No. 94-V "On personal data and their protection"](https://adilet.zan.kz/rus/docs/Z1300000094) and one principle: do not collect what the check does not need. Kazakhstan's Minister of Justice called uploading clients' confidential data to AI chatbots unacceptable ([zakon.kz, 2026](https://t.me/zakonkz/88623)); here personal data reaches neither a model nor the store.
+
+| What the law requires | How Adal Baspana does it |
+|---|---|
+| Art. 12(2): personal data are stored only in databases in Kazakhstan | we **store no** personal data: the state store (Hugging Face) and hosting are abroad, so only depersonalised texts go there |
+| Art. 1(7): depersonalisation | [`adal/privacy.py`](adal/privacy.py): phones, e-mails, IINs and card numbers become `<phone>`, `<email>`, `<iin>`, `<card>` **before** storage and **before** any model call (KazLLM, AlemLLM, Embedder, Reranker). Company BINs stay: the buyer must check the developer. IIN and BIN are told apart by the number's structure (a BIN has 4–6 in the 5th place) |
+| Art. 12: retention limited by purpose | ads uploaded by the specialist are deleted after 30 days; residents' texts, questions, screenshots and voice are not stored at all |
+| Consent and minimisation | residents have no accounts, cookies or analytics; the form and the bot (`/privacy`) say plainly: do not send documents, IINs or card data |
+| Transfer to third parties | a screenshot or a voice note goes to Alem Plus (a Kazakhstan platform) only for recognition and is not stored; the Telegram bot keeps no messages |
+| Audit log | action codes and counters only, no texts, phones or IP addresses ([`adal/audit.py`](adal/audit.py)) |
+| Data in the repository | depersonalised: `<phone>`, `<handle>` instead of phones and private accounts; checked by a search over every file |
+
+Outside our control, honestly: Netlify and Vercel write IP addresses to their own technical logs. For use in a state body the service moves to hosting in Kazakhstan (for example QazCloud) with one `Dockerfile.web`. Tests: [`tests/test_privacy.py`](tests/test_privacy.py).
+
 ## 🧪 Use of Alem Plus
 
 Five Alem Plus services are used (OpenAI-compatible API `llm.alem.ai`):
@@ -350,7 +366,7 @@ Keys live only in the server environment (`.env` locally, encrypted Vercel varia
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # the brief's command (5.2)
-python3 -m pytest -q           # 130 passed
+python3 -m pytest -q           # 134 passed
 python3 -m adal.evaluate       # brief-formula metrics
 python3 tools/check_links.py   # README link check
 make predict                   # the same in a clean Docker with no network; own files: make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv
@@ -376,7 +392,7 @@ web/         index.html (residents) · specialist.html (cabinet) · assets/ · s
 api/         index.py (Vercel entry point)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       130 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
+tests/       134 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
@@ -393,16 +409,27 @@ tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_
 | 📡 | On the live version one radar run covers only part of the sources: Vercel limits a request to 30 seconds | the rest comes from the previous feed and the run repeats daily; a full run is in `Dockerfile.web` |
 | 🇰🇿 | The Kazakh template answers should be proofread by a native speaker | — |
 
+## ✅ Done beyond the brief
+
+| | What | Why |
+|---|---|---|
+| 💬 | **Telegram bot [@abaspanabot](https://t.me/abaspanabot)**: an ad's text or screenshot → traffic light, quotes, questions for the seller; RU/KK, language buttons, `/privacy` | ads are forwarded and discussed in messengers: the check happens where people see them |
+| 📷 | **Screenshot recognition**: Deepseek OCR (Alem Plus), the text goes through the same pipeline | the permit number and date are often only in the post's picture |
+| 🎙 | **Voice questions** to the assistant: Speech-to-text Kazakh (Alem Plus); in-browser recording works in Safari, Chrome, Firefox and Edge | not everyone likes typing, especially in Kazakh |
+| 🛡 | **Personal data protection** under Law No. 94-V: depersonalisation before storage and before AI, 30-day retention | see “Personal data” |
+| 📥 | **Registry and ads import from Excel/CSV**, checked before writing; merge with history or replace with undo | the department works in Excel |
+| 📡 | **Scheduled radar**: Vercel Cron once a day | the specialist learns about new records the same day |
+| 🗂 | **“Residents asked, the registry lacks” queue** | residents themselves suggest which complexes to add |
+
 ## 🗺 Plan
 
 | | Step | Why | How |
 |---|---|---|---|
-| ✅ | Queue “residents searched, not in the registry” | residents point to complexes the registry is missing | **already live** on the site, see the registry section |
-| 💬 | Telegram bot | ads are forwarded and discussed in messengers | a wrapper over `/api/check` and `/api/chat`: the same code decides |
-| ✅ | Text recognition on images | the permit number and date often appear only on the post image | **already live**: Deepseek OCR (Alem Plus), the text goes through the same pipeline |
-| 📈 | District-level price medians | a more precise `price_anomaly` | a price source broken down by district |
-| ✅ | Daily radar run | the specialist learns about new records the same day | **already live**: Vercel Cron once a day; next: a notice to the specialist |
-| ✅ | Registry editing from the specialist interface | no manual CSV edits | **already live**: a form with `valid_from` / `valid_to`, the previous record is closed, every change in the audit log; a whole registry imports from Excel or CSV (check first, then merge with history or replace with undo) |
+| 👥 | Independent human labelling up to 150+ ads | an honest measure of generalisation | a second annotator, inter-annotator agreement (Cohen's kappa) |
+| 📈 | Price medians by district | a more precise `price_anomaly` | a price source broken down by district |
+| 🇰🇿 | Hosting in Kazakhstan | data storage under art. 12 of Law No. 94-V in production | `Dockerfile.web` on QazCloud or another cloud in Kazakhstan |
+| 🔔 | A notice to the specialist about new red records | faster response | a Telegram message to the specialist after the daily radar |
+| ⛓ | Solana mainnet and the Instagram Graph API | a permanent timestamp; Instagram posts without manual adding | the department's key (under a cent per act); a Meta token |
 
 ## 🤖 AI and third-party components
 

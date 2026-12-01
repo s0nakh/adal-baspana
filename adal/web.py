@@ -19,7 +19,7 @@ from adal.images import load_images
 from adal.llm import LlmConfig
 from adal.match import load_registry
 from adal.monitor import Scan, load_feed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from adal import audit, hfsync, state
 from adal.act import build as build_act, fingerprint, manifest
@@ -92,7 +92,17 @@ MAX_ATTEMPTS_PER_MIN = 6
 LOCKED_GET = ("/api/audit", "/api/act", "/api/dashboard", "/api/scan/status", "/api/export/xlsx", "/api/export/json", "/api/report")
 
 
+UPLOAD_RETENTION_DAYS = 30
+
+
+def _fresh_uploads(items: list[dict]) -> list[dict]:
+    """Uploaded ads are kept for 30 days, then dropped: the service keeps no more than the work needs."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=UPLOAD_RETENTION_DAYS)).isoformat(timespec="seconds")
+    return [item for item in items if str(item.get("fetched_at") or "") >= cutoff]
+
+
 def save_uploads() -> None:
+    UPLOADS[:] = _fresh_uploads(UPLOADS)
     try:
         UPLOADS_FILE.write_text(json.dumps(UPLOADS, ensure_ascii=False), encoding="utf-8")
     except OSError:
@@ -104,7 +114,7 @@ def reload_state() -> None:
     REGISTRY[:] = load_registry()
     audit.reset()
     try:
-        UPLOADS[:] = json.loads(UPLOADS_FILE.read_text(encoding="utf-8")) if UPLOADS_FILE.exists() else []
+        UPLOADS[:] = _fresh_uploads(json.loads(UPLOADS_FILE.read_text(encoding="utf-8")) if UPLOADS_FILE.exists() else [])
     except ValueError:
         UPLOADS[:] = []
 

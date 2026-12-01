@@ -18,6 +18,7 @@ from pathlib import Path
 from adal.llm import LlmConfig, LlmUnavailable, chat
 from adal.match import Complex, match_complex
 from adal.guide import passages as guide_passages
+from adal.privacy import mask
 from adal.qa import Passage, _tokens, corpus, retrieve
 
 OFF_TOPIC = "ВНЕ_ТЕМЫ"
@@ -76,6 +77,7 @@ def chat_config() -> LlmConfig:
 
 
 def _post(url: str, key: str, payload: dict, timeout: int = 30) -> dict:
+    payload = {**payload, **{k: mask(v) if isinstance(v, str) else [mask(x) for x in v] for k, v in payload.items() if k in ("input", "query")}}
     request = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(request, timeout=timeout) as response:

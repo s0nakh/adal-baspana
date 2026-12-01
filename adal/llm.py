@@ -8,8 +8,11 @@ import os
 import time
 import urllib.error
 import urllib.request
+
 from collections.abc import Callable
 from dataclasses import dataclass
+
+from adal.privacy import mask_messages
 
 DEFAULT_URL = "https://llm.alem.ai/v1/chat/completions"
 DEFAULT_MODEL = "kazllm"
@@ -69,7 +72,7 @@ def chat(
     if not config.api_key:
         raise LlmUnavailable("ALEM_API_KEY is not set")
     headers = {"Authorization": f"Bearer {config.api_key}", "Content-Type": "application/json"}
-    payload = {"model": config.model, "messages": messages, "temperature": temperature}
+    payload = {"model": config.model, "messages": mask_messages(messages), "temperature": temperature}   # no personal data leaves
     for attempt in range(retries + 1):
         try:
             body = transport(config.url, headers, payload, config.timeout_s)

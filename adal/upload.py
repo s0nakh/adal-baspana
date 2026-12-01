@@ -2,6 +2,7 @@
 import re
 
 from adal.match import Complex
+from adal.privacy import mask
 from adal.tables import excel_date, pick, read_rows
 from adal.pipeline import check, public_prediction
 
@@ -37,7 +38,7 @@ def parse_jsonl(text: "str | bytes", registry: list[Complex], *, now: str) -> tu
         if isinstance(row, Exception):
             errors.append(f"line {number}: {type(row).__name__}")
             continue
-        body = str(pick(row, TEXT_KEYS) or "").strip()
+        body = mask(str(pick(row, TEXT_KEYS) or "").strip())   # phones, e-mails, IIN, cards never reach the store
         if not body:
             errors.append(f"line {number}: no text column ({', '.join(TEXT_KEYS[:3])})")
             continue

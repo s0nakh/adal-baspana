@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from adal.match import load_registry
+from adal.privacy import mask
 from adal.pipeline import check, public_prediction
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -207,6 +208,7 @@ class Scan:
                 if not record:
                     continue
                 sources["catalog"] += 1
+                record["text"] = mask(record["text"])
                 prediction = public_prediction(check(record["text"], listing_id=link.rsplit("/", 1)[-1], registry=registry))
                 priority = _priority(prediction, record)
                 self.say(f"{record['title']}: {prediction['risk']} · приоритет {priority}")
@@ -230,6 +232,7 @@ class Scan:
                 ids = [int(i) for i in re.findall(r'data-post="[^/"]+/(\d+)"', raw)]
                 sources["tg_posts"] += len(ids)
                 for post in parse_channel(raw):
+                    post["text"] = mask(post["text"])
                     items.append({"id": "t:" + post["id"], "kind": "official", "source": "Telegram · Мангистау", "url": post["url"],
                                   "title": post["text"][:120], "text": post["text"], "published_at": post["published_at"],
                                   "fetched_at": now, "priority": "info"})
