@@ -65,7 +65,7 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 | 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
 | 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| 🧪 Code / tests / dependencies | 2,700 lines of core / **225** tests / **0** (standard library only) |
+| 🧪 Code / tests / dependencies | 4,900 lines of code (`adal/`) / **225** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
