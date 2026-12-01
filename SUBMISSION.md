@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| 📦 **Репозиторий** | https://github.com/Alem-AI-Hackathon/hack-13240e65-zerolatency (ветка `main`, код и документы на коммите `3abd505`; последующие коммиты меняют только этот файл) |
+| 📦 **Репозиторий** | https://github.com/Alem-AI-Hackathon/hack-13240e65-zerolatency (ветка `main`, код и документы на коммите `588406e`; последующие коммиты меняют только этот файл) |
 | 📊 **Презентация (PDF)** | https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing |
 | 🎥 **Демо-видео (2:01)** | https://www.youtube.com/watch?v=1duRExa5rX4 |
 | 🌐 **Живой сайт (для граждан)** | https://adal-baspana-zerolatency.netlify.app |
