@@ -153,8 +153,16 @@ def add_signal(text: str, channel: str) -> bool:
     if len(text) < 10 or len(_signal_times) >= SIGNALS_PER_HOUR:
         return False
     key = "s-" + hashlib.sha256(text.encode()).hexdigest()[:12]
-    if any(i.get("id") == "u:" + key for i in UPLOADS):
-        return True                                  # the same ad reported twice is one signal
+    existing = next((i for i in UPLOADS if i.get("id") == "u:" + key), None)
+    _signal_times.append(now)
+    if existing is not None:                         # the same ad again: one record, the count grows, the specialist is told
+        updated = {**existing, "reports": int(existing.get("reports", 1)) + 1, "priority": "high",
+                   "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        UPLOADS[:] = [updated] + [i for i in UPLOADS if i is not existing]
+        save_uploads()
+        audit.log("signal", {"channel": channel, "risk": updated["prediction"]["risk"], "repeat": updated["reports"], "record": updated["id"]}, actor="resident")
+        _notify_signal(updated, channel)
+        return True
     items, _ = parse_jsonl(json.dumps({"listing_id": key, "text": text}, ensure_ascii=False), REGISTRY,
                            now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if not items:
@@ -163,27 +171,38 @@ def add_signal(text: str, channel: str) -> bool:
     name = next((c.names[0] for c in REGISTRY if c.complex_id == prediction.get("complex_id")), "")
     quote = next((e["quote"] for e in prediction.get("evidence", []) if e.get("type") == "text" and e.get("quote")), "")
     excerpt = quote or next((line.strip() for line in text.splitlines() if len(line.strip()) >= 12), text)[:80]
-    item = {**items[0], "kind": "signal", "source": SIGNAL_SOURCE.get(channel, SIGNAL_SOURCE["site"]),
+    item = {**items[0], "kind": "signal", "source": SIGNAL_SOURCE.get(channel, SIGNAL_SOURCE["site"]), "reports": 1,
+            "complex_name": name, "quote": quote,
             "title": f"🚩 {name or 'ЖК не определён'} — «{excerpt[:80]}»",
             "priority": "high" if prediction["risk"] == "red" else "medium"}
-    _signal_times.append(now)
     UPLOADS.insert(0, item)
     save_uploads()
     audit.log("signal", {"channel": channel, "risk": item["prediction"]["risk"], "record": item["id"]}, actor="resident")
-    bot_token = telegram_bot.token()
-    if bot_token:
-        risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(prediction["risk"], "⚪ проверить")
-        link = f"{telegram_bot.SITE}/specialist#item={urllib.parse.quote(item['id'])}"
-        try:
-            telegram_bot.notify_specialists(
-                f"🚩 <b>Сигнал жителя</b> ({'через Telegram-бот' if channel == 'telegram' else 'с сайта'}), анонимно\n\n"
-                f"ЖК: <b>{html.escape(name or 'не определён')}</b> · {risk}\n"
-                + (f"Цитата: «{html.escape(quote[:160])}»\n" if quote else "")
-                + f"\nЧто сделать: откройте запись, проверьте объявление; если подтвердилось — «Акт по записи» и письмо застройщику.\n"
-                f"<a href=\"{link}\">Открыть запись в кабинете</a>", bot_token)
-        except OSError:
-            pass
+    _notify_signal(item, channel)
     return True
+
+
+def _notify_signal(item: dict, channel: str) -> None:
+    """Tell every subscribed specialist; a failure to reach Telegram never loses the report itself."""
+    bot_token = telegram_bot.token()
+    if not bot_token:
+        return
+    prediction = item.get("prediction") or {}
+    name = item.get("complex_name") or next((c.names[0] for c in REGISTRY if c.complex_id == prediction.get("complex_id")), "")
+    quote = item.get("quote") or next((e["quote"] for e in prediction.get("evidence", []) if e.get("type") == "text" and e.get("quote")), "")
+    risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(prediction.get("risk"), "⚪ проверить")
+    link = f"{telegram_bot.SITE}/specialist#item={urllib.parse.quote(item['id'])}"
+    count = int(item.get("reports", 1))
+    repeat = f"\n🔁 Повторный сигнал: жалоб на это объявление — {count}" if count > 1 else ""
+    try:
+        telegram_bot.notify_specialists(
+            f"🚩 <b>Сигнал жителя</b> ({'через Telegram-бот' if channel == 'telegram' else 'с сайта'}), анонимно{repeat}\n\n"
+            f"ЖК: <b>{html.escape(name or 'не определён')}</b> · {risk}\n"
+            + (f"Цитата: «{html.escape(quote[:160])}»\n" if quote else "")
+            + "\nЧто сделать: откройте запись, проверьте объявление; если подтвердилось — «Акт по записи» и письмо застройщику.\n"
+            f"<a href=\"{link}\">Открыть запись в кабинете</a>", bot_token)
+    except OSError:
+        pass
 
 
 def _with_photos(items: list[dict]) -> list[dict]:
