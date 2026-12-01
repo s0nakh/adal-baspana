@@ -141,7 +141,9 @@
   }
   function check(text, listingId = "-", publishedAt = null) {
     const asOf = publishedAt || today();
-    const m = matchComplex(text), item = m.complex;
+    const m = matchComplex(text);
+    let item = m.complex;
+    if (item) { const versions = D.registry.filter((c) => c.complex_id === item.complex_id); item = [...versions].reverse().find((c) => validOn(c, asOf)) || item; }  // the version valid on the ad date
     const inPeriod = !!item && validOn(item, asOf), identified = m.status === "matched", useReg = identified && inPeriod;
     const quotes = extractRules(text), price = pricePerM2(text), median = medianFor(asOf);
     const anomaly = !!(price && median && price[0] * 4 < 3 * median[0]), mismatch = useReg ? devMismatch(text, item.developer) : "";

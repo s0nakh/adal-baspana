@@ -123,6 +123,9 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
     as_of = date.fromisoformat(published_at) if published_at else date.today()
     match: MatchResult = match_complex(text, registry)
     item = match.complex
+    if item:   # a complex can have several versions: judge the ad by the record that was valid on its date
+        versions = [c for c in registry if c.complex_id == item.complex_id]
+        item = next((c for c in reversed(versions) if c.valid_on(as_of)), item)
     in_period = bool(item) and item.valid_on(as_of)
     identified = match.status == "matched"          # the complex is recognised
     use_registry = identified and in_period          # a registry row is valid on the listing date; otherwise the basis is unknown

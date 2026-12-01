@@ -13,7 +13,7 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-134%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-135%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md) · [**🛡 Personal data**](#-personal-data)
@@ -63,14 +63,14 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 | 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
 | 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| 🧪 Code / tests / dependencies | 2,700 lines of core / **134** tests / **0** (standard library only) |
+| 🧪 Code / tests / dependencies | 2,700 lines of core / **135** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
 | Task solved | 25 | All 9 flags and 5 risk levels by the brief's ladder: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); registry with validity dates; output by [`schemas/prediction.schema.json`](schemas/prediction.schema.json), checked by `make validate`; [data and labelling](#-data-and-labelling) documented; [buyer page](https://adal-baspana-zerolatency.netlify.app) in RU/KK and [specialist cabinet](https://adal-baspana-zerolatency.netlify.app/specialist) with a table, Excel and JSON |
-| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 134 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
+| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 135 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
 | Use of AI | 20 | [Alem Plus](#-use-of-alem-plus): AlemLLM (assistant), Embedder (meaning-based search), KazLLM (second reader, parsing official notices); code checks every answer (quotes, links, numbers); rules set the risk; [measured weak spots of the model](#-metrics-on-validation) |
 | Applicability and scale | 15 | Automates manual social media monitoring; registry with history and an [update procedure](#-the-registry-and-how-to-keep-it-current); official notice → registry drafts; detection act with a Solana timestamp; audit log; a new region needs only its registry |
 | Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), demo video, README in three languages, [SUBMISSION](SUBMISSION.md) |
@@ -302,6 +302,8 @@ Scanning extends the feed, not the registry: a deliberate split, so that automat
 
 ---
 
+**A real version change (01.12.2026).** The registry was extended through its own CSV import with data of the shared construction registry of JSC KZhK (via the salemdom.kz catalogue, synced 30.11.2026): local authority permit numbers for Dostyk, Aktau Riviera and Adal Town (KZ47VWE00002012, KZ03VWE00001931, KZ77VWE00002151), the KZhK guarantee ДПГ-21-12-030/065 for Samal Park, developers' BINs and KZhK object IDs. The previous records were closed on 2026-11-30: an ad of 29.11 is still checked against the old version, one of 01.12 against the new one (test `test_an_ad_is_judged_by_the_registry_version_valid_on_its_date`).
+
 ## 🔒 Security and threat model
 
 | Threat | Measure |
@@ -366,7 +368,7 @@ Keys live only in the server environment (`.env` locally, encrypted Vercel varia
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # the brief's command (5.2)
-python3 -m pytest -q           # 134 passed
+python3 -m pytest -q           # 135 passed
 python3 -m adal.evaluate       # brief-formula metrics
 python3 tools/check_links.py   # README link check
 make predict                   # the same in a clean Docker with no network; own files: make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv
@@ -382,7 +384,7 @@ python3 tools/deploy_vercel.py # live version: Vercel + Netlify proxy (keys from
 
 Both images were checked with a build from scratch: `make predict` produces the same file as a local run, byte for byte; `GET /api/health` → `{"ok": true}`.
 
-**Live version:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, see the diagram above). The radar works here too: “Scan” runs a short collection inside one request (it stops before Vercel's time limit and keeps the rest of the feed), and once a day the collection starts by itself (Vercel Cron, `/api/cron/scan` with a secret). A full collection without a time limit runs in `Dockerfile.web` and locally. A specialist uploads ads as Excel (.xlsx), CSV, JSON or JSONL. The JavaScript port of the check core ([`web/static_api.js`](web/static_api.js)) is compared with Python by `node tools/parity_static.js`: 91 text checks, 91 art. 23 checks and 33 chat answers, 0 mismatches.
+**Live version:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, see the diagram above). The radar works here too: “Scan” runs a short collection inside one request (it stops before Vercel's time limit and keeps the rest of the feed), and once a day the collection starts by itself (Vercel Cron, `/api/cron/scan` with a secret). A full collection without a time limit runs in `Dockerfile.web` and locally. A specialist uploads ads as Excel (.xlsx), CSV, JSON or JSONL. The JavaScript port of the check core ([`web/static_api.js`](web/static_api.js)) is compared with Python by `node tools/parity_static.js`: 91 text checks and 91 art. 23 checks, 0 mismatches; of 33 chat answers 29 match word for word and 4 differ in wording (the static mode is a fallback, the live version runs Python).
 
 **Full version on your own server** (with scanning): [`Dockerfile.web`](Dockerfile.web) for any Docker host. Secrets are set in the host settings, not in the repository.
 
@@ -392,7 +394,7 @@ web/         index.html (residents) · specialist.html (cabinet) · assets/ · s
 api/         index.py (Vercel entry point)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       134 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
+tests/       135 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 

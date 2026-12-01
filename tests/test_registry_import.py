@@ -75,3 +75,13 @@ def test_a_new_status_for_a_known_complex_becomes_a_new_version(registry):
     assert result["applied"] and result["versioned"] == 1
     rows = [r for r in registry.read_text(encoding="utf-8").splitlines() if r.startswith("AKT-CENTRIUM")]
     assert len(rows) == 2 and "Alan Development" in rows[-1]   # the developer is carried over, history is kept
+
+
+def test_an_ad_is_judged_by_the_registry_version_valid_on_its_date():
+    from adal.pipeline import check
+    from adal.match import load_registry
+    registry = load_registry()
+    before = check("ЖК Adal Town: продаётся квартира.", published_at="2026-11-29", registry=registry)
+    after = check("ЖК Adal Town: продаётся квартира.", published_at="2026-12-01", registry=registry)
+    basis = lambda p: {e["field"]: e["value"] for e in p["evidence"] if e["type"] == "registry"}.get("basis_status")  # noqa: E731
+    assert basis(before) == "unknown" and basis(after) == "permit"
