@@ -141,6 +141,7 @@ def _pin_ok(candidate: str) -> bool:
 
 
 SIGNALS_PER_HOUR = 30
+DUPLICATE_WINDOW_S = 24 * 3600        # the same ad again within a day is not taken
 _signal_times: list[float] = []
 SIGNAL_SOURCE = {"telegram": "🚩 Сигнал жителя · Telegram", "site": "🚩 Сигнал жителя · сайт"}
 
@@ -154,8 +155,19 @@ def add_signal(text: str, channel: str) -> "bool | str":
     if len(text) < 10 or len(_signal_times) >= SIGNALS_PER_HOUR:
         return False
     key = "s-" + hashlib.sha256(text.encode()).hexdigest()[:12]
-    if any(i.get("id") == "u:" + key for i in UPLOADS):
-        return "duplicate"                           # this ad was already reported: no copy, no second notice (no IP or name needed)
+    existing = next((i for i in UPLOADS if i.get("id") == "u:" + key), None)
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if existing is not None:
+        reported = datetime.fromisoformat(str(existing.get("fetched_at") or stamp))
+        if (datetime.now(timezone.utc) - reported).total_seconds() < DUPLICATE_WINDOW_S:
+            return "duplicate"                       # the same ad within a day: no copy, no second notice (no IP or name needed)
+        _signal_times.append(now)                    # a day later it is news again: the record moves up and the specialist is told
+        updated = {**existing, "fetched_at": stamp, "priority": "high"}
+        UPLOADS[:] = [updated] + [i for i in UPLOADS if i is not existing]
+        save_uploads()
+        audit.log("signal", {"channel": channel, "risk": updated["prediction"]["risk"], "again": True, "record": updated["id"]}, actor="resident")
+        _notify_signal(updated, channel)
+        return True
     _signal_times.append(now)
     items, _ = parse_jsonl(json.dumps({"listing_id": key, "text": text}, ensure_ascii=False), REGISTRY,
                            now=datetime.now(timezone.utc).isoformat(timespec="seconds"))

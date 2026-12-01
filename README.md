@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-228%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-229%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A01-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 [![TELEGRAM BOT](https://img.shields.io/badge/TELEGRAM%20BOT-%40abaspanabot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/abaspanabot)[![OCR](https://img.shields.io/badge/OCR-SCREENSHOTS-ff9a2e?style=for-the-badge)](#-сделано-сверх-тз)[![VOICE](https://img.shields.io/badge/VOICE-KK%20%C2%B7%20RU-ff9a2e?style=for-the-badge)](#-сделано-сверх-тз)[![PRIVACY](https://img.shields.io/badge/PRIVACY-LAW%2094--V-17805a?style=for-the-badge)](#-персональные-данные)
 
@@ -66,14 +66,14 @@ _Проверка объявления по реестру разрешений 
 | 🎯 Сопоставление ЖК, система против базового варианта | **0,964** против 0,036 |
 | 🚦 FPR(red), система против базового варианта | **0,000** против 0,136 |
 | 📢 Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| 🧪 Код / тесты / зависимости | 4 900 строк кода (`adal/`) / **228** тест / **0** (только stdlib) |
+| 🧪 Код / тесты / зависимости | 4 900 строк кода (`adal/`) / **229** тест / **0** (только stdlib) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Все 9 признаков и 5 уровней риска по лестнице ТЗ: [`adal/risk.py`](adal/risk.py), приложение А в [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); реестр с датами действия; вывод по [`schemas/prediction.schema.json`](schemas/prediction.schema.json), проверка `make validate`; [данные и разметка](#-данные-и-разметка) задокументированы; [страница покупателя](https://adal-baspana-zerolatency.netlify.app) на RU/KK и [кабинет специалиста](https://adal-baspana-zerolatency.netlify.app/specialist) с таблицей, Excel и JSON |
-| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений меньше чем за секунду), 228 тестов, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
+| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений меньше чем за секунду), 229 тестов, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
 | Использование ИИ | 20 | [Alem Plus](#-использование-alem-plus): AlemLLM (ассистент), Embedder (поиск по смыслу), KazLLM (второй читатель, разбор официальных сообщений); каждый ответ проверяет код (цитаты, ссылки, числа); риск назначают правила; [замер слабых мест модели](#-метрики-на-валидации) |
 | Применимость и масштаб | 15 | Автоматизирует ручной мониторинг соцсетей; реестр с историей и [регламентом пополнения](#-реестр-и-его-актуализация); официальное сообщение → черновики реестра; акт выявления с отметкой времени в Solana; журнал действий; для новой области нужен только её реестр |
 | Презентация | 15 | [Живая версия](https://adal-baspana-zerolatency.netlify.app) на RU/KK, [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), видео-демо, README на трёх языках, [SUBMISSION](SUBMISSION.md) |
@@ -334,7 +334,7 @@ sequenceDiagram
 | Согласие и минимизация | у жителей нет регистрации, cookies и аналитики; под формой и в боте (`/privacy`) прямо сказано: не присылайте документы, ИИН и данные карт |
 | Передача третьим лицам | скриншот и голос передаются только на время распознавания в Alem Plus (казахстанская платформа) и не сохраняются; Telegram-бот не хранит сообщения |
 | Журнал действий | только коды действий и счётчики, без текстов, телефонов и IP-адресов ([`adal/audit.py`](adal/audit.py)) |
-| Сигналы жителей и подписка специалиста | сигнал анонимный: в кабинет уходит только обезличенный текст объявления, без имени, чата и телефона; черновик для кнопки 🚩 хранится сутки. Повторы отсекаются по отпечатку обезличенного текста объявления, а не по человеку: IP и другие данные отправителя не собираются, одно объявление — один сигнал. Подписка специалиста — только номер рабочего чата, подключённого кодом; `/stop` удаляет его |
+| Сигналы жителей и подписка специалиста | сигнал анонимный: в кабинет уходит только обезличенный текст объявления, без имени, чата и телефона; черновик для кнопки 🚩 хранится сутки. Повторы отсекаются по отпечатку обезличенного текста объявления, а не по человеку: IP и другие данные отправителя не собираются, одно объявление — один сигнал в сутки. Подписка специалиста — только номер рабочего чата, подключённого кодом; `/stop` удаляет его |
 | Данные в репозитории | обезличены: `<phone>`, `<handle>` вместо телефонов и аккаунтов частных лиц; проверено поиском по всем файлам |
 
 Что вне нашего контроля, честно: Netlify и Vercel сами пишут IP-адреса в свои технические логи. Для внедрения в госоргане сервис переносится на хостинг в РК (например, QazCloud) одной командой `Dockerfile.web`. Проверки: [`tests/test_privacy.py`](tests/test_privacy.py).
@@ -372,7 +372,7 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # команда из ТЗ (5.2)
-python3 -m pytest -q           # 228 passed
+python3 -m pytest -q           # 229 passed
 python3 -m adal.evaluate       # метрики по формулам ТЗ
 python3 tools/check_links.py   # проверка ссылок README
 make predict                   # то же в чистом Docker без сети; свои файлы: make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv
@@ -398,7 +398,7 @@ web/         index.html (граждане) · specialist.html (кабинет) �
 api/         index.py (точка входа Vercel)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       228 тестов: приложение А ТЗ, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
+tests/       229 тестов: приложение А ТЗ, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
