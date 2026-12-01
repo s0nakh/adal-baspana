@@ -161,7 +161,8 @@ STAGE_WORDS = {"строится": "building", "строящийся": "building
 BASIS_WORDS = {"разрешение": "permit", "есть разрешение": "permit", "разрешение акимата": "permit", "гарантия": "guarantee",
                "гарантия кжк": "guarantee", "есть гарантия": "guarantee", "нет разрешения": "confirmed_absent", "без разрешения": "confirmed_absent",
                "отсутствует": "confirmed_absent", "рұқсат жоқ": "confirmed_absent", "неизвестно": "unknown", "": "unknown"}
-RU_DATE = re.compile(r"^(\d{1,2})[./](\d{1,2})[./](\d{4})$")
+RU_DATE = re.compile(r"^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$")
+ISO_LIKE = re.compile(r"^(\d{4})[./](\d{1,2})[./](\d{1,2})$")
 BACKUP_PATH = REGISTRY_PATH.with_name("registry_backup.csv")
 MAX_IMPORT_ROWS = 2000
 
@@ -169,6 +170,9 @@ MAX_IMPORT_ROWS = 2000
 def _iso(value) -> str:
     from adal.tables import excel_date
     text = excel_date(value or "")
+    iso = ISO_LIKE.match(text)
+    if iso:
+        return f"{iso.group(1)}-{int(iso.group(2)):02d}-{int(iso.group(3)):02d}"
     match = RU_DATE.match(text)
     return f"{match.group(3)}-{int(match.group(2)):02d}-{int(match.group(1)):02d}" if match else text[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", text) else text
 

@@ -18,6 +18,7 @@ MAX_XLSX_BYTES = 2_000_000
 MAX_SHEET_XML = 40_000_000            # an unpacked sheet larger than this is refused (zip bomb guard)
 EXCEL_EPOCH = date(1899, 12, 30)
 CELL_REF = re.compile(r"([A-Z]+)(\d+)")
+HEADER_SEARCH_ROWS = 6
 
 Row = tuple[int, "dict | Exception"]
 
@@ -73,13 +74,20 @@ def _xlsx_rows(raw: bytes) -> list[Row]:
         if cells:
             width = max(cells) + 1
             table.append((int(row.get("r") or len(table) + 1), [cells.get(i, "").strip() for i in range(width)]))
-    if not table:
+    return _records(table)
+
+
+def _records(table: list[tuple[int, list[str]]]) -> list[Row]:
+    """Records keyed by the header row. A title line above the table ("Объявления за ноябрь") or empty lines are skipped:
+    the header is the first of the first rows with at least two filled cells."""
+    filled = [(n, cells) for n, cells in table if any(c.strip() for c in cells)]
+    head = next((i for i, (_, cells) in enumerate(filled[:HEADER_SEARCH_ROWS]) if sum(1 for c in cells if c.strip()) >= 2), 0)
+    if not filled:
         return []
-    header_line, header = table[0]
-    keys = [h.strip() for h in header]
+    keys = [h.strip() for h in filled[head][1]]
     out: list[Row] = []
-    for number, values in table[1:]:
-        record = {keys[i]: values[i] for i in range(min(len(keys), len(values))) if keys[i]}
+    for number, values in filled[head + 1:]:
+        record = {keys[i]: values[i].strip() for i in range(min(len(keys), len(values))) if keys[i]}
         if any(v for v in record.values()):
             out.append((number, record))
     return out
@@ -125,13 +133,16 @@ def _text_rows(text: str) -> list[Row]:
                 except ValueError as error:
                     out.append((number, error))
         return out
+    text = text.replace("\x00", "")
     try:
         dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t")
     except csv.Error:
         dialect = csv.excel
-    reader = csv.DictReader(io.StringIO(text), dialect=dialect)
-    return [(number, {str(k).strip(): (v or "").strip() for k, v in row.items() if k is not None})
-            for number, row in enumerate(reader, start=2) if any((v or "").strip() for v in row.values() if isinstance(v, str))]
+    try:
+        table = [(n, row) for n, row in enumerate(csv.reader(io.StringIO(text), dialect=dialect), start=1)]
+    except csv.Error as error:
+        return [(1, error)]
+    return _records(table)
 
 
 def read_rows(data: "bytes | str") -> list[Row]:
@@ -139,7 +150,10 @@ def read_rows(data: "bytes | str") -> list[Row]:
     if isinstance(data, bytes):
         if data[:2] == b"PK":
             return _xlsx_rows(data)
-        data = data.decode("utf-8-sig", errors="replace")
+        try:
+            data = data.decode("utf-8-sig")
+        except UnicodeDecodeError:          # CSV saved by Excel on Windows in Russian locale
+            data = data.decode("cp1251", errors="replace")
     return _text_rows(data)
 
 

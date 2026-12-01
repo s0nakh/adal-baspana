@@ -14,4 +14,4 @@ def test_csv_saved_from_excel_with_russian_headers_is_read():
 
 def test_jsonl_with_a_byte_order_mark_and_other_field_names_is_read():
     items, errors = parse_jsonl('\ufeff{"id": "X1", "post_text": "ЖК Centrium рассрочка 0%"}\n{broken\n', REGISTRY, now=NOW)
-    assert [i["id"] for i in items] == ["u:X1"] and errors == ["line 2: JSONDecodeError"]
+    assert [i["id"] for i in items] == ["u:X1"] and len(errors) == 1 and errors[0].startswith("строка 2")

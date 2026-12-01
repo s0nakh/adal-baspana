@@ -47,3 +47,70 @@ def test_a_question_in_kazakh_is_answered_in_kazakh():
 def test_privacy_command_says_nothing_is_stored():
     _, reply, kind = telegram_bot.answer(update("/privacy"), REGISTRY, {}, "token")
     assert kind == "privacy" and "не храню" in reply
+
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture()
+def bot(tmp_path, monkeypatch):
+    monkeypatch.setattr(telegram_bot, "DRAFTS_PATH", tmp_path / "drafts.json")
+    monkeypatch.setattr(telegram_bot, "CHATS_PATH", tmp_path / "chats.json")
+    sent = []
+    monkeypatch.setattr(telegram_bot, "_call", lambda method, payload, token, raw=False: sent.append((method, payload)) or {"ok": True})
+    return sent
+
+
+def test_a_risky_verdict_offers_the_report_button_and_the_report_is_anonymous(bot):
+    reports = []
+    telegram_bot.handle(update(AD + " Звоните +7 701 123 45 67"), REGISTRY, {}, "t", on_signal=lambda text, channel: reports.append(text) or True)
+    keyboard = bot[-1][1]["reply_markup"]["inline_keyboard"][0][0]
+    assert keyboard["callback_data"].startswith("report:") and len(keyboard["callback_data"]) <= 64
+    kind = telegram_bot.handle({"callback_query": {"id": "1", "data": keyboard["callback_data"], "message": {"chat": {"id": 7}}}},
+                               REGISTRY, {}, "t", on_signal=lambda text, channel: reports.append(text) or True)
+    assert kind == "signal" and "701" not in reports[0] and "<phone>" in reports[0]
+    again = telegram_bot.handle({"callback_query": {"id": "2", "data": keyboard["callback_data"], "message": {"chat": {"id": 7}}}},
+                                REGISTRY, {}, "t", on_signal=lambda text, channel: True)
+    assert again == "signal_gone"                       # pressing twice does not send twice
+
+
+def test_a_safe_question_has_no_report_button(bot):
+    telegram_bot.handle(update("/start"), REGISTRY, {}, "t")
+    telegram_bot.handle(update("как проверить застройщика?"), REGISTRY, {}, "t")
+    assert all("report:" not in str(payload.get("reply_markup")) for _, payload in bot)
+
+
+def test_specialist_subscribes_only_with_the_right_code(bot):
+    ok = lambda code: code == "4321"  # noqa: E731
+    assert telegram_bot.reply_for(update("/specialist 0000"), REGISTRY, {}, "t", pin_ok=ok).kind == "specialist_bad"
+    assert telegram_bot.reply_for(update("/specialist"), REGISTRY, {}, "t", pin_ok=ok).kind == "specialist_bad"
+    assert telegram_bot.reply_for(update("/specialist 4321"), REGISTRY, {}, "t", pin_ok=ok).kind == "specialist_on"
+    assert telegram_bot.specialist_chats() == [7]
+    assert telegram_bot.notify_specialists("test", "t") == 1
+    telegram_bot.reply_for(update("/stop"), REGISTRY, {}, "t")
+    assert telegram_bot.specialist_chats() == []
+
+
+@pytest.mark.parametrize("extra", [{"voice": {"file_id": "v"}}, {"sticker": {"file_id": "s"}}, {"video": {"file_id": "x"}},
+                                   {"document": {"file_id": "d", "mime_type": "application/pdf"}}])
+def test_voice_stickers_and_other_files_get_a_hint(bot, extra):
+    message = {"chat": {"id": 7}, "from": {}, **extra}
+    assert telegram_bot.reply_for({"message": message}, REGISTRY, {}, "t").kind == "unsupported"
+
+
+def test_a_screenshot_sent_as_a_file_is_read(bot, monkeypatch):
+    monkeypatch.setattr(telegram_bot, "_photo_data_url", lambda file_id, token: "data:image/png;base64,AAAA")
+    monkeypatch.setattr(telegram_bot.ocr, "recognise", lambda data_url: AD)
+    message = {"chat": {"id": 7}, "from": {}, "document": {"file_id": "d", "mime_type": "image/jpeg"}}
+    assert telegram_bot.reply_for({"message": message}, REGISTRY, {}, "t").kind == "photo"
+
+
+@pytest.mark.parametrize("text, kind", [("/start@abaspanabot", "start"), ("/START", "start"), ("/foo", "help"), ("", "empty")])
+def test_commands_as_people_type_them(bot, text, kind):
+    assert telegram_bot.reply_for(update(text), REGISTRY, {}, "t").kind == kind
+
+
+def test_updates_without_a_chat_are_ignored(bot):
+    assert telegram_bot.handle({"update_id": 1}, REGISTRY, {}, "t") == "ignored"
+    assert telegram_bot.handle({"callback_query": {"id": "1", "data": "nonsense"}}, REGISTRY, {}, "t") == "lang"

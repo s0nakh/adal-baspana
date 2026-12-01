@@ -10,11 +10,14 @@ import hmac
 import html
 import json
 import os
+import time
 import urllib.request
+from dataclasses import dataclass
 
-from adal import ocr
+from adal import ocr, state
 from adal.chat import detect_lang, respond
 from adal.match import Complex
+from adal.privacy import mask
 
 API = "https://api.telegram.org"
 MAX_PHOTO_BYTES = 4_000_000
@@ -126,39 +129,122 @@ def render(blocks: list[dict]) -> str:
     return text[:3900] or "—"
 
 
-def answer(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa_llm=None) -> tuple[int | None, str, str]:
-    """(chat_id, reply HTML, what happened) for one Telegram update."""
+@dataclass
+class Reply:
+    chat_id: int | None
+    text: str
+    kind: str
+    keyboard: dict | None = None
+
+
+UNSUPPORTED = {"ru": "Голосовые, видео и стикеры я пока не читаю. Пришлите <b>текст</b> или <b>скриншот</b> объявления.",
+               "kk": "Дауыстық хабарламаларды, бейне мен стикерлерді әзірге оқымаймын. Хабарландырудың <b>мәтінін</b> немесе <b>скриншотын</b> жіберіңіз."}
+REPORT_BUTTON = {"ru": "🚩 Сообщить в Управление (анонимно)", "kk": "🚩 Басқармаға хабарлау (жасырын)"}
+REPORT_DONE = {"ru": "Спасибо! Сигнал анонимно передан специалисту Управления строительства. Ваше имя и номер не передаются.",
+               "kk": "Рақмет! Белгі құрылыс басқармасының маманына жасырын жіберілді. Атыңыз бен нөміріңіз берілмейді."}
+REPORT_GONE = {"ru": "Этот сигнал уже отправлен или устарел. Перешлите объявление ещё раз.",
+               "kk": "Бұл белгі жіберілген немесе ескірген. Хабарландыруды қайта жіберіңіз."}
+SPECIALIST_ON = ("✅ Этот чат подписан на уведомления Adal Baspana: новые сигналы жителей и сводка радара.\n/stop — отписаться.")
+SPECIALIST_OFF = "Уведомления отключены."
+SPECIALIST_BAD = "Неверный код специалиста."
+DRAFT_TTL_S = 24 * 3600
+DRAFTS_PATH = state.path("signal_drafts.json")
+CHATS_PATH = state.path("specialist_chats.json")
+
+
+def _load(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    except (OSError, ValueError):
+        return default
+
+
+def _save(path, data) -> None:
+    try:
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _draft(text: str) -> str:
+    """Keep the depersonalised ad for a day, so the 🚩 button can send it; only a short id goes into the button."""
+    now = time.time()
+    drafts = {k: v for k, v in _load(DRAFTS_PATH, {}).items() if now - v.get("t", 0) < DRAFT_TTL_S}
+    key = hashlib.sha256(text.encode()).hexdigest()[:16]
+    drafts[key] = {"text": mask(text)[:4000], "t": now}
+    _save(DRAFTS_PATH, drafts)
+    return key
+
+
+def take_draft(key: str) -> str | None:
+    drafts = _load(DRAFTS_PATH, {})
+    item = drafts.pop(key, None)
+    _save(DRAFTS_PATH, drafts)
+    return item["text"] if item and time.time() - item.get("t", 0) < DRAFT_TTL_S else None
+
+
+def specialist_chats() -> list[int]:
+    return [int(c) for c in _load(CHATS_PATH, [])]
+
+
+def reply_for(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa_llm=None, pin_ok=None) -> Reply:
     message = update.get("message") or update.get("edited_message") or {}
     chat_id = (message.get("chat") or {}).get("id")
     if not chat_id:
-        return None, "", "ignored"
+        return Reply(None, "", "ignored")
     text = (message.get("text") or message.get("caption") or "").strip()
-    lang = detect_lang(text, "kk" if (message.get("from") or {}).get("language_code") == "kk" else "ru") if text else \
-        ("kk" if (message.get("from") or {}).get("language_code") == "kk" else "ru")
-    if text.startswith("/start"):
-        return chat_id, START, "start"
-    if text.startswith("/help") or text.startswith("/lang"):
-        return chat_id, HOWTO[lang], "help"
-    if text.startswith("/privacy"):
-        return chat_id, PRIVACY[lang], "privacy"
+    sender_lang = "kk" if (message.get("from") or {}).get("language_code") == "kk" else "ru"
+    lang = detect_lang(text, sender_lang) if text else sender_lang
+    command = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+    if command == "/start":
+        return Reply(chat_id, START, "start", LANG_BUTTONS)
+    if command in ("/help", "/lang"):
+        return Reply(chat_id, HOWTO[lang], "help")
+    if command == "/privacy":
+        return Reply(chat_id, PRIVACY[lang], "privacy")
+    if command == "/specialist":
+        code = text.split(maxsplit=1)[1].strip() if len(text.split(maxsplit=1)) > 1 else ""
+        if pin_ok is None or not pin_ok(code):
+            return Reply(chat_id, SPECIALIST_BAD, "specialist_bad")
+        _save(CHATS_PATH, sorted(set(specialist_chats()) | {int(chat_id)}))
+        return Reply(chat_id, SPECIALIST_ON, "specialist_on")
+    if command == "/stop":
+        _save(CHATS_PATH, [c for c in specialist_chats() if c != int(chat_id)])
+        return Reply(chat_id, SPECIALIST_OFF, "specialist_off")
+    if command:
+        return Reply(chat_id, HOWTO[lang], "help")
+    image = message["photo"][-1]["file_id"] if message.get("photo") else None
+    document = message.get("document") or {}
+    if not image and str(document.get("mime_type", "")).startswith("image/"):
+        image = document.get("file_id")             # a screenshot sent "as a file"
+    if not image and not text and any(message.get(k) for k in ("voice", "audio", "video", "video_note", "sticker", "animation", "document")):
+        return Reply(chat_id, UNSUPPORTED[lang], "unsupported")
     from_photo = False
-    if message.get("photo"):
+    if image:
         try:
-            ocr_text = ocr.recognise(_photo_data_url(message["photo"][-1]["file_id"], bot_token))
+            ocr_text = ocr.recognise(_photo_data_url(image, bot_token))
             text = (text + "\n" + ocr_text).strip()
             from_photo = True
         except (ocr.OcrError, OSError, KeyError, ValueError):
-            return chat_id, PHOTO_ERROR[lang], "photo_failed"
+            return Reply(chat_id, PHOTO_ERROR[lang], "photo_failed")
     if not text:
-        return chat_id, HOWTO[lang], "empty"
+        return Reply(chat_id, HOWTO[lang], "empty")
     check = from_photo or len(text) > LONG_TEXT or text.count("\n") >= 2
     result = respond(text[:4000], lang=lang, specialist=False, registry=registry, feed=feed, qa_llm=qa_llm,
                      strict_lang=False, force_check=check)
-    reply = render(result.get("blocks", []))
+    blocks = result.get("blocks", [])
+    reply = render(blocks)
     if from_photo:
         reply = ("📷 <i>Текст распознан с картинки (Deepseek OCR).</i>" if lang == "ru" else "📷 <i>Мәтін суреттен танылды (Deepseek OCR).</i>") + "\n\n" + reply
-    return chat_id, reply + "\n\n<i>" + NOTE[lang] + "</i>", \
-        "photo" if from_photo else ("check" if check else "question")
+    risky = check and any(b.get("type") == "verdict" and b.get("risk") in ("red", "yellow") for b in blocks)
+    keyboard = {"inline_keyboard": [[{"text": REPORT_BUTTON[lang], "callback_data": "report:" + _draft(text)}]]} if risky else None
+    return Reply(chat_id, reply + "\n\n<i>" + NOTE[lang] + "</i>", "photo" if from_photo else ("check" if check else "question"), keyboard)
+
+
+def answer(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa_llm=None) -> tuple[int | None, str, str]:
+    """(chat_id, reply HTML, what happened) for one Telegram update."""
+    r = reply_for(update, registry, feed, bot_token, qa_llm)
+    return r.chat_id, r.text, r.kind
 
 
 def send(chat_id: int, text: str, bot_token: str, keyboard: dict | None = None) -> None:
@@ -168,17 +254,36 @@ def send(chat_id: int, text: str, bot_token: str, keyboard: dict | None = None) 
     _call("sendMessage", payload, bot_token)
 
 
-def handle(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa_llm=None) -> str:
-    """Answer one update (a message or a language button) and return what happened, for the audit counter."""
+def notify_specialists(text: str, bot_token: str) -> int:
+    """Send a short notice to every chat subscribed with /specialist; returns how many were reached."""
+    sent = 0
+    for chat in specialist_chats():
+        try:
+            send(chat, text, bot_token)
+            sent += 1
+        except OSError:
+            continue
+    return sent
+
+
+def handle(update: dict, registry: list[Complex], feed: dict, bot_token: str, qa_llm=None, pin_ok=None, on_signal=None) -> str:
+    """Answer one update (a message, a language button or the 🚩 button) and return what happened, for the audit counter."""
     callback = update.get("callback_query")
     if callback:
-        lang = "kk" if callback.get("data") == "lang:kk" else "ru"
-        _call("answerCallbackQuery", {"callback_query_id": callback["id"]}, bot_token)
+        data = str(callback.get("data") or "")
         chat_id = ((callback.get("message") or {}).get("chat") or {}).get("id")
-        if chat_id:
+        lang = "kk" if (callback.get("from") or {}).get("language_code") == "kk" or data == "lang:kk" else "ru"
+        _call("answerCallbackQuery", {"callback_query_id": callback.get("id", "")}, bot_token)
+        if data.startswith("report:"):
+            text = take_draft(data.split(":", 1)[1])
+            ok = bool(text) and on_signal is not None and on_signal(text, "telegram")
+            if chat_id:
+                send(chat_id, REPORT_DONE[lang] if ok else REPORT_GONE[lang], bot_token)
+            return "signal" if ok else "signal_gone"
+        if chat_id and data.startswith("lang:"):
             send(chat_id, HOWTO[lang], bot_token)
         return "lang"
-    chat_id, reply, kind = answer(update, registry, feed, bot_token, qa_llm)
-    if chat_id:
-        send(chat_id, reply, bot_token, LANG_BUTTONS if kind == "start" else None)
-    return kind
+    r = reply_for(update, registry, feed, bot_token, qa_llm, pin_ok)
+    if r.chat_id:
+        send(r.chat_id, r.text, bot_token, r.keyboard)
+    return r.kind

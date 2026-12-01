@@ -2,6 +2,8 @@
 
 Public: site, registry, visitor chat. Specialist only (X-Token from the access code): feed, scan, exports, briefing.
 """
+import hashlib
+import html
 import hmac
 import json
 import os
@@ -31,6 +33,7 @@ from adal.upload import parse_jsonl
 from adal import ocr, stt
 from adal.guide import guide
 from adal import telegram_bot
+from adal.privacy import mask
 from adal.registry_edit import EditError, import_registry, notice_drafts, restore_backup, save as save_registry
 from adal.reports import briefing, briefing_html, briefing_markdown, export_json, problem_complexes, workbook
 from adal.xlsx import build_xlsx
@@ -40,7 +43,8 @@ INDEX = ROOT / "web" / "index.html"
 SPECIALIST_PAGE = ROOT / "web" / "specialist.html"
 ASSETS = ROOT / "web" / "assets"
 ASSET_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
-MAX_BODY = 20_000
+MAX_BODY = 200_000
+MAX_TEXT = 20_000           # a pasted advertisement is never longer; the rest is cut, not refused
 REGISTRY = load_registry()
 SCAN = Scan()
 SESSION_IDLE_S = 30 * 60
@@ -101,6 +105,14 @@ def _fresh_uploads(items: list[dict]) -> list[dict]:
     return [item for item in items if str(item.get("fetched_at") or "") >= cutoff]
 
 
+def _real_date(day: str) -> bool:
+    try:
+        datetime.strptime(day, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
+
+
 def save_uploads() -> None:
     UPLOADS[:] = _fresh_uploads(UPLOADS)
     try:
@@ -126,6 +138,42 @@ def _pin_ok(candidate: str) -> bool:
         return False
     _attempts.append(now)
     return hmac.compare_digest(candidate.encode(), PIN.encode())
+
+
+SIGNALS_PER_HOUR = 30
+_signal_times: list[float] = []
+SIGNAL_SOURCE = {"telegram": "🚩 Сигнал жителя · Telegram", "site": "🚩 Сигнал жителя · сайт"}
+
+
+def add_signal(text: str, channel: str) -> bool:
+    """A resident's anonymous report: the depersonalised ad goes to the specialist's feed (no name, chat or phone)."""
+    now = time.time()
+    _signal_times[:] = [t for t in _signal_times if now - t < 3600]
+    text = mask(str(text or "").strip())[:MAX_TEXT]
+    if len(text) < 10 or len(_signal_times) >= SIGNALS_PER_HOUR:
+        return False
+    key = "s-" + hashlib.sha256(text.encode()).hexdigest()[:12]
+    if any(i.get("id") == "u:" + key for i in UPLOADS):
+        return True                                  # the same ad reported twice is one signal
+    items, _ = parse_jsonl(json.dumps({"listing_id": key, "text": text}, ensure_ascii=False), REGISTRY,
+                           now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    if not items:
+        return False
+    item = {**items[0], "kind": "signal", "source": SIGNAL_SOURCE.get(channel, SIGNAL_SOURCE["site"]),
+            "priority": "high" if items[0]["prediction"]["risk"] == "red" else "medium"}
+    _signal_times.append(now)
+    UPLOADS.insert(0, item)
+    save_uploads()
+    audit.log("signal", {"channel": channel, "risk": item["prediction"]["risk"]})
+    bot_token = telegram_bot.token()
+    if bot_token:
+        risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(item["prediction"]["risk"], "⚪ проверить")
+        try:
+            telegram_bot.notify_specialists(f"🚩 Новый сигнал жителя ({'Telegram' if channel == 'telegram' else 'сайт'}): {html.escape(item['title'])} · {risk}\n"
+                                            f"Кабинет: {telegram_bot.SITE}/specialist", bot_token)
+        except OSError:
+            pass
+    return True
 
 
 def _with_photos(items: list[dict]) -> list[dict]:
@@ -256,12 +304,19 @@ class Handler(BaseHTTPRequestHandler):
         self._around(self._post)
 
     def _around(self, handler) -> None:
-        """Fresh state before the request, durable state after it (no-op without a store)."""
+        """Fresh state before the request, durable state after it (no-op without a store). Any unexpected error becomes a
+        clear JSON answer instead of a dropped connection."""
         if hfsync.stale():
             hfsync.pull()
             reload_state()
         try:
             handler()
+        except Exception as error:  # noqa: BLE001  the last line of defence: log the type, answer politely
+            print("request failed:", self.path.split("?", 1)[0], type(error).__name__)
+            try:
+                self._json({"error": "Не получилось обработать запрос. Проверьте данные и попробуйте ещё раз."}, 500)
+            except OSError:
+                pass
         finally:
             hfsync.push_changed()
 
@@ -278,10 +333,15 @@ class Handler(BaseHTTPRequestHandler):
                 return
             SCAN.run(max_complexes=SERVERLESS_COMPLEXES, pages=SERVERLESS_PAGES, deadline=time.time() + SERVERLESS_SCAN_S)
             audit.log("scan", {"started": True, "cron": True})
+            bot_token = telegram_bot.token()
+            high = [i for i in load_feed().get("items", []) + UPLOADS if i.get("priority") == "high"]
+            if bot_token and high:
+                telegram_bot.notify_specialists(f"📡 Радар Adal Baspana: записей с высоким приоритетом — {len(high)}.\n"
+                                                f"Кабинет: {telegram_bot.SITE}/specialist", bot_token)
             self._json({"ok": True, "items": len(load_feed().get("items", []))})
             return
         if path in LOCKED_GET and not self._specialist():
-            self._json({"error": "specialist access only"}, 401)
+            self._json({"error": "Только для специалиста: войдите по коду"}, 401)
         elif path in ("/", "/index.html"):
             self._send(200, INDEX.read_bytes(), "text/html; charset=utf-8")
         elif path in ("/specialist", "/specialist.html"):
@@ -292,7 +352,7 @@ class Handler(BaseHTTPRequestHandler):
             if re.fullmatch(r"[\w.-]+", name) and target.suffix in ASSET_TYPES and target.is_file():
                 self._send(200, target.read_bytes(), ASSET_TYPES[target.suffix])
             else:
-                self._json({"error": "not found"}, 404)
+                self._json({"error": "Не найдено"}, 404)
         elif path == "/api/guide":
             self._json(guide(lang))
         elif path == "/api/registry":
@@ -340,18 +400,18 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._send(200, briefing_html(report).encode("utf-8"), "text/html; charset=utf-8")
         else:
-            self._json({"error": "not found"}, 404)
+            self._json({"error": "Не найдено"}, 404)
 
     def _body(self) -> dict | None:
         length = int(self.headers.get("Content-Length", "0"))
         if length <= 0 or length > MAX_BODY:
-            self._json({"error": "body must be 1..20000 bytes"}, 400)
+            self._json({"error": "Пустой или слишком большой запрос (до 200 КБ)"}, 400)
             return None
         try:
             data = json.loads(self.rfile.read(length).decode("utf-8"))
             return data if isinstance(data, dict) else {}
         except (ValueError, UnicodeDecodeError):
-            self._json({"error": "invalid json"}, 400)
+            self._json({"error": "Запрос не читается: ожидался JSON"}, 400)
             return None
 
     def _start_scan(self) -> bool:
@@ -371,7 +431,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             update = json.loads(self.rfile.read(min(length, 1_000_000)).decode("utf-8")) if length > 0 else {}
             kind = telegram_bot.handle(update, REGISTRY, load_feed(), bot_token,
-                                       qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None)
+                                       qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None,
+                                       pin_ok=lambda code: _pin_ok(code.strip()), on_signal=add_signal)
             if kind != "ignored":
                 audit.log("telegram", {"kind": kind})
         except (ValueError, OSError, KeyError) as error:
@@ -390,7 +451,7 @@ class Handler(BaseHTTPRequestHandler):
                     self._json({"token": new_session(), "idle_minutes": SESSION_IDLE_S // 60})
                 else:
                     audit.log("login_fail", actor="unknown")
-                    self._json({"error": "wrong code or too many attempts"}, 401)
+                    self._json({"error": "Неверный код или слишком много попыток — подождите минуту"}, 401)
         elif self.path == "/api/ocr":
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 6_000_000:
@@ -402,7 +463,7 @@ class Handler(BaseHTTPRequestHandler):
             except ocr.OcrError as error:
                 self._json({"error": str(error)}, 400)
             except ValueError:
-                self._json({"error": "invalid json"}, 400)
+                self._json({"error": "Запрос не читается: ожидался JSON"}, 400)
         elif self.path == "/api/stt":
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 4_000_000:
@@ -414,14 +475,14 @@ class Handler(BaseHTTPRequestHandler):
             except stt.SttError as error:
                 self._json({"error": str(error)}, 400)
             except ValueError:
-                self._json({"error": "invalid json"}, 400)
+                self._json({"error": "Запрос не читается: ожидался JSON"}, 400)
         elif self.path == "/api/logout":
             if end_session(self.headers.get("X-Token", "")):
                 audit.log("logout")
             self._json({"ok": True})
         elif self.path == "/api/scan":
             if not self._specialist():
-                self._json({"error": "specialist access only"}, 401)
+                self._json({"error": "Только для специалиста: войдите по коду"}, 401)
             elif SERVERLESS:   # no background threads here: a short scan inside the request, bounded by the time limit
                 SCAN.run(max_complexes=SERVERLESS_COMPLEXES, pages=SERVERLESS_PAGES, deadline=time.time() + SERVERLESS_SCAN_S)
                 audit.log("scan", {"started": True, "serverless": True})
@@ -432,11 +493,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"started": started})
         elif self.path.split("?", 1)[0] == "/api/upload":
             if not self._specialist():
-                self._json({"error": "specialist access only"}, 401)
+                self._json({"error": "Только для специалиста: войдите по коду"}, 401)
                 return
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_UPLOAD:
-                self._json({"error": "file must be 1..2000000 bytes"}, 400)
+                self._json({"error": "Файл пустой или больше 2 МБ"}, 400)
                 return
             from datetime import datetime, timezone
             items, errors = parse_jsonl(self.rfile.read(length), REGISTRY,
@@ -454,7 +515,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             message = str(body.get("message", "")).strip()
             if not message:
-                self._json({"error": "message is empty"}, 400)
+                self._json({"error": "Напишите вопрос"}, 400)
                 return
             config = LlmConfig.from_env() if os.environ.get("ADAL_CHAT_LLM") == "1" else None
             specialist = self._specialist()
@@ -470,7 +531,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(answer)
         elif self.path == "/api/anchor":
             if not self._specialist():
-                self._json({"error": "specialist access only"}, 401)
+                self._json({"error": "Только для специалиста: войдите по коду"}, 401)
                 return
             body = self._body() or {}
             cluster = "mainnet" if body.get("cluster") == "mainnet" else "devnet"
@@ -483,7 +544,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": f"{type(error).__name__}: {error}"}, 502)
         elif self.path.split("?", 1)[0] in ("/api/registry/import", "/api/registry/restore"):
             if not self._specialist():
-                self._json({"error": "specialist access only"}, 401)
+                self._json({"error": "Только для специалиста: войдите по коду"}, 401)
                 return
             if self.path.startswith("/api/registry/restore"):
                 restored = restore_backup()
@@ -493,7 +554,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_UPLOAD:
-                self._json({"error": "file must be 1..2000000 bytes"}, 400)
+                self._json({"error": "Файл пустой или больше 2 МБ"}, 400)
                 return
             query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             mode = query.get("mode", ["merge"])[0]
@@ -509,7 +570,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(result)
         elif self.path in ("/api/registry/save", "/api/notice"):
             if not self._specialist():
-                self._json({"error": "specialist access only"}, 401)
+                self._json({"error": "Только для специалиста: войдите по коду"}, 401)
                 return
             body = self._body()
             if body is None:
@@ -534,14 +595,25 @@ class Handler(BaseHTTPRequestHandler):
                 digest = fingerprint(str(body.get("text", "")))
                 hit = next((i for i in load_feed().get("items", []) if fingerprint(i.get("text", "")) == digest), None)
                 self._json({"sha256": digest, "recorded": bool(hit), "captured_at": hit.get("fetched_at") if hit else None, "url": hit.get("url") if hit else None})
+        elif self.path == "/api/signal":
+            body = self._body()
+            if body is not None:
+                raw = body.get("text")
+                ok = add_signal(raw if isinstance(raw, str) else "", "site")
+                self._json({"ok": ok} if ok else {"error": "Сигнал не принят: вставьте текст объявления или попробуйте позже"}, 200 if ok else 400)
         elif self.path == "/api/check":
             body = self._body()
             if body is not None:
-                text = str(body.get("text", "")).strip()
-                self._json(public_prediction(check(text, listing_id="web", published_at=body.get("date") or None, registry=REGISTRY))
-                           if text else {"error": "text is empty"})
+                raw = body.get("text")
+                text = (raw if isinstance(raw, str) else "").strip()[:MAX_TEXT]
+                day = str(body.get("date") or "")
+                day = day if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) and _real_date(day) else None   # a wrong date means "today"
+                if text:
+                    self._json(public_prediction(check(text, listing_id="web", published_at=day, registry=REGISTRY)))
+                else:
+                    self._json({"error": "Вставьте текст объявления"}, 400)
         else:
-            self._json({"error": "not found"}, 404)
+            self._json({"error": "Не найдено"}, 404)
 
     def log_message(self, fmt: str, *args) -> None:  # keep request bodies, codes and keys out of logs
         return

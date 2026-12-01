@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "vercel"
 PROJECT = "adal-baspana"
 API = "https://api.vercel.com"
-LOCAL_ONLY = {"audit.jsonl", "unknown_queue.json", "uploads.json"}
+LOCAL_ONLY = {"audit.jsonl", "unknown_queue.json", "uploads.json", "signal_drafts.json", "specialist_chats.json"}
 
 
 def env() -> dict:

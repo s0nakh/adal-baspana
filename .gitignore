@@ -16,3 +16,7 @@ data/uploads.json
 
 # output of make predict
 predictions_val.jsonl
+
+# local runtime state of the bot
+data/signal_drafts.json
+data/specialist_chats.json

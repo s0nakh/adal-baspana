@@ -33,14 +33,14 @@ def parse_jsonl(text: "str | bytes", registry: list[Complex], *, now: str) -> tu
     items, errors = [], []
     for number, row in read_rows(text):
         if len(items) >= MAX_LINES:
-            errors.append(f"line {number}: limit {MAX_LINES} reached")
+            errors.append(f"строка {number}: больше {MAX_LINES} записей за раз не загружается")
             break
         if isinstance(row, Exception):
-            errors.append(f"line {number}: {type(row).__name__}")
+            errors.append(f"строка {number}: не читается — сохраните файл как Excel (.xlsx) или CSV")
             continue
         body = mask(str(pick(row, TEXT_KEYS) or "").strip())   # phones, e-mails, IIN, cards never reach the store
         if not body:
-            errors.append(f"line {number}: no text column ({', '.join(TEXT_KEYS[:3])})")
+            errors.append(f"строка {number}: нет колонки с текстом объявления — назовите её «Текст объявления» или text")
             continue
         row = {"listing_id": pick(row, ID_KEYS), "published_at": excel_date(pick(row, DATE_KEYS)) if pick(row, DATE_KEYS) else None, "url": pick(row, URL_KEYS)}
         lid = str(row.get("listing_id") or f"upload-{number}")
