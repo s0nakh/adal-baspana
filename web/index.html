@@ -152,6 +152,9 @@ h1 em { font-style: normal; color: var(--acc); }
 .news { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .news li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; font-size: 14px; }
 .news.priv li { grid-template-columns: 22px 1fr; } .news.priv li b { color: var(--acc); font-weight: 600; }
+/* a jump to the privacy section is visible even when the page cannot scroll further: the two panels light up */
+.priv-flash .panel { animation: privflash 1.8s ease-out; }
+@keyframes privflash { 0%, 35% { box-shadow: 0 0 0 2px var(--acc), 0 0 28px rgba(255,154,46,.35); } 100% { box-shadow: none; } }
 .news time { font: 500 12px/1.7 var(--mono); color: var(--dim); }
 .phones { width: 100%; border-collapse: collapse; font-size: 14px; }
 .phones td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -205,7 +208,7 @@ h1 em { font-style: normal; color: var(--acc); }
       </a>
       <nav class="nav" aria-label="Разделы">
         <a href="#check" data-i="nav_check"></a><a href="#buy" data-i="nav_buy"></a><a href="#docs" data-i="nav_docs"></a>
-        <a href="#registry" data-i="nav_reg"></a><a href="#ask" data-i="nav_ask"></a><a href="#sources" data-i="nav_src"></a>
+        <a href="#registry" data-i="nav_reg"></a><a href="#ask" data-i="nav_ask"></a><a href="#sources" data-i="nav_src"></a><a href="#privacy" data-i="l7"></a>
         <a class="pro" href="specialist" data-i="nav_pro"></a>
       </nav>
       <span class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="kk">ҚАЗ</button></span>
@@ -301,7 +304,7 @@ h1 em { font-style: normal; color: var(--acc); }
   <!-- 07 privacy -->
   <div class="label" id="privacy"><span>07 — <span data-i="l7"></span></span></div>
   <div class="lead"><h2 data-i="h_priv"></h2><p data-i="p_priv"></p><a class="link ext small" id="privLaw" target="_blank" rel="noopener" data-i="priv_law"></a></div>
-  <div class="twocol">
+  <div class="twocol" id="privPanels">
     <div class="panel pad key"><p class="sub-h" style="margin-top:0" data-i="priv_no_h"></p><ul class="news priv" id="privNo"></ul></div>
     <div class="panel pad key"><p class="sub-h" style="margin-top:0" data-i="priv_how_h"></p><ul class="news priv" id="privHow"></ul></div>
   </div>
@@ -617,6 +620,11 @@ $("sideShade").addEventListener("click", closeSide);
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("side").hidden) closeSide(); });
 document.querySelectorAll('a[href="#ask"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openSide(); }));
 
+function flashPrivacy() { const box = $("privPanels"); box.classList.remove("priv-flash"); void box.offsetWidth; box.classList.add("priv-flash"); }
+document.querySelectorAll('a[href="#privacy"]').forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault(); $("privacy").scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", "#privacy"); setTimeout(flashPrivacy, 350);
+}));
+if (location.hash === "#privacy") setTimeout(flashPrivacy, 600);
 AB.skyline($("sky"), { highlight: 4 });
 applyLang();
 loadReg();
