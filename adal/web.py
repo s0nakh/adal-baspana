@@ -169,7 +169,7 @@ def add_signal(text: str, channel: str) -> bool:
     _signal_times.append(now)
     UPLOADS.insert(0, item)
     save_uploads()
-    audit.log("signal", {"channel": channel, "risk": item["prediction"]["risk"]})
+    audit.log("signal", {"channel": channel, "risk": item["prediction"]["risk"], "record": item["id"]}, actor="resident")
     bot_token = telegram_bot.token()
     if bot_token:
         risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(prediction["risk"], "⚪ проверить")
@@ -342,7 +342,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": "forbidden"}, 403)
                 return
             SCAN.run(max_complexes=SERVERLESS_COMPLEXES, pages=SERVERLESS_PAGES, deadline=time.time() + SERVERLESS_SCAN_S)
-            audit.log("scan", {"started": True, "cron": True})
+            audit.log("scan", {"started": True, "cron": True}, actor="schedule")
             bot_token = telegram_bot.token()
             high = [i for i in load_feed().get("items", []) + UPLOADS if i.get("priority") == "high"]
             if bot_token and high:
@@ -398,7 +398,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(audit.recent())
         elif path == "/api/act":
             entries = act_entries(query.get("id", [""])[0])
-            audit.log("act", {"records": len(entries), "single": bool(query.get("id", [""])[0])})
+            audit.log("act", {"records": len(entries), "single": bool(query.get("id", [""])[0]), **({"record": query["id"][0]} if query.get("id", [""])[0] else {})})
             root = act_manifest(entries)
             self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root)).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/report":
@@ -444,7 +444,7 @@ class Handler(BaseHTTPRequestHandler):
                                        qa_llm=LlmConfig.from_env() if os.environ.get("ADAL_QA_LLM", "1") != "0" else None,
                                        pin_ok=lambda code: _pin_ok(code.strip()), on_signal=add_signal)
             if kind != "ignored":
-                audit.log("telegram", {"kind": kind})
+                audit.log("telegram", {"kind": kind}, actor="bot")
         except (ValueError, OSError, KeyError) as error:
             print("telegram update failed:", type(error).__name__)   # Telegram must still get 200, or it retries the update forever
         self._json({"ok": True})

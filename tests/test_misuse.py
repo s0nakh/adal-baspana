@@ -247,3 +247,11 @@ def test_a_report_reaches_the_cabinet_once_and_without_the_phone(server):
     signals = [i for i in dash["items"] if i.get("kind") == "signal"]
     assert status == 200 and len(signals) == 1 and "765" not in signals[0]["text"] and signals[0]["priority"] == "high"
     assert signals[0]["title"].startswith("🚩 Centrium — «") and "s-" not in signals[0]["title"]   # a readable title, not an id
+
+
+
+def test_the_journal_names_the_resident_and_links_the_report(server):
+    call(server, "/api/signal", {"text": "ЖК Noya, бронь 50 000 тг, рассрочка от застройщика без банка"})
+    status, log = call(server, "/api/audit", token=login(server))
+    entry = next(e for e in reversed(log["entries"]) if e["action"] == "signal")
+    assert status == 200 and entry["actor"] == "resident" and entry["detail"]["record"].startswith("u:s-")

@@ -13,7 +13,7 @@ _Хабарландыруды рұқсаттар реестрімен және �
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-225%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-226%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A01-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 [![TELEGRAM BOT](https://img.shields.io/badge/TELEGRAM%20BOT-%40abaspanabot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/abaspanabot)[![OCR](https://img.shields.io/badge/OCR-SCREENSHOTS-ff9a2e?style=for-the-badge)](#-тз-дан-тыс-жасалғаны)[![VOICE](https://img.shields.io/badge/VOICE-KK%20%C2%B7%20RU-ff9a2e?style=for-the-badge)](#-тз-дан-тыс-жасалғаны)[![PRIVACY](https://img.shields.io/badge/PRIVACY-LAW%2094--V-17805a?style=for-the-badge)](#-дербес-деректер)
 
@@ -65,14 +65,14 @@ _Хабарландыруды рұқсаттар реестрімен және �
 | 🎯 ТК сәйкестендіру, жүйе мен кілт сөздерге негізделген базалық нұсқа | **0,964** және 0,036 |
 | 🚦 FPR(red), жүйе мен базалық нұсқа | **0,000** және 0,136 |
 | 📢 Мәтінінде рұқсат нөмірі мен күні бар құрылысшы жарияланымдары (23-бап) | **42-нің 0-і** |
-| 🧪 Код / тест / тәуелділік | 4 900 жол код (`adal/`) / **225** тест / **0** (тек stdlib) |
+| 🧪 Код / тест / тәуелділік | 4 900 жол код (`adal/`) / **226** тест / **0** (тек stdlib) |
 
 ### 🎯 Кейс өлшемдері → дәлел қайда
 
 | Өлшем | Балл | Не істелген және қайдан тексеруге болады |
 |---|---|---|
 | Тапсырманы шешу | 25 | Тапсырма сатысы бойынша 9 белгі және 5 тәуекел деңгейі: [`adal/risk.py`](adal/risk.py), [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py) ішіндегі А қосымшасы; жарамдылық күндері бар реестр; [`schemas/prediction.schema.json`](schemas/prediction.schema.json) бойынша шығыс, `make validate` тексеруі; [деректер және таңбалау](#-деректер-және-таңбалау) сипатталған; RU/KK [сатып алушы беті](https://adal-baspana-zerolatency.netlify.app) және кестесі, Excel және JSON бар [маман кабинеті](https://adal-baspana-zerolatency.netlify.app/specialist) |
-| Техникалық іске асыру | 25 | Желісіз таза Docker-де `make predict` (600 хабарландыру бір секундтан аз), 225 тест, [архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); күй қоймасы бар Vercel-дегі тікелей сервер |
+| Техникалық іске асыру | 25 | Желісіз таза Docker-де `make predict` (600 хабарландыру бір секундтан аз), 226 тест, [архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); күй қоймасы бар Vercel-дегі тікелей сервер |
 | ЖИ қолдану | 20 | [Alem Plus](#-alem-plus-қолдану): AlemLLM (көмекші), Embedder (мағыналық іздеу), KazLLM (екінші оқырман, ресми хабарламаларды талдау); әр жауапты код тексереді (дәйексөздер, сілтемелер, сандар); тәуекелді ережелер тағайындайды; [модельдің әлсіз жерлері өлшенген](#-метрикалар) |
 | Қолданылуы және ауқымы | 15 | Әлеуметтік желілерді қолмен бақылауды автоматтандырады; тарихы бар реестр және [толықтыру тәртібі](#-реестр-және-оны-жаңартып-отыру); ресми хабарлама → реестр жобалары; Solana уақыт белгісі бар анықтау актісі; әрекеттер журналы; жаңа облыс үшін тек оның реестрі керек |
 | Презентация | 15 | RU/KK [тікелей нұсқа](https://adal-baspana-zerolatency.netlify.app), [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), видео-демо, үш тілді README, [SUBMISSION](SUBMISSION.md) |
@@ -371,7 +371,7 @@ Alem Plus-тың бес сервисі қолданылады (OpenAI-үйлес
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, маман коды 123 (өз кодыңыз: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # тапсырмадағы команда (5.2)
-python3 -m pytest -q           # 225 passed
+python3 -m pytest -q           # 226 passed
 python3 -m adal.evaluate       # тапсырма формулалары бойынша метрикалар
 python3 tools/check_links.py   # README сілтемелерін тексеру
 make predict                   # дәл осы таза Docker ішінде, желісіз; өз файлдарыңыз: make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv
@@ -397,7 +397,7 @@ web/         index.html (азаматтар) · specialist.html (кабинет)
 api/         index.py (Vercel кіру нүктесі)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       225 тест: тапсырма А қосымшасы, сәйкестендіру, схемалар, чат және көмекші, реестр тарихы, сессиялар, акт, QA, 23-бап, Ed25519 (RFC 8032)
+tests/       226 тест: тапсырма А қосымшасы, сәйкестендіру, схемалар, чат және көмекші, реестр тарихы, сессиялар, акт, QA, 23-бап, Ed25519 (RFC 8032)
 tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
