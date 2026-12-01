@@ -1,6 +1,24 @@
 /* Adal Baspana · shared helpers for the public page and the specialist page. No dependencies. */
 (function () {
   const A = (window.AB = {});
+  /* a page always opens at the top: no restored scroll on reload, no jump to an old #section left in the address */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const keep = /^#item=/.test(location.hash);                     // the specialist's link from a Telegram notice
+  if (location.hash && !keep) history.replaceState(null, "", location.pathname + location.search);
+  const toTop = () => { if (!keep) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+  toTop();
+  addEventListener("DOMContentLoaded", toTop);
+  addEventListener("load", () => setTimeout(toTop, 0));
+  addEventListener("pageshow", (e) => { if (e.persisted) toTop(); });
+  /* menu links scroll to their section without writing #section into the address */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || a.getAttribute("href") === "#") return;
+    const target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   A.$ = (id) => document.getElementById(id);
   A.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   A.token = "";

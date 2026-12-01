@@ -634,7 +634,7 @@ document.querySelectorAll('a[href="#ask"]').forEach((a) => a.addEventListener("c
 
 function flashPrivacy() { const box = $("privPanels"); box.classList.remove("priv-flash"); void box.offsetWidth; box.classList.add("priv-flash"); }
 document.querySelectorAll('a[href="#privacy"]').forEach((a) => a.addEventListener("click", (e) => {
-  e.preventDefault(); $("privacy").scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", "#privacy"); setTimeout(flashPrivacy, 350);
+  e.preventDefault(); $("privacy").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(flashPrivacy, 350);
 }));
 if (location.hash === "#privacy") setTimeout(flashPrivacy, 600);
 AB.skyline($("sky"), { highlight: 4 });
