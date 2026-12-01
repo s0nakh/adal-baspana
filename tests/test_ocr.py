@@ -39,3 +39,9 @@ def test_markdown_marks_of_the_model_are_removed():
     from adal.ocr import _clean
     raw = "# ALAN DEVELOPMENT\n## Рассрочка\nбез % и переплат\n---\n**Первоначальный взнос от 30%**\n- Лоджия"
     assert _clean(raw) == "ALAN DEVELOPMENT\nРассрочка\nбез % и переплат\nПервоначальный взнос от 30%\nЛоджия"
+
+
+def test_a_word_repeated_on_silence_is_not_taken_as_a_question():
+    from adal.stt import looks_like_silence
+    assert looks_like_silence("қазақстан қазақстан қазақстан қазақстан қазақстан")
+    assert not looks_like_silence("Centrium ТК-дан пәтер алуға бола ма")

@@ -51,6 +51,13 @@ def transcribe(wav_base64: str, transport=None) -> str:
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
             raise SttError("Сервис распознавания речи не ответил, попробуйте ещё раз") from error
     text = " ".join(str((body or {}).get("text", "")).split())
-    if len(text) < 2:
+    if len(text) < 2 or looks_like_silence(text):
         raise SttError("Не расслышал вопрос, попробуйте ещё раз")
     return text[:600]
+
+
+def looks_like_silence(text: str) -> bool:
+    """On silence or noise speech models 'hear' one word over and over ("қазақстан қазақстан …"); that is not a question."""
+    words = [w.strip(".,!?«»\"'").lower() for w in text.split()]
+    words = [w for w in words if w]
+    return len(words) >= 4 and len(set(words)) / len(words) <= 0.34
