@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-108%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-109%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 **[🌐 Живая версия](https://adal-baspana-zerolatency.netlify.app)** · [**💡 Суть**](#-суть) · [**🏗 Архитектура**](#-архитектура) · [**🔌 API**](#-api) · [**🧾 Акт и Solana**](#-акт-выявления-и-отметка-времени-в-solana) · [**📊 Метрики**](#-метрики-на-валидации) · [**🗂 Реестр**](#-реестр-и-его-актуализация) · [**🚀 Запуск**](#-запуск-и-развёртывание) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -62,14 +62,14 @@ _Проверка объявления по реестру разрешений 
 | 🎯 Сопоставление ЖК, система против базового варианта | **0,964** против 0,036 |
 | 🚦 FPR(red), система против базового варианта | **0,000** против 0,136 |
 | 📢 Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| 🧪 Код / тесты / зависимости | 2 700 строк ядра / **108** тест / **0** (только stdlib) |
+| 🧪 Код / тесты / зависимости | 2 700 строк ядра / **109** тест / **0** (только stdlib) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Все 9 признаков и 5 уровней риска по лестнице ТЗ: [`adal/risk.py`](adal/risk.py), приложение А в [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); реестр с датами действия; вывод по [`schemas/prediction.schema.json`](schemas/prediction.schema.json), проверка `make validate`; [данные и разметка](#-данные-и-разметка) задокументированы; [страница покупателя](https://adal-baspana-zerolatency.netlify.app) на RU/KK и [кабинет специалиста](https://adal-baspana-zerolatency.netlify.app/specialist) с таблицей, Excel и JSON |
-| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений меньше чем за секунду), 107 теста, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
+| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений меньше чем за секунду), 109 тестов, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
 | Использование ИИ | 20 | [Alem Plus](#-использование-alem-plus): AlemLLM (ассистент), Embedder (поиск по смыслу), KazLLM (второй читатель, разбор официальных сообщений); каждый ответ проверяет код (цитаты, ссылки, числа); риск назначают правила; [замер слабых мест модели](#-метрики-на-валидации) |
 | Применимость и масштаб | 15 | Автоматизирует ручной мониторинг соцсетей; реестр с историей и [регламентом пополнения](#-реестр-и-его-актуализация); официальное сообщение → черновики реестра; акт выявления с отметкой времени в Solana; журнал действий; для новой области нужен только её реестр |
 | Презентация | 15 | [Живая версия](https://adal-baspana-zerolatency.netlify.app) на RU/KK, [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), видео-демо, README на трёх языках, [SUBMISSION](SUBMISSION.md) |
@@ -282,7 +282,7 @@ sequenceDiagram
 
 ## 🗂 Реестр и его актуализация
 
-[`data/registry.csv`](data/registry.csv): `complex_id`, `name_variants` (через `|`), `address_or_plot`, `developer`, `developer_bin`, `construction_status`, `basis_status`, `valid_from`, `valid_to`, `source_ref` (ссылки и пометки), `document_ref` (основание; маркер «КОНФЛИКТ ИСТОЧНИКОВ»). Данные собраны из открытых источников: сообщения [Управления строительства Мангистауской области](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru), [портал КЖК](https://homeportal.kz/), акимат Актау, каталоги. Находки: Ақбосаға и TaRas, где акимат и каталоги расходятся (записаны как конфликт); Park Side (застройщик ТОО «Keys Group» по [inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), разрешения нет по [сообщению акимата](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)); Terra Nova (реестр: ABK Stroy, Homsters: Aruana Qurylys, помечено «сверить»).
+[`data/registry.csv`](data/registry.csv): `complex_id`, `name_variants` (через `|`), `address_or_plot`, `developer`, `developer_bin`, `construction_status`, `basis_status`, `valid_from`, `valid_to`, `source_ref` (ссылки и пометки), `document_ref` (основание; маркер «КОНФЛИКТ ИСТОЧНИКОВ»). Данные собраны из открытых источников: сообщения [Управления строительства Мангистауской области](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru) от 02.09.2026: [№1284574](https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru) (7 ЖК) и [№1284582](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru) (6 ЖК), вместе 13, [портал КЖК](https://homeportal.kz/), акимат Актау, каталоги. Находки: Ақбосаға и TaRas, где акимат и каталоги расходятся (записаны как конфликт); Park Side (застройщик ТОО «Keys Group» по [inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), разрешения нет по [сообщению акимата](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)); Terra Nova (реестр: ABK Stroy, Homsters: Aruana Qurylys, помечено «сверить»).
 
 **Что видит житель, если ЖК нет в реестре.** Результат «недостаточно данных» или «не найден», жёлтая плашка «ЖК нет в нашем реестре. Это не значит, что объект безопасен», список «Что спросить у продавца» с галочками и ссылками на портал КЖК и поиск по БИН. Название (без текста объявления и телефонов; числовые последовательности удаляются) попадает в **очередь специалиста** («Жители искали, а в реестре нет», со счётчиком), и это основной источник новых записей.
 
@@ -329,6 +329,18 @@ sequenceDiagram
 
 Риск никогда не назначает модель: это делают правила. Без ключей всё работает: ассистент показывает найденные фрагменты, `make predict` и `bin/adal check` не обращаются к сети. Модели основаны на открытых моделях (KazLLM — Llama 3.1): условия лицензий нужно проверить отдельно. Условия хранения данных у Alem Plus мы не проверяли, поэтому тексты объявлений из `make predict` в модель не отправляются.
 
+**Стоимость и данные.** Тариф ключей хакатона в кабинете Alem Plus не указан, поэтому считаем в токенах и вызовах, а не в тенге.
+
+| Сервис | Что уходит в Alem Plus | Объём | Что хранится у нас | Если ключа нет или сервис не ответил |
+|---|---|---|---|---|
+| Проверка объявления (`make predict`, сайт) | ничего | 0 ₸ на 1 000 объявлений | ничего | работает всегда |
+| KazLLM (`--llm`) | текст объявления | ≈0,35 млн входных и 0,15 млн выходных токенов на 1 000 объявлений | ничего | только правила |
+| AlemLLM + Embedder | вопрос, 6 найденных фрагментов, последние реплики | 1 вызов чата и 1 вызов векторов на вопрос, ≈2–3 тыс. токенов | ничего | показываются найденные официальные фрагменты |
+| Deepseek OCR | картинка, уменьшенная в браузере | 1 вызов на скриншот | ни картинку, ни текст | кнопка «📷» скрыта; при ошибке — понятное сообщение |
+| Speech-to-text Kazakh | запись до 45 с, 16 кГц | 1 вызов на вопрос | ни запись, ни текст | кнопка «🎙» скрыта; при ошибке — понятное сообщение |
+
+Ключи лежат только в переменных окружения сервера (`.env` локально, зашифрованные переменные Vercel) и в браузер не попадают. Распознанный текст — это не доказательство: если OCR ошибся (например, прочитал декоративное «Рассрочка» как другое слово), результат всё равно нужно сверить на портале КЖК.
+
 ---
 
 ## 🚀 Запуск и развёртывание
@@ -337,7 +349,7 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # команда из ТЗ (5.2)
-python3 -m pytest -q           # 108 passed
+python3 -m pytest -q           # 109 passed
 python3 -m adal.evaluate       # метрики по формулам ТЗ
 python3 tools/check_links.py   # проверка ссылок README
 make predict                   # то же в чистом Docker без сети; свои файлы: make predict INPUT=x.jsonl OUTPUT=y.jsonl
@@ -363,7 +375,7 @@ web/         index.html (граждане) · specialist.html (кабинет) �
 api/         index.py (точка входа Vercel)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       107 теста: приложение А ТЗ, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
+tests/       109 тестов: приложение А ТЗ, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 

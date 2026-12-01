@@ -39,8 +39,17 @@ def _validate(data_url: str) -> str:
 def _clean(text: str) -> str:
     text = re.sub(r"<\|[^|>]*\|>", "", text)                    # model control tokens, if any leak through
     text = re.sub(r"^```\w*\s*|\s*```$", "", text.strip())
-    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines()]
+    lines = [_plain(re.sub(r"[ \t]+", " ", line).strip()) for line in text.splitlines()]
     return "\n".join(line for line in lines if line)[:6000]
+
+
+def _plain(line: str) -> str:
+    """The model answers in Markdown; the buyer should see the words of the ad, not '##', '---' or '**'."""
+    if re.fullmatch(r"[-*_=|: ]{3,}", line):                    # horizontal rules and table separators
+        return ""
+    line = re.sub(r"^#{1,6}\s+", "", line)                       # headings
+    line = re.sub(r"^[-*+]\s+", "", line)                        # bullets
+    return re.sub(r"(\*\*|__)(.+?)\1", r"\2", line).strip()        # bold
 
 
 def recognise(data_url: str, transport=None) -> str:

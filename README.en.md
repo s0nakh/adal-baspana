@@ -13,7 +13,7 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-108%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-109%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A04-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 
 [**💡 Idea**](#-idea) · [**🖥 Site**](#-site) · [**⚖️ Article 23 x-ray**](#️-article-23-ad-x-ray) · [**🏗 Architecture**](#-architecture) · [**📊 Metrics**](#-metrics-on-validation) · [**🗂 Data**](#-data-and-sources) · [**🚀 Run**](#-run) · [**📝 SUBMISSION**](SUBMISSION.md)
@@ -62,14 +62,14 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 | 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
 | 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
 | 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| 🧪 Code / tests / dependencies | 2,700 lines of core / **108** tests / **0** (standard library only) |
+| 🧪 Code / tests / dependencies | 2,700 lines of core / **109** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
 | Task solved | 25 | All 9 flags and 5 risk levels by the brief's ladder: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); registry with validity dates; output by [`schemas/prediction.schema.json`](schemas/prediction.schema.json), checked by `make validate`; [data and labelling](#-data-and-labelling) documented; [buyer page](https://adal-baspana-zerolatency.netlify.app) in RU/KK and [specialist cabinet](https://adal-baspana-zerolatency.netlify.app/specialist) with a table, Excel and JSON |
-| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 108 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
+| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 109 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
 | Use of AI | 20 | [Alem Plus](#-use-of-alem-plus): AlemLLM (assistant), Embedder (meaning-based search), KazLLM (second reader, parsing official notices); code checks every answer (quotes, links, numbers); rules set the risk; [measured weak spots of the model](#-metrics-on-validation) |
 | Applicability and scale | 15 | Automates manual social media monitoring; registry with history and an [update procedure](#-the-registry-and-how-to-keep-it-current); official notice → registry drafts; detection act with a Solana timestamp; audit log; a new region needs only its registry |
 | Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), demo video, README in three languages, [SUBMISSION](SUBMISSION.md) |
@@ -282,7 +282,7 @@ The seven Appendix A cases of the brief: [`tests/test_risk_appendix_a.py`](tests
 
 ## 🗂 The registry and how to keep it current
 
-[`data/registry.csv`](data/registry.csv): `complex_id`, `name_variants` (`|`-separated), `address_or_plot`, `developer`, `developer_bin`, `construction_status`, `basis_status`, `valid_from`, `valid_to`, `source_ref` (links and notes), `document_ref` (basis; the marker “КОНФЛИКТ ИСТОЧНИКОВ”). The data come from open sources: messages of the [Mangystau Construction Department](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru), the [KZhK portal](https://homeportal.kz/), the Aktau akimat, catalogues. Findings: Akbosaga and TaRas, where the akimat and catalogues disagree (recorded as a conflict); Park Side (developer TOO “Keys Group” per [inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), no permit per the [akimat's message](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)); Terra Nova (registry: ABK Stroy, Homsters: Aruana Qurylys, marked “to verify”).
+[`data/registry.csv`](data/registry.csv): `complex_id`, `name_variants` (`|`-separated), `address_or_plot`, `developer`, `developer_bin`, `construction_status`, `basis_status`, `valid_from`, `valid_to`, `source_ref` (links and notes), `document_ref` (basis; the marker “КОНФЛИКТ ИСТОЧНИКОВ”). The data come from open sources: messages of the [Mangystau Construction Department](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru) of 02.09.2026: [No. 1284574](https://www.gov.kz/org/mangystau-str/press/news/details/1284574?lang=ru) (7 complexes) and [No. 1284582](https://www.gov.kz/org/mangystau-str/press/news/details/1284582?lang=ru) (6 complexes), 13 in total, the [KZhK portal](https://homeportal.kz/), the Aktau akimat, catalogues. Findings: Akbosaga and TaRas, where the akimat and catalogues disagree (recorded as a conflict); Park Side (developer TOO “Keys Group” per [inaktau.kz](https://www.inaktau.kz/news/4162005/dva-zilyh-obekta-v-aktau-popali-v-pole-zrenia-stroitelnogo-kontrola), no permit per the [akimat's message](https://www.inaktau.kz/news/4166259/v-aktau-vyavili-reklamu-privlecenia-deneg-dolsikov-bez-razresenia)); Terra Nova (registry: ABK Stroy, Homsters: Aruana Qurylys, marked “to verify”).
 
 **What a buyer sees when the complex is not in the registry.** The result “insufficient data” or “not found”, an amber callout “The complex is not in our registry. This does not mean it is safe”, a “What to ask the seller” checklist with links to the KZhK portal and the BIN search. The name (without the ad text and phones; digit runs are stripped) goes to the **specialist queue** (“Residents searched for, not in the registry”, with a counter), which is the main source of new records.
 
@@ -329,6 +329,18 @@ Five Alem Plus services are used (OpenAI-compatible API `llm.alem.ai`):
 
 The model never sets a risk level: the rules do. Everything works without keys: the assistant shows the retrieved passages, `make predict` and `bin/adal check` never use the network. The models are based on open models (KazLLM on Llama 3.1): their licence terms need a separate check. We have not checked Alem Plus data retention terms, so ad texts from `make predict` are not sent to a model.
 
+**Cost and data.** The hackathon key's tariff is not shown in the Alem Plus account, so cost is given in tokens and calls, not tenge.
+
+| Service | What goes to Alem Plus | Volume | What we store | Without a key or on failure |
+|---|---|---|---|---|
+| Ad check (`make predict`, site) | nothing | 0 ₸ per 1,000 ads | nothing | always works |
+| KazLLM (`--llm`) | ad text | ≈0.35M input and 0.15M output tokens per 1,000 ads | nothing | rules only |
+| AlemLLM + Embedder | question, 6 retrieved passages, recent turns | 1 chat call and 1 embedding call per question, ≈2–3k tokens | nothing | the retrieved official passages are shown |
+| Deepseek OCR | image, downscaled in the browser | 1 call per screenshot | neither the image nor the text | the 📷 button is hidden; on error a clear message |
+| Speech-to-text Kazakh | recording up to 45 s, 16 kHz | 1 call per question | neither the audio nor the text | the 🎙 button is hidden; on error a clear message |
+
+Keys live only in the server environment (`.env` locally, encrypted Vercel variables) and never reach the browser. Recognised text is not proof: if OCR misreads a word (for example a decorative «Рассрочка»), the result still has to be checked on the KZhK portal.
+
 ---
 
 ## 🚀 Run and deploy
@@ -337,7 +349,7 @@ The model never sets a risk level: the rules do. Everything works without keys: 
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # the brief's command (5.2)
-python3 -m pytest -q           # 108 passed
+python3 -m pytest -q           # 109 passed
 python3 -m adal.evaluate       # brief-formula metrics
 python3 tools/check_links.py   # README link check
 make predict                   # the same in a clean Docker with no network; own files: make predict INPUT=x.jsonl OUTPUT=y.jsonl
@@ -363,7 +375,7 @@ web/         index.html (residents) · specialist.html (cabinet) · assets/ · s
 api/         index.py (Vercel entry point)
 data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
 schemas/     listing.schema.json · prediction.schema.json
-tests/       108 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
+tests/       109 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
 tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 

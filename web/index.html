@@ -131,8 +131,11 @@ h1 em { font-style: normal; color: var(--acc); }
 .msg blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--acc); color: var(--mute); }
 .typing { color: var(--dim); font-size: 13px; }
 .sugg { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 22px 12px; }
-.composer { display: flex; gap: 8px; padding: 14px; border-top: 1px solid rgba(255,255,255,.06); }
-.composer input { flex: 1; border-radius: 999px; padding: 12px 18px; background: rgba(0,0,0,.35); }
+.composer { display: flex; align-items: flex-end; gap: 8px; padding: 14px; border-top: 1px solid rgba(255,255,255,.06); }
+.composer textarea { flex: 1; min-width: 0; min-height: 46px; max-height: 150px; border-radius: 23px; padding: 12px 18px; line-height: 1.4; background: rgba(0,0,0,.35); resize: none; overflow-y: auto; }
+.composer .btn { flex: none; min-height: 46px; }
+.send .arr { display: none; font-size: 18px; }
+@media (max-width: 560px) { .send span { display: none; } .send .arr { display: inline; } .send { width: 46px; padding: 0; justify-content: center; } }
 .composer .btn { border-radius: 999px; }
 .mic { padding: 10px 14px; font-size: 17px; }
 .mic.rec { background: var(--red); border-color: var(--red); animation: pulse 1s infinite alternate; }
@@ -281,7 +284,7 @@ h1 em { font-style: normal; color: var(--acc); }
     <div class="msgs" id="msgs"></div>
     <div>
       <div class="sugg" id="sugg"></div>
-      <form class="composer" id="chatForm"><label class="sr" for="msg" data-i="ask_label"></label><input id="msg" class="field" autocomplete="off" data-ph="ask_ph"><button class="btn mic" id="mic" type="button" aria-label="voice" hidden>🎙</button><button class="btn primary" data-i="send"></button></form>
+      <form class="composer" id="chatForm"><label class="sr" for="msg" data-i="ask_label"></label><textarea id="msg" class="field" rows="1" autocomplete="off" enterkeyhint="send" data-ph="ask_ph"></textarea><button class="btn mic" id="mic" type="button" aria-label="voice" hidden>🎙</button><button class="btn primary send" id="send" aria-label="send"><span data-i="send"></span><b class="arr" aria-hidden="true">↑</b></button></form>
     </div>
   </div></div>
 
@@ -313,7 +316,7 @@ ru: {
   h1: "Проверьте ЖК <em>до первой оплаты</em>",
   hero_sub: "Вставьте текст объявления — сервис найдёт ЖК, сверит его с реестром разрешений и покажет риск с цитатами из объявления.",
   cta_check: "Проверить объявление", cta_ask: "Спросить ассистента",
-  c1_k: "Официально без разрешения", c1_t: "ЖК в двух сообщениях Управления строительства от 02.09.2026", c1_a: "сообщение 1", c1_b: "сообщение 2",
+  c1_k: "Без разрешения на 02.09.2026", c1_t: "ЖК в двух сообщениях Управления строительства от 02.09.2026", c1_a: "7 ЖК: сообщение 1", c1_b: "6 ЖК: сообщение 2",
   c2_k: "Наш реестр", c2_t: "ЖК Актау, у каждой записи источник и дата", reg_upd: "последняя запись",
   l1: "Проверка", h_check: "Проверка объявления", p_check: "Решение принимают правила и официальный реестр, а не нейросеть. Каждый вывод подтверждён цитатой из объявления.",
   ad_label: "Текст объявления", ad_ph: "Вставьте текст объявления из Instagram, Krisha, OLX или WhatsApp…", go: "Проверить", example: "Пример реального поста", clear: "Очистить", shot: "📷 Скриншот объявления", reading: "Читаю текст с картинки…", listening: "Слушаю… нажмите 🎙 ещё раз, чтобы закончить", hearing: "Распознаю речь…", no_mic: "Нет доступа к микрофону", from_img: "Текст распознан с картинки (Deepseek OCR). Цитаты ниже — из распознанного текста.",
@@ -331,7 +334,7 @@ ru: {
   basis: { confirmed_absent: "нет разрешения", permit: "есть разрешение", guarantee: "гарантия КЖК", unknown: "не подтверждено" },
   stage: { building: "строится", completed: "сдан", problem: "проблемный", unknown: "стадия не определена" }, since: "с", conflict: "источники расходятся", nothing: "Ничего не найдено.",
   l5: "Ассистент", h_ask: "Спросите ассистента", p_ask: "Отвечает только о проверке ЖК перед покупкой — по закону, реестру и официальным сообщениям. Работает на моделях Alem Plus (AlemLLM, Embedder, распознавание казахской речи); каждый ответ сверяется с источниками.",
-  bot_name: "Adal Baspana", bot_sub: "AlemLLM · ответы с источниками", ask_label: "Вопрос", ask_ph: "Например: какие договоры нельзя подписывать?", send: "Спросить",
+  bot_name: "Adal Baspana", bot_sub: "AlemLLM · ответы с источниками", ask_label: "Вопрос", ask_ph: "Ваш вопрос о ЖК или договоре", send: "Спросить",
   hello: "Здравствуйте! Я отвечаю на вопросы о проверке ЖК перед покупкой: законные способы продажи, документы, договоры, реестр ЖК Актау. Можно вставить и текст объявления.",
   typing: "Ищу в законе и реестре…", err: "Сервис временно недоступен. Попробуйте ещё раз.",
   sugg: ["Какие договоры нельзя подписывать?", "Как проверить застройщика?", "Какие ЖК без разрешения?", "Безопасно ли покупать в ЖК Terra Nova?"],
@@ -345,7 +348,7 @@ kk: {
   h1: "Алғашқы төлемге дейін <em>ТК-ны тексеріңіз</em>",
   hero_sub: "Хабарландыру мәтінін қойыңыз — сервис ТК-ны тауып, оны рұқсаттар реестрімен салыстырады және хабарландырудағы дәйексөздермен тәуекелді көрсетеді.",
   cta_check: "Хабарландыруды тексеру", cta_ask: "Көмекшіден сұрау",
-  c1_k: "Ресми түрде рұқсатсыз", c1_t: "Құрылыс басқармасының 02.09.2026 екі хабарламасындағы ТК", c1_a: "1-хабарлама", c1_b: "2-хабарлама",
+  c1_k: "02.09.2026 жағдайы бойынша рұқсатсыз", c1_t: "Құрылыс басқармасының 02.09.2026 екі хабарламасындағы ТК", c1_a: "7 ТК: 1-хабарлама", c1_b: "6 ТК: 2-хабарлама",
   c2_k: "Біздің реестр", c2_t: "Ақтау ТК, әр жазбада дереккөз және күні бар", reg_upd: "соңғы жазба",
   l1: "Тексеру", h_check: "Хабарландыруды тексеру", p_check: "Шешімді нейрожелі емес, ережелер мен ресми реестр қабылдайды. Әр қорытынды хабарландырудағы дәйексөзбен расталады.",
   ad_label: "Хабарландыру мәтіні", ad_ph: "Instagram, Krisha, OLX немесе WhatsApp-тағы хабарландыру мәтінін қойыңыз…", go: "Тексеру", example: "Нақты жазба мысалы", clear: "Тазалау", shot: "📷 Хабарландыру скриншоты", reading: "Суреттегі мәтінді оқып жатырмын…", listening: "Тыңдап тұрмын… аяқтау үшін 🎙 қайта басыңыз", hearing: "Сөзді танып жатырмын…", no_mic: "Микрофонға рұқсат жоқ", from_img: "Мәтін суреттен танылды (Deepseek OCR). Төмендегі дәйексөздер — танылған мәтіннен.",
@@ -363,7 +366,7 @@ kk: {
   basis: { confirmed_absent: "рұқсат жоқ", permit: "рұқсат бар", guarantee: "ҚТК кепілдігі", unknown: "расталмаған" },
   stage: { building: "салынып жатыр", completed: "берілген", problem: "проблемалық", unknown: "кезеңі анықталмаған" }, since: "бастап", conflict: "дереккөздер сәйкес емес", nothing: "Ештеңе табылмады.",
   l5: "Көмекші", h_ask: "Көмекшіден сұраңыз", p_ask: "Тек сатып алар алдында ТК-ны тексеру туралы жауап береді — заң, реестр және ресми хабарламалар бойынша. Alem Plus модельдерінде (AlemLLM, Embedder, қазақ сөзін тану) жұмыс істейді; әр жауап дереккөздермен тексеріледі.",
-  bot_name: "Adal Baspana", bot_sub: "AlemLLM · дереккөздері бар жауаптар", ask_label: "Сұрақ", ask_ph: "Мысалы: қандай шарттарға қол қоюға болмайды?", send: "Сұрау",
+  bot_name: "Adal Baspana", bot_sub: "AlemLLM · дереккөздері бар жауаптар", ask_label: "Сұрақ", ask_ph: "ТК немесе шарт туралы сұрағыңыз", send: "Сұрау",
   hello: "Сәлеметсіз бе! Мен сатып алар алдында ТК-ны тексеру туралы сұрақтарға жауап беремін: заңды сату тәсілдері, құжаттар, шарттар, Ақтау ТК реестрі. Хабарландыру мәтінін де қоюға болады.",
   typing: "Заң мен реестрден іздеп жатырмын…", err: "Сервис уақытша қолжетімсіз. Қайталап көріңіз.",
   sugg: ["Қандай шарттарға қол қоюға болмайды?", "Құрылысшыны қалай тексеру керек?", "Қандай ТК рұқсатсыз?", "Terra Nova ТК-дан сатып алу қауіпсіз бе?"],
@@ -545,11 +548,13 @@ function resetChat() {
   HIST = [];
   $("msgs").innerHTML = ""; bubble("bot", "<p>" + esc(t().hello) + "</p>");
   $("sugg").innerHTML = t().sugg.map((s) => '<button type="button" class="chip">' + esc(s) + "</button>").join("");
+  $("sugg").hidden = false;
 }
 let HIST = [];
 async function ask(text) {
   if (!text.trim()) return;
-  bubble("me", "<p>" + esc(text) + "</p>");
+  $("sugg").hidden = true;                    // the examples step aside once the conversation starts
+  bubble("me", "<p>" + esc(text).replace(/\n/g, "<br>") + "</p>");
   const wait = bubble("bot", '<p class="typing">' + esc(t().typing) + "</p>");
   try {
     const r = await post("/api/chat", { message: text, lang: LANG, strict: true, history: HIST.slice(-6) });
@@ -558,7 +563,11 @@ async function ask(text) {
   } catch (e) { wait.innerHTML = "<p>" + esc(t().err) + "</p>"; }
   $("msgs").scrollTop = $("msgs").scrollHeight;
 }
-$("chatForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("msg").value; $("msg").value = ""; ask(v); });
+/* the question box grows with the text (up to ~6 lines, then scrolls); Enter sends, Shift+Enter starts a new line */
+const fitMsg = () => { const m = $("msg"); m.style.height = "auto"; m.style.height = Math.min(m.scrollHeight + 2, 150) + "px"; };
+$("msg").addEventListener("input", fitMsg);
+$("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("chatForm").requestSubmit(); } });
+$("chatForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("msg").value; $("msg").value = ""; fitMsg(); ask(v); });
 $("sugg").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) ask(b.textContent); });
 
 /* the assistant opens as a side panel: the same conversation moves there and back */

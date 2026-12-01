@@ -33,3 +33,9 @@ def test_voice_input_checks(monkeypatch):
         stt.transcribe(base64.b64encode(b"not a wav").decode())
     wav = base64.b64encode(b"RIFF" + b"\0" * 2000).decode()
     assert stt.transcribe(wav, transport=lambda audio: {"text": "  құрылысшы   бронь сұрап тұр "}) == "құрылысшы бронь сұрап тұр"
+
+
+def test_markdown_marks_of_the_model_are_removed():
+    from adal.ocr import _clean
+    raw = "# ALAN DEVELOPMENT\n## Рассрочка\nбез % и переплат\n---\n**Первоначальный взнос от 30%**\n- Лоджия"
+    assert _clean(raw) == "ALAN DEVELOPMENT\nРассрочка\nбез % и переплат\nПервоначальный взнос от 30%\nЛоджия"
