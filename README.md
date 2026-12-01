@@ -36,6 +36,7 @@ _Проверка объявления по реестру разрешений 
 | 💬 **Telegram-бот** | [@abaspanabot](https://t.me/abaspanabot) — перешлите текст или скриншот объявления |
 | 🎥 **Видео-демо (2:01, с озвучкой)** | [смотреть на YouTube](https://www.youtube.com/watch?v=1duRExa5rX4) |
 | 📊 **Презентация (11 слайдов, PDF)** | [открыть на Google Drive](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
+| 📦 **Финальный коммит и все ссылки** | [SUBMISSION.md → «🔗 Ссылки для жюри»](SUBMISSION.md#-ссылки-для-жюри) |
 | 🔊 **Озвучка видео** | ElevenLabs, голос **Marusya G**; текст: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
 Видео записано автоматически: системный WebKit проигрывает сценарий [`tools/demo_script.js`](tools/demo_script.js) на живом сайте ([`tools/record_demo.swift`](tools/record_demo.swift)), звук добавлен [`tools/merge_av.swift`](tools/merge_av.swift).

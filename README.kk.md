@@ -36,6 +36,7 @@ _Хабарландыруды рұқсаттар реестрімен және �
 | 💬 **Telegram-бот** | [@abaspanabot](https://t.me/abaspanabot) — хабарландыру мәтінін немесе скриншотын жіберіңіз |
 | 🎥 **Видео-демо (2:01, дыбыспен)** | [YouTube-та көру](https://www.youtube.com/watch?v=1duRExa5rX4) |
 | 📊 **Презентация (11 слайд, PDF, орыс тілінде)** | [Google Drive-та ашу](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
+| 📦 **Соңғы коммит және барлық сілтемелер** | [SUBMISSION.md → «🔗 Ссылки для жюри»](SUBMISSION.md#-ссылки-для-жюри) |
 | 🔊 **Дыбыстау** | ElevenLabs, **Marusya G** дауысы; мәтін: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
 Видео автоматты түрде жазылды: жүйелік WebKit тікелей сайтта [`tools/demo_script.js`](tools/demo_script.js) сценарийін ойнатады ([`tools/record_demo.swift`](tools/record_demo.swift)), дыбысты [`tools/merge_av.swift`](tools/merge_av.swift) қосты.

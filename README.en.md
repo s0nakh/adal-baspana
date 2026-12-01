@@ -36,6 +36,7 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 | 💬 **Telegram bot** | [@abaspanabot](https://t.me/abaspanabot) — forward an ad's text or screenshot |
 | 🎥 **Video demo (2:01, voiced)** | [watch on YouTube](https://www.youtube.com/watch?v=1duRExa5rX4) |
 | 📊 **Slides (11 slides, PDF, Russian)** | [open on Google Drive](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing) |
+| 📦 **Final commit and all links** | [SUBMISSION.md → «🔗 Ссылки для жюри»](SUBMISSION.md#-ссылки-для-жюри) |
 | 🔊 **Voice-over** | ElevenLabs, voice **Marusya G**; script: [`docs/VOICEOVER_RU.txt`](docs/VOICEOVER_RU.txt) |
 
 The video was recorded automatically: the system WebKit plays the script [`tools/demo_script.js`](tools/demo_script.js) on the live site ([`tools/record_demo.swift`](tools/record_demo.swift)); the sound was added by [`tools/merge_av.swift`](tools/merge_av.swift).
