@@ -246,3 +246,4 @@ def test_a_report_reaches_the_cabinet_once_and_without_the_phone(server):
     status, dash = call(server, "/api/dashboard", token=login(server))
     signals = [i for i in dash["items"] if i.get("kind") == "signal"]
     assert status == 200 and len(signals) == 1 and "765" not in signals[0]["text"] and signals[0]["priority"] == "high"
+    assert signals[0]["title"].startswith("🚩 Centrium — «") and "s-" not in signals[0]["title"]   # a readable title, not an id

@@ -159,18 +159,28 @@ def add_signal(text: str, channel: str) -> bool:
                            now=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if not items:
         return False
+    prediction = items[0]["prediction"]
+    name = next((c.names[0] for c in REGISTRY if c.complex_id == prediction.get("complex_id")), "")
+    quote = next((e["quote"] for e in prediction.get("evidence", []) if e.get("type") == "text" and e.get("quote")), "")
+    excerpt = quote or next((line.strip() for line in text.splitlines() if len(line.strip()) >= 12), text)[:80]
     item = {**items[0], "kind": "signal", "source": SIGNAL_SOURCE.get(channel, SIGNAL_SOURCE["site"]),
-            "priority": "high" if items[0]["prediction"]["risk"] == "red" else "medium"}
+            "title": f"🚩 {name or 'ЖК не определён'} — «{excerpt[:80]}»",
+            "priority": "high" if prediction["risk"] == "red" else "medium"}
     _signal_times.append(now)
     UPLOADS.insert(0, item)
     save_uploads()
     audit.log("signal", {"channel": channel, "risk": item["prediction"]["risk"]})
     bot_token = telegram_bot.token()
     if bot_token:
-        risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(item["prediction"]["risk"], "⚪ проверить")
+        risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(prediction["risk"], "⚪ проверить")
+        link = f"{telegram_bot.SITE}/specialist#item={urllib.parse.quote(item['id'])}"
         try:
-            telegram_bot.notify_specialists(f"🚩 Новый сигнал жителя ({'Telegram' if channel == 'telegram' else 'сайт'}): {html.escape(item['title'])} · {risk}\n"
-                                            f"Кабинет: {telegram_bot.SITE}/specialist", bot_token)
+            telegram_bot.notify_specialists(
+                f"🚩 <b>Сигнал жителя</b> ({'через Telegram-бот' if channel == 'telegram' else 'с сайта'}), анонимно\n\n"
+                f"ЖК: <b>{html.escape(name or 'не определён')}</b> · {risk}\n"
+                + (f"Цитата: «{html.escape(quote[:160])}»\n" if quote else "")
+                + f"\nЧто сделать: откройте запись, проверьте объявление; если подтвердилось — «Акт по записи» и письмо застройщику.\n"
+                f"<a href=\"{link}\">Открыть запись в кабинете</a>", bot_token)
         except OSError:
             pass
     return True
