@@ -75,3 +75,15 @@ def test_long_question_about_a_named_complex_starts_with_its_registry_card():
     answer = respond(question, lang="ru", specialist=False, registry=REGISTRY, feed=load_feed(), qa_llm=LlmConfig(api_key=None), strict_lang=True)
     card = answer["blocks"][0]
     assert card["type"] == "verdict" and card["title"] == "Taras" and card["note"]   # disputed sources are shown, not hidden
+
+
+def test_reference_with_an_article_keeps_the_article_and_the_list_lines():
+    passages = SOURCES + [Passage("Статья 18", "Разрешение акимата выдаётся по статье 18.", "https://adilet.zan.kz/x")]
+    text, refs = check_answer("1. Нужно разрешение [3, ст. 18]. Проверьте на портале https://kzk.kz\n2. Не платите задаток [1].", passages, "можно купить?")
+    assert "(ст. 18)" in text and "\n2." in text and refs == [1, 3]
+
+
+def test_misspelt_complex_after_zhk_is_found_but_a_city_is_not():
+    from adal.chat import fuzzy_complex
+    assert fuzzy_complex("мне предлагают квартиру в жк тараз пятый микрорайон", REGISTRY).names[0] == "Taras"
+    assert fuzzy_complex("я живу в Таразе, как проверить ЖК?", REGISTRY) is None

@@ -35,7 +35,7 @@ ORDER = ("export_json", "export_excel", "briefing", "scan", "conflicts", "letter
 
 T = {
     "ru": {
-        "hello_v": "Здравствуйте! Я помогу проверить жилой комплекс в Актау. Назовите ЖК или вставьте текст объявления.",
+        "hello_v": "Здравствуйте! Я Adal Baspana, помогу проверить жилой комплекс в Актау. Назовите ЖК или вставьте текст объявления.",
         "hello_s": "Готов к работе. Могу выгрузить таблицу, составить брифинг, показать приоритеты, запустить сканирование или разобрать любой ЖК.",
         "need_login": "Выгрузки и отчёты доступны специалистам. Войдите по коду доступа.",
         "unknown": "Я отвечаю только на вопросы о проверке ЖК перед покупкой: законные способы продажи, документы застройщика, договоры, реестр ЖК Актау. Назовите ЖК, вставьте текст объявления или спросите, например: «Какие документы проверить у застройщика?»",
@@ -190,9 +190,9 @@ THANKS = re.compile(r"спасиб|спс|пасиб|благодар|рахме
 OTHER_CITY = re.compile(r"алмат|астан|нур-султан|шымкент|атырау|караганд|қарағанд|актоб|ақтөбе|уральск|орал|павлодар|семей|костанай|қостанай|кызылорд|қызылорда|тараз|туркестан|түркістан|кокшетау|көкшетау|петропавл|усть-каменогорск|өскемен|жанаозен|жаңаөзен", re.IGNORECASE)
 SMALL_REPLY = {
     "ru": {"thanks": "Пожалуйста! Если появятся вопросы о ЖК, договоре или документах застройщика — спрашивайте.",
-           "hello": "Здравствуйте! Спросите про ЖК Актау, договор, бронь или документы застройщика — или вставьте текст объявления."},
+           "hello": "Здравствуйте! Я Adal Baspana, помощник по проверке ЖК в Актау. Спросите про ЖК, договор, бронь или документы застройщика — или вставьте текст объявления."},
     "kk": {"thanks": "Оқасы жоқ! ТК, шарт немесе құрылысшының құжаттары туралы сұрақ туындаса, сұраңыз.",
-           "hello": "Сәлеметсіз бе! Ақтау ТК-сы, шарт, бронь немесе құрылысшының құжаттары туралы сұраңыз немесе хабарландыру мәтінін қойыңыз."},
+           "hello": "Сәлеметсіз бе! Мен Adal Baspana, Ақтаудағы ТК-ны тексеру көмекшісімін. ТК, шарт, бронь немесе құрылысшының құжаттары туралы сұраңыз немесе хабарландыру мәтінін қойыңыз."},
 }
 
 
@@ -358,10 +358,17 @@ def phonetic(word: str) -> str:
     return compact(word).translate(TRANSLIT)
 
 
+COMPLEX_MARKERS = {"жк", "тк", "жилой", "комплекс", "комплексе", "жк-", "zhk"}
+MARKER_BONUS = 0.05
+FUZZY_THRESHOLD = 0.82
+
+
 def fuzzy_complex(text: str, registry: list[Complex]) -> Complex | None:
     """A registry complex named with a typo ("тера нова", "сентриум"): close match of a word run to a known name."""
     from difflib import SequenceMatcher
-    words = [phonetic(w) for w in re.findall(r"[\w-]+", text)]
+    raw = re.findall(r"[\w-]+", text)
+    words = [phonetic(w) for w in raw]
+    after_marker = {i for i in range(1, len(raw)) if raw[i - 1].lower() in COMPLEX_MARKERS}
     best, score = None, 0.0
     for item in registry:
         for name in item.names:
@@ -370,9 +377,10 @@ def fuzzy_complex(text: str, registry: list[Complex]) -> Complex | None:
                 continue
             for i in range(len(words)):
                 ratio = SequenceMatcher(None, "".join(words[i:i + size]), target).ratio()
+                ratio += MARKER_BONUS if i in after_marker else 0.0   # "жк тараз" names a complex, "Тараз" alone is a city
                 if ratio > score:
                     best, score = item, ratio
-    return best if score >= 0.82 else None
+    return best if score >= FUZZY_THRESHOLD else None
 
 
 def on_topic(text: str, registry: list[Complex]) -> bool:

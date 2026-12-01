@@ -22,6 +22,8 @@ from adal.qa import Passage, _tokens, corpus, retrieve
 
 OFF_TOPIC = "ВНЕ_ТЕМЫ"
 REF = re.compile(r"\[(\d{1,2}(?:\s*[,;]\s*\d{1,2})*)\]")
+# "[3, ст. 18]" or "[3, 18-бап]": the passage number and the article, which the reader should keep
+REF_ARTICLE = re.compile(r"\[(\d{1,2}(?:\s*[,;]\s*\d{1,2})*)\s*[,;]\s*((?:ст\.?|статья|статьи)\s*\d+(?:-\d+)?|\d+(?:-\d+)?-?\s*бап)\]", re.IGNORECASE)
 SPOKEN = re.compile(r"(\d[\d\s]*)\s*(тыщ|тыс|тысяч|мың|к\b|k\b|млн|миллион|mln)", re.IGNORECASE)
 LINK = re.compile(r"(?:https?://|www\.)\S+|\b[a-z0-9-]+\.(?:kz|com|ru|org|net)\b[^\s)]*", re.IGNORECASE)
 NUMBER = re.compile(r"\d[\d\s.,-]*\d|\d")
@@ -145,6 +147,7 @@ def _history(history: list | None) -> list[dict]:
 
 def check_answer(raw: str, passages: list[Passage], question: str) -> tuple[str, list[int]] | None:
     """The answer if its references and numbers are backed by the sources, else None."""
+    raw = REF_ARTICLE.sub(r"(\2) [\1]", raw)
     refs = [int(n) for group in REF.findall(raw) for n in re.split(r"\s*[,;]\s*", group)]
     if not set(refs) <= set(range(1, len(passages) + 1)):
         return None
@@ -165,7 +168,7 @@ def check_answer(raw: str, passages: list[Passage], question: str) -> tuple[str,
     source_urls = " ".join(p.url for p in passages) + " " + sources
     for link in set(LINK.findall(clean)):             # an address the sources do not contain is invented: cut it out
         if link.rstrip(".,)") not in source_urls:
-            clean = re.sub(r"\s*\(?\s*" + re.escape(link) + r"\s*\)?", " ", clean)
+            clean = re.sub(r"[ \t]*\(?[ \t]*" + re.escape(link) + r"[ \t]*\)?", " ", clean)   # keep line breaks of a list
     facts = re.sub(r"(?m)^\s*\d{1,2}[.)]\s", "", clean)      # "1. … 5." list numbering is not a fact
     if any(run not in known and not (len(run) == 1) for run in runs(facts)):
         return None
