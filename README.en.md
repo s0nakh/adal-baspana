@@ -193,7 +193,7 @@ Record priority: `high` (red risk, or the object not found while selling under a
 
 Check response ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (types `text`, `registry`, `lookup`), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Configuration (environment or `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` and `ALEM_CHAT_MODEL` (AlemLLM for the assistant), `ALEM_EMBED_API_KEY` (Embedder), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` and `HF_DATASET` (state store), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. A placeholder key `...` is ignored.
+Configuration (environment or `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` and `ALEM_CHAT_MODEL` (AlemLLM for the assistant), `ALEM_EMBED_API_KEY` (Embedder), `ALEM_OCR_API_KEY` (Deepseek OCR), `ALEM_STT_API_KEY` (Speech-to-text), `TELEGRAM_BOT_TOKEN` (bot), `CRON_SECRET` (scheduled radar), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` and `HF_DATASET` (state store), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. A placeholder key `...` is ignored; template: [`.env.example`](.env.example).
 
 ---
 

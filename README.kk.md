@@ -193,7 +193,7 @@ sequenceDiagram
 
 Тексеру жауабының форматы ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (`text`, `registry`, `lookup` түрлері), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Баптау (орта айнымалылары немесе `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` және `ALEM_CHAT_MODEL` (көмекші үшін AlemLLM), `ALEM_EMBED_API_KEY` (Embedder), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` және `HF_DATASET` (күй қоймасы), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. `...` түріндегі кілт-толтырғыш ескерілмейді.
+Баптау (орта айнымалылары немесе `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` және `ALEM_CHAT_MODEL` (көмекші үшін AlemLLM), `ALEM_EMBED_API_KEY` (Embedder), `ALEM_OCR_API_KEY` (Deepseek OCR), `ALEM_STT_API_KEY` (Speech-to-text), `TELEGRAM_BOT_TOKEN` (бот), `CRON_SECRET` (кесте бойынша радар), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` және `HF_DATASET` (күй қоймасы), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. `...` түріндегі кілт-толтырғыш ескерілмейді; үлгі — [`.env.example`](.env.example).
 
 ---
 

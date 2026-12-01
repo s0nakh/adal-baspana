@@ -193,7 +193,7 @@ sequenceDiagram
 
 Формат ответа проверки ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (типы `text`, `registry`, `lookup`), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Конфигурация (переменные окружения или `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` и `ALEM_CHAT_MODEL` (AlemLLM для ассистента), `ALEM_EMBED_API_KEY` (Embedder), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` и `HF_DATASET` (хранилище состояния), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. Ключ-заглушка `...` игнорируется.
+Конфигурация (переменные окружения или `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` и `ALEM_CHAT_MODEL` (AlemLLM для ассистента), `ALEM_EMBED_API_KEY` (Embedder), `ALEM_OCR_API_KEY` (Deepseek OCR), `ALEM_STT_API_KEY` (Speech-to-text), `TELEGRAM_BOT_TOKEN` (бот), `CRON_SECRET` (радар по расписанию), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` и `HF_DATASET` (хранилище состояния), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. Ключ-заглушка `...` игнорируется; шаблон — [`.env.example`](.env.example).
 
 ---
 
