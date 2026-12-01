@@ -288,7 +288,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         unknown = "—"
         lines = [f"{r['name']} · {r['developer'] if r['developer'] != 'unknown' else unknown}" + (f" · {r['address']}" if r["address"] != "unknown" else "") for r in rows]
         blocks += [{"type": "text", "text": t["list_public"].format(n=len(rows))}, {"type": "list", "items": lines}, {"type": "text", "text": t["list_note"]},
-                   {"type": "sources", "items": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("list", "homeportal")]}]
+                   {"type": "sources", "items": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("list", "list2", "homeportal")]}]
     elif intent in ("export_excel", "export_json", "briefing"):
         links = []
         if intent in ("export_excel", "briefing"):
@@ -333,6 +333,8 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         model = qa_llm if qa_llm is not None else None
         if model and model.api_key and qa_llm is not None:
             model = chat_config()
+        if mention.complex and not specialist and intent == "converse":
+            blocks.append(complex_block(mention.complex, lang, False, feed))   # a named complex: the registry card first, then the answer
         if (model and model.api_key) or on_topic(text, registry):
             blocks += converse(text, lang, registry, history, model)["blocks"]
         else:

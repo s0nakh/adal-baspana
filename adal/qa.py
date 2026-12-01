@@ -43,8 +43,8 @@ ARTICLES = {
 }
 STAGE = {"ru": {"building": "строится", "completed": "сдан", "problem": "проблемный", "unknown": "стадия не определена"},
          "kk": {"building": "салынып жатыр", "completed": "пайдалануға берілген", "problem": "проблемалық", "unknown": "кезеңі анықталмаған"}}
-BASIS = {"ru": {"confirmed_absent": "разрешения на привлечение денег нет (подтверждено источником)", "permit": "есть разрешение акимата", "guarantee": "есть гарантия КЖК", "unknown": "основание продажи не подтверждено"},
-         "kk": {"confirmed_absent": "қаражат тартуға рұқсат жоқ (дереккөзбен расталған)", "permit": "әкімдік рұқсаты бар", "guarantee": "ТҮК кепілдігі бар", "unknown": "сату негіздемесі расталмаған"}}
+BASIS = {"ru": {"confirmed_absent": "по официальному сообщению разрешения на привлечение денег нет", "permit": "есть разрешение акимата", "guarantee": "есть гарантия КЖК", "unknown": "основание продажи не подтверждено"},
+         "kk": {"confirmed_absent": "ресми хабарлама бойынша қаражат тартуға рұқсат жоқ", "permit": "әкімдік рұқсаты бар", "guarantee": "ТҮК кепілдігі бар", "unknown": "сату негіздемесі расталмаған"}}
 
 
 @dataclass(frozen=True)
@@ -67,8 +67,14 @@ def corpus(lang: str, registry: list[Complex]) -> list[Passage]:
     out += [Passage(title, text, url) for title, text, url in guide_passages(lang)]
     for item in registry:
         dev = "" if item.developer == "unknown" else f" Застройщик: {item.developer}." if lang == "ru" else f" Құрылысшы: {item.developer}."
-        text = f"{item.names[0]}: {STAGE[lang].get(item.construction_status, '')}, {BASIS[lang].get(item.basis_status, '')}. Данные на {item.valid_from}.{dev}" if lang == "ru" \
-            else f"{item.names[0]}: {STAGE[lang].get(item.construction_status, '')}, {BASIS[lang].get(item.basis_status, '')}. Дерек күні {item.valid_from}.{dev}"
+        basis = BASIS[lang].get(item.basis_status, "")
+        if "КОНФЛИКТ" in item.document_ref:   # a disputed status is never called confirmed
+            basis = ("ЖК есть в официальном списке объектов без разрешения, но другие источники с этим расходятся: статус не определён, "
+                     "его нужно проверить по очередям на портале КЖК") if lang == "ru" else \
+                    ("ТК рұқсатсыз нысандардың ресми тізімінде бар, бірақ басқа дереккөздер оған сәйкес келмейді: мәртебесі анықталмаған, "
+                     "оны ҚТК порталында кезектер бойынша тексеру керек")
+        text = f"{item.names[0]}: {STAGE[lang].get(item.construction_status, '')}, {basis}. Данные на {item.valid_from}.{dev}" if lang == "ru" \
+            else f"{item.names[0]}: {STAGE[lang].get(item.construction_status, '')}, {basis}. Дерек күні {item.valid_from}.{dev}"
         url = re.search(r"https?://[^\s;)]+", item.source_ref)
         out.append(Passage(item.names[0], text, url.group(0) if url else SOURCES["homeportal"]["url"]))
     return out

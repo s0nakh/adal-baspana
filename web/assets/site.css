@@ -96,7 +96,7 @@ mark.q { background: rgba(255,154,46,.22); color: var(--ink); border-bottom: 2px
 .foot { border-top: 1px solid var(--line); margin-top: 90px; padding: 28px 0 40px; color: var(--dim); font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; }
 
 .toast { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: max(18px, env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100% - 32px)); background: var(--panel-2);
-  border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 16px; box-shadow: 0 18px 40px rgba(0,0,0,.5); z-index: 50; font-size: 14px; }
+  border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 16px; box-shadow: 0 18px 40px rgba(0,0,0,.5); z-index: 95; font-size: 14px; }
 .toast[hidden] { display: none !important; }
 
 @media (max-width: 860px) {

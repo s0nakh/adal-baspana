@@ -68,3 +68,10 @@ def test_misspelt_complex_name_shows_its_registry_status():
     answer = respond("привет можно купить квартиру в жк сэнтриум?", lang="ru", specialist=False, registry=REGISTRY, feed=load_feed(),
                      qa_llm=LlmConfig(api_key=None), strict_lang=True)
     assert answer["intent"] == "lookup" and answer["blocks"][0]["title"] == "Centrium"
+def test_long_question_about_a_named_complex_starts_with_its_registry_card():
+    from adal.chat import respond
+    from adal.monitor import load_feed
+    question = "Я увидела в инстаграм объявление от застройщика на продажу 2-х комн. квр по адресу 5 мкр ЖК Taras. У них есть разрешение?"
+    answer = respond(question, lang="ru", specialist=False, registry=REGISTRY, feed=load_feed(), qa_llm=LlmConfig(api_key=None), strict_lang=True)
+    card = answer["blocks"][0]
+    assert card["type"] == "verdict" and card["title"] == "Taras" and card["note"]   # disputed sources are shown, not hidden
