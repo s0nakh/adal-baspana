@@ -51,6 +51,8 @@ def build() -> None:
     ignore = shutil.ignore_patterns("__pycache__", ".DS_Store", "*.tmp", *LOCAL_ONLY)
     for folder in ("api", "adal", "data", "web", "schemas"):
         shutil.copytree(ROOT / folder, OUT / folder, ignore=ignore)
+    (OUT / "docs").mkdir()
+    shutil.copy(ROOT / "docs" / "act_signing_key.pub", OUT / "docs" / "act_signing_key.pub")   # public key for "Check act"
     shutil.copy(ROOT / "vercel.json", OUT / "vercel.json")
     (OUT / "requirements.txt").write_text("# standard library only\n", encoding="utf-8")
 

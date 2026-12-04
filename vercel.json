@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/index.py": {
-      "includeFiles": "{adal,data,web,schemas}/**",
+      "includeFiles": "{adal,data,web,schemas,docs}/**",
       "maxDuration": 30
     }
   },
