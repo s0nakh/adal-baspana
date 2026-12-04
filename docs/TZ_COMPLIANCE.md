@@ -30,7 +30,7 @@
 | ≥150 размеченных объявлений | 162: 55 настоящих публичных постов + 107 синтетических (`source = "synthetic"`), [`docs/val_freeze.json`](val_freeze.json) | ✅ |
 | ≥30% на казахском или смешанном | 45,7% (74 из 162) | ✅ |
 | Каждый уровень риска и каждый признак ≥3 примеров | счётчики в [`docs/val_freeze.json`](val_freeze.json): минимум по уровню 12 (green), по признаку 8 | ✅ |
-| Валидация ≥50, зафиксирована до замеров, не используется для подбора | 87 объявлений; SHA-256 файлов валидации в [`docs/val_freeze.json`](val_freeze.json) записан коммитом `b7ff49b` до изменения правил | ✅ |
+| Валидация ≥50, зафиксирована до замеров, не используется для подбора | 87 объявлений; SHA-256 файлов валидации в [`docs/val_freeze.json`](val_freeze.json) записан коммитом `d62543f` до изменения правил | ✅ |
 | Доля синтетики и метрики по реальным и синтетическим отдельно | [`docs/metrics_val.json`](metrics_val.json), части `real` и `synthetic` | ✅ |
 | Анонимизация `<phone>`, `<name>`, `<url>` | [`data/listings_train.jsonl`](../data/listings_train.jsonl), [`data/listings_val.jsonl`](../data/listings_val.jsonl) | ✅ |
 | Описание разметки, спорные случаи | README, раздел «Данные и разметка»; поля `label_note`, `needs_review` в `data/labels_*.jsonl` | ✅ |
