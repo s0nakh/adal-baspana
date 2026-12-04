@@ -367,11 +367,6 @@ class Handler(BaseHTTPRequestHandler):
                 return
             SCAN.run(max_complexes=SERVERLESS_COMPLEXES, pages=SERVERLESS_PAGES, deadline=time.time() + SERVERLESS_SCAN_S)
             audit.log("scan", {"started": True, "cron": True}, actor="schedule")
-            bot_token = telegram_bot.token()
-            high = [i for i in load_feed().get("items", []) + UPLOADS if i.get("priority") == "high"]
-            if bot_token and high:
-                telegram_bot.notify_specialists(f"📡 Радар Adal Baspana: записей с высоким приоритетом — {len(high)}.\n"
-                                                f"Кабинет: {telegram_bot.SITE}/specialist", bot_token)
             self._json({"ok": True, "items": len(load_feed().get("items", []))})
             return
         if path in LOCKED_GET and not self._specialist():
