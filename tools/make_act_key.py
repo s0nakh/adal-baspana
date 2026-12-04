@@ -1,4 +1,4 @@
-"""Create the department's ML-DSA-65 key for signing evidence acts: python3 tools/make_act_key.py
+"""Create the ML-DSA-65 key (the operator's own; in the demo, the developer's, never a government body's) for signing evidence acts: python3 tools/make_act_key.py
 
 Writes a fresh 32-byte seed as ACT_SIGNING_SEED to .env (git-ignored; never printed) and the public key to
 docs/act_signing_key.pub (published, so anyone can verify acts). Refuses to overwrite an existing seed: replacing the key would
@@ -27,7 +27,7 @@ def existing_seed(env_text: str) -> str | None:
 def write_public_key(public_key: bytes) -> None:
     hex_key = public_key.hex()
     rows = [hex_key[i:i + 96] for i in range(0, len(hex_key), 96)]
-    header = [f"# {ALGORITHM} (NIST FIPS 204) public key of the department, used to verify evidence acts.",
+    header = [f"# {ALGORITHM} (NIST FIPS 204) public key of the Adal Baspana system (demo key of the developer, not a government key), used to verify evidence acts.",
               f"# key_id (SHA-384 of the key bytes): {key_id(public_key)}",
               "# Verify an act: python3 tools/verify_act.py act.html"]
     PUBLIC_KEY_FILE.write_text("\n".join(header + rows) + "\n", encoding="utf-8")

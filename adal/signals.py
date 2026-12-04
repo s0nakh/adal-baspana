@@ -91,18 +91,36 @@ def _window(month: str) -> tuple[str, str]:
     return f"{first[0]:04d}-{first[1]:02d}", f"{last[0]:04d}-{last[1]:02d}"
 
 
+MICRODISTRICT = re.compile(r"(?:(?<!\w)(\d{1,2})\s*-?\s*([абвгАБВГ](?![а-яА-Я]))?(?:-?(?:й|ый|ой))?\s*(?:мкр\w*|микрорай\w*)|(?:мкр\w*|микрорай\w*)\.?\s*№?\s*(\d{1,2})(?!\d)\s*-?\s*([абвгАБВГ](?![а-яА-Я]))?)", re.IGNORECASE)
+LATIN = {"а": "A", "б": "B", "в": "V", "г": "G"}
+
+
+def microdistrict_id(address: str | None) -> str | None:
+    """'мкрн 29а, 38/8' or '14-й микрорайон' -> 'AKTAU-MKR-29A' / 'AKTAU-MKR-14'; None when the address names no microdistrict."""
+    found = MICRODISTRICT.search(address or "")
+    if not found:
+        return None
+    number, letter = (found.group(1), found.group(2)) if found.group(1) else (found.group(3), found.group(4))
+    return f"AKTAU-MKR-{int(number)}{LATIN.get((letter or '').lower(), '')}"
+
+
 def median_for(as_of: str, district_id: str | None = None, rows: tuple[tuple[str, int, str], ...] | None = None) -> tuple[int, str] | None:
     """Brief: the median over the 12 full months before the listing month, for the listing's district.
 
-    Without district rows (our data is city-level only) the city rows are used. No rows in the window: None, the check is skipped.
+    The district's rows are used when they fall in that window; otherwise the city rows. No rows at all: None, check skipped.
     """
     rows = medians() if rows is None else rows
     districts = {r[2] for r in rows}
-    district = district_id if district_id in districts else next((d for d in sorted(districts) if d.endswith("-CITY")), None)
-    if district is None and len(districts) == 1:
-        district = next(iter(districts))
+    city = next((d for d in sorted(districts) if d.endswith("-CITY")), None)
+    if city is None and len(districts) == 1:
+        city = next(iter(districts))
     first, last = _window(as_of[:7])
-    values = sorted(r[1] for r in rows if r[2] == district and first <= r[0] <= last)
+    district = city
+    values = sorted(r[1] for r in rows if r[2] == district_id and first <= r[0] <= last) if district_id in districts else []
+    if values:
+        district = district_id
+    else:
+        values = sorted(r[1] for r in rows if r[2] == city and first <= r[0] <= last)
     if not values:
         return None
     mid = len(values) // 2

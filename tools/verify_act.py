@@ -1,42 +1,34 @@
-"""Verify an evidence act offline: python3 tools/verify_act.py act.html [--public-key docs/act_signing_key.pub]
+"""Verify an evidence act without our server: python3 tools/verify_act.py act.html [--public-key docs/act_signing_key.pub]
 
-Checks three things and prints each result:
+The specialist's cabinet has a "Check act" button that runs the same checks on the server. This command exists for anyone
+who must not depend on our server (a court, a prosecutor, the developer): it needs only this repository and Python.
+Checks and prints each result:
   1. the manifest equals SHA-384 over the record fingerprints listed in the act;
-  2. the act's key_id equals the published public key;
-  3. the ML-DSA-65 signature over the manifest is valid for that key.
-Exit code 0 only when all three hold. Standard library plus the vendored ML-DSA in adal/_vendor/.
+  2. the act file is unchanged: SHA-384 of everything except the signature block equals the signed value (risk, flags,
+     quotes, links and dates are covered; acts signed before 04.12.2026 in format v2 have no such hash);
+  3. the act's key_id equals the published public key;
+  4. the ML-DSA-65 signature over the manifest and the file hash is valid for that key.
+Exit code 0 only when all of them hold. Standard library plus the vendored ML-DSA in adal/_vendor/.
 """
 import argparse
-import html
-import json
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from adal.act import manifest  # noqa: E402
-from adal.pqsign import PUBLIC_KEY_FILE, key_id, published_key, verify_manifest  # noqa: E402
+from adal.act import UnsignedActError, verify_page  # noqa: E402
+from adal.pqsign import PUBLIC_KEY_FILE, published_key  # noqa: E402
 
-BLOCK = re.compile(r'<script type="application/json" id="adal-act">(.*?)</script>', re.DOTALL)
-
-
-def read_block(page: str) -> dict:
-    match = BLOCK.search(page)
-    if not match:
-        raise SystemExit("no signature block in this act: it was issued without a signing key")
-    return json.loads(html.unescape(match.group(1)).replace("<\\/", "</"))
+LABELS = {"manifest": "manifest = SHA-384 of the record fingerprints",
+          "content": "the act file is unchanged (SHA-384 of everything except the signature block)",
+          "key": "key_id matches the published public key",
+          "signature": "ML-DSA-65 signature is valid"}
 
 
 def check(page: str, public_key: bytes) -> list[tuple[str, bool]]:
-    data = read_block(page)
-    root = data.get("manifest", "")
-    return [
-        ("manifest = SHA-384 of the record fingerprints", manifest(data.get("records", [])) == root),
-        ("key_id matches the published public key", data.get("key_id") == key_id(public_key)),
-        (f"{data.get('algorithm', '?')} signature is valid", verify_manifest(root, data.get("signature", ""), public_key)),
-    ]
+    result = verify_page(page, public_key)
+    return [(LABELS[name], ok) for name, ok in result["checks"].items()]
 
 
 def main() -> int:
@@ -47,9 +39,14 @@ def main() -> int:
     public_key = published_key(args.public_key)
     if not public_key:
         raise SystemExit(f"public key not found: {args.public_key}")
-    results = check(args.act.read_text(encoding="utf-8"), public_key)
+    try:
+        results = check(args.act.read_text(encoding="utf-8"), public_key)
+    except UnsignedActError as error:
+        raise SystemExit(str(error)) from error
     for name, ok in results:
         print(f"{'OK  ' if ok else 'FAIL'} {name}")
+    if len(results) == 3:
+        print("note: act format v2, the signature covers the record fingerprints but not the visible text of the act")
     return 0 if all(ok for _, ok in results) else 1
 
 

@@ -16,7 +16,7 @@
 |---|---|---|---|
 | `listings_train.jsonl`, `listings_val.jsonl` с полями 5.1 | [`data/`](../data/), схема [`schemas/listing.schema.json`](../schemas/listing.schema.json) | `make validate` | ✅ |
 | `registry.csv` с версиями `valid_from`/`valid_to`, `source_ref` с датой обращения | [`data/registry.csv`](../data/registry.csv) | `make validate` | ✅ |
-| `market_prices.csv`: район, месяц, медиана, период, число наблюдений, метод | [`data/market_prices.csv`](../data/market_prices.csv) | открыть файл | 🟡 медиана есть по городу Актау (Бюро национальной статистики), по микрорайонам открытых данных с достаточным числом наблюдений нет; расчёт по району работает, если передать свой файл `--prices` |
+| `market_prices.csv`: район, месяц, медиана, период, число наблюдений, метод | [`data/market_prices.csv`](../data/market_prices.csv) | открыть файл | ✅ город Актау помесячно (Бюро национальной статистики) и 10 микрорайонов (`AKTAU-MKR-…`, медиана стартовых цен застройщиков по 3–6 ЖК из каталогов kapster.kz и korter.kz, 04.12.2026, исходные 67 цен в [`data/sources/newbuild_prices_aktau.csv`](../data/sources/newbuild_prices_aktau.csv), пересчёт `tools/build_district_prices.py`); микрорайон объявления берётся из `district_id` или из адреса ЖК в реестре, без строк в 12-месячном окне — город ([`tests/test_district_prices.py`](../tests/test_district_prices.py)) |
 | CLI `adal check ... --out predictions_val.jsonl`, все поля 5.2, `price_kind` | [`adal/__main__.py`](../adal/__main__.py), [`schemas/prediction.schema.json`](../schemas/prediction.schema.json), [`data/predictions_val.jsonl`](../data/predictions_val.jsonl) | `make predict-local` | ✅ |
 | Учебный пример DEMO-01 даёт ровно ожидаемый ответ | `test_demo_01_matches_the_brief_example` | `pytest -q tests/test_brief_cases.py` | ✅ |
 | Каждая цитата — точная подстрока; своя проверка `validate` | `python3 -m adal validate` | `make validate` | ✅ |
@@ -34,7 +34,7 @@
 | Доля синтетики и метрики по реальным и синтетическим отдельно | [`docs/metrics_val.json`](metrics_val.json), части `real` и `synthetic` | ✅ |
 | Анонимизация `<phone>`, `<name>`, `<url>` | [`data/listings_train.jsonl`](../data/listings_train.jsonl), [`data/listings_val.jsonl`](../data/listings_val.jsonl) | ✅ |
 | Описание разметки, спорные случаи | README, раздел «Данные и разметка»; поля `label_note`, `needs_review` в `data/labels_*.jsonl` | ✅ |
-| Внешнему AI-провайдеру тексты только через API на условиях без обучения; провайдер и условия в README | Alem Plus через API; тексты в наборе уже обезличены, а перед отправкой код ещё раз заменяет телефоны, e-mail, номера карт и ИИН ([`adal/privacy.py`](../adal/privacy.py)) | 🟡 публичных условий хранения данных у Alem Plus мы не нашли; в `make predict` тексты в модель не уходят, гибрид включается только явно (`make predict-llm`) |
+| Внешнему AI-провайдеру тексты только через API на условиях без обучения; провайдер и условия в README | Alem Plus через API; тексты в наборе уже обезличены, а перед отправкой код ещё раз заменяет телефоны, e-mail, номера карт и ИИН ([`adal/privacy.py`](../adal/privacy.py)) | ✅ Alem Plus условий хранения не публикует (проверено 04.12.2026), поэтому требование закрыто без опоры на них: в `make predict` тексты в модель не уходят, гибрид включается только явно (`make predict-llm`) и получает обезличенный текст; модель открыта (Apache-2.0, [astanahub/alemllm](https://huggingface.co/astanahub/alemllm)), и при внедрении её можно развернуть в госконтуре, сменив только `ALEM_URL` |
 
 ## Раздел 7. Требования к проекту
 

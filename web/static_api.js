@@ -105,12 +105,21 @@
     const v = Math.round([...totals][0] / [...areas][0]);
     return v >= lo && v <= hi ? [v, quotes[0]] : null;
   }
-  // Brief: median over the 12 full months before the listing month (city rows: there is no district data), same as adal.signals.median_for.
-  function medianFor(asOf) {
+  // Same as adal.signals.microdistrict_id: "мкрн 29а" -> "AKTAU-MKR-29A".
+  const MKR = /(?:(?<![\p{L}\p{N}_])(\d{1,2})\s*-?\s*([абвг](?!\p{L}))?(?:-?(?:й|ый|ой))?\s*(?:мкр[\p{L}\p{N}_]*|микрорай[\p{L}\p{N}_]*)|(?:мкр[\p{L}\p{N}_]*|микрорай[\p{L}\p{N}_]*)\.?\s*№?\s*(\d{1,2})(?!\d)\s*-?\s*([абвг](?!\p{L}))?)/iu;
+  function microdistrictId(address) {
+    const m = MKR.exec(address || ""); if (!m) return null;
+    const n = m[1] || m[3], l = (m[1] ? m[2] : m[4]) || "";
+    return "AKTAU-MKR-" + parseInt(n, 10) + ({ а: "A", б: "B", в: "V", г: "G" }[l.toLowerCase()] || "");
+  }
+  // Brief: median over the 12 full months before the listing month, for the district when it has rows in that window, else the city; same as adal.signals.median_for.
+  function medianFor(asOf, districtId) {
     const y = +asOf.slice(0, 4), mo = +asOf.slice(5, 7), last = mo > 1 ? [y, mo - 1] : [y - 1, 12], first = last[1] < 12 ? [last[0] - 1, last[1] + 1] : [last[0], 1];
     const f = (a) => `${String(a[0]).padStart(4, "0")}-${String(a[1]).padStart(2, "0")}`, lo = f(first), hi = f(last);
-    const ds = [...new Set(D.medians.map((r) => r[2]))].sort(), d = ds.find((x) => x.endsWith("-CITY")) || (ds.length === 1 ? ds[0] : null);
-    const v = D.medians.filter((r) => r[2] === d && r[0] >= lo && r[0] <= hi).map((r) => r[1]).sort((a, b) => a - b);
+    const ds = [...new Set(D.medians.map((r) => r[2]))].sort(), city = ds.find((x) => x.endsWith("-CITY")) || (ds.length === 1 ? ds[0] : null);
+    const pick = (d) => D.medians.filter((r) => r[2] === d && r[0] >= lo && r[0] <= hi).map((r) => r[1]).sort((a, b) => a - b);
+    let d = districtId, v = districtId && ds.includes(districtId) ? pick(districtId) : [];
+    if (!v.length) { d = city; v = pick(city); }
     if (!v.length) return null;
     const mid = v.length >> 1, val = v.length % 2 ? v[mid] : Math.round((v[mid - 1] + v[mid]) / 2);
     return [val, `${d} ${lo}..${hi} (${v.length} мес.)`];
@@ -145,7 +154,7 @@
     let item = m.complex;
     if (item) { const versions = D.registry.filter((c) => c.complex_id === item.complex_id); item = [...versions].reverse().find((c) => validOn(c, asOf)) || item; }  // the version valid on the ad date
     const inPeriod = !!item && validOn(item, asOf), identified = m.status === "matched", useReg = identified && inPeriod;
-    const quotes = extractRules(text), price = pricePerM2(text), median = medianFor(asOf);
+    const quotes = extractRules(text), price = pricePerM2(text), median = medianFor(asOf, item ? microdistrictId(item.address) : null);
     const anomaly = !!(price && median && price[0] * 4 < 3 * median[0]), mismatch = useReg ? devMismatch(text, item.developer) : "";
     const r = assess({ matchStatus: identified ? "matched" : m.status, construction: useReg ? item.construction_status : "unknown", basis: useReg ? item.basis_status : "unknown",
       textFlags: Object.keys(quotes), developerMismatch: !!mismatch, priceAnomaly: anomaly });
@@ -462,6 +471,9 @@
       let hit = null;
       for (const i of D.feed_items) if ((await fingerprint(i.text || "")) === digest) { hit = i; break; }
       return json({ sha384: digest, recorded: !!hit, captured_at: hit ? hit.fetched_at : null, url: hit ? hit.url : null });
+    }
+    if (path === "/api/act/verify") {
+      return json({ error: lang === "kk" ? "Акт қолтаңбасын серверлік нұсқа тексереді немесе python3 tools/verify_act.py командасы." : "Подпись акта проверяет серверная версия или команда python3 tools/verify_act.py." }, 501);
     }
     if (path === "/api/anchor") {
       if (!specialist) return json({ error: "specialist access only" }, 401);

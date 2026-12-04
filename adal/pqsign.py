@@ -1,7 +1,8 @@
 """Post-quantum signature of an evidence act: ML-DSA-65 (NIST FIPS 204, security category 3).
 
-The act's manifest (SHA-384 over the record fingerprints) is signed with the department's key, so anyone with the published
-public key can check who issued the act and that it was not changed, and a quantum computer cannot forge the signature
+The act's manifest (SHA-384 over the record fingerprints) and the SHA-384 of the whole act file (everything except the
+signature block itself: risk, flags, quotes, links, dates) are signed with the system's key (a demo key of the developer, not a government key; on adoption the department creates its own), so anyone with the published
+public key can check who issued the act and that not a single character of it was changed, and a quantum computer cannot forge the signature
 (unlike Ed25519, which Solana still uses for the timestamp).
 
 Implementation: dilithium-py 1.5.1 by Giacomo Pope (MIT), a pure-Python copy in adal/_vendor/, checked against the NIST ACVP
@@ -31,9 +32,12 @@ class SigningKeyError(ValueError):
     """The configured seed is not 32 bytes of hex."""
 
 
-def message(manifest_hash: str) -> bytes:
-    """What is signed: the same string that goes on chain, so the signature and the timestamp name the same act."""
-    return f"adal:v2:{manifest_hash}".encode("ascii")
+def message(manifest_hash: str, content_hash: str | None = None) -> bytes:
+    """What is signed. v3: the manifest that goes on chain plus the hash of the act file, so the visible text is covered too.
+    v2 (acts signed before 04.12.2026, no content hash): the manifest alone; still verifiable."""
+    if content_hash is None:
+        return f"adal:v2:{manifest_hash}".encode("ascii")
+    return f"adal:v3:{manifest_hash}:{content_hash}".encode("ascii")
 
 
 def parse_seed(text: str) -> bytes:
@@ -62,30 +66,31 @@ def key_id(public_key: bytes) -> str:
     return hashlib.sha384(public_key).hexdigest()
 
 
-def sign_manifest(manifest_hash: str, seed: bytes) -> dict:
+def sign_manifest(manifest_hash: str, seed: bytes, content_hash: str | None = None) -> dict:
     public_key, secret_key = keypair(seed)
-    signature = ML_DSA_65.sign(secret_key, message(manifest_hash), ctx=CONTEXT)   # hedged: fresh randomness from os.urandom
+    signature = ML_DSA_65.sign(secret_key, message(manifest_hash, content_hash), ctx=CONTEXT)   # hedged: fresh randomness
     return {"algorithm": ALGORITHM, "standard": STANDARD, "context": CONTEXT.decode(), "manifest": manifest_hash,
+            **({"content": content_hash} if content_hash else {}),
             "key_id": key_id(public_key), "signature": base64.b64encode(signature).decode("ascii")}
 
 
-def verify_manifest(manifest_hash: str, signature_b64: str, public_key: bytes) -> bool:
+def verify_manifest(manifest_hash: str, signature_b64: str, public_key: bytes, content_hash: str | None = None) -> bool:
     try:
         signature = base64.b64decode(signature_b64, validate=True)
     except ValueError:
         return False
-    return ML_DSA_65.verify(public_key, message(manifest_hash), signature, ctx=CONTEXT)
+    return ML_DSA_65.verify(public_key, message(manifest_hash, content_hash), signature, ctx=CONTEXT)
 
 
 def published_key(path: Path = PUBLIC_KEY_FILE) -> bytes | None:
-    """The department's public key as published in the repository (hex, comment lines start with #)."""
+    """The signing public key as published in the repository (hex, comment lines start with #)."""
     if not path.exists():
         return None
     lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
     return bytes.fromhex("".join(lines)) if lines else None
 
 
-def sign_if_configured(manifest_hash: str) -> dict | None:
+def sign_if_configured(manifest_hash: str, content_hash: str | None = None) -> dict | None:
     """Signature block for the act, or None when no key is configured (the act stays valid, just unsigned)."""
     seed = configured_seed()
-    return sign_manifest(manifest_hash, seed) if seed else None
+    return sign_manifest(manifest_hash, seed, content_hash) if seed else None

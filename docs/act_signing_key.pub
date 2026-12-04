@@ -1,4 +1,4 @@
-# ML-DSA-65 (NIST FIPS 204) public key of the department, used to verify evidence acts.
+# ML-DSA-65 (NIST FIPS 204) public key of the Adal Baspana system (demo key of the developer, not a government key), used to verify evidence acts.
 # key_id (SHA-384 of the key bytes): 0c6d4b52303e4881ed8e2ce8bd280dcf58a2b6b85000818eeeb1f33528f79829a4be8260f8afee5712d35c3c0ed32a64
 # Verify an act: python3 tools/verify_act.py act.html
 910bc8cb4755970a85ef4af54e419b44cabb8267f996d08213619258bb4830ce17a26ecc74460517e2266fa7a836b18b

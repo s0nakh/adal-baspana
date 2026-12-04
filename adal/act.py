@@ -10,6 +10,8 @@ It is a reference for the specialist, not a procedural document.
 import hashlib
 import html
 import json
+import re
+from collections.abc import Callable
 from datetime import datetime, timezone
 
 from adal.timefmt import LABEL, local
@@ -25,16 +27,16 @@ TEXT = {
            "found": "найдено", "missing": "в тексте не найдено", "partial": "номер без даты", "none": "нет цитат", "disc": "Документ подготовлен автоматически, носит справочный характер и требует оценки специалиста и юриста. Отсутствие сведений в тексте не доказывает нарушения: они могут быть на изображении.",
            "law": ["Ст. 7 Закона РК № 486-V: деньги дольщиков можно привлекать только способами, перечисленными в законе; иные способы запрещены.", "Ст. 23: реклама должна содержать номер и дату разрешения акимата или договора гарантии, сведения о застройщике и об уполномоченной компании.", "Ст. 41: ответственность за нарушение законодательства о долевом участии."],
            "nolink": "ссылки на источник нет (запись из загруженного файла)", "chain": "Отметка времени в блокчейне Solana", "chainhow": "В транзакции (программа Memo) записана контрольная сумма акта в виде:",
-           "pq": "Постквантовая подпись Управления", "pqalg": "Алгоритм", "pqkey": "Отпечаток открытого ключа (SHA-384)", "pqsig": "Подпись (base64)",
-           "pqhow": "Как проверить подпись: сохраните акт как файл и выполните python3 tools/verify_act.py акт.html; открытый ключ Управления опубликован в docs/act_signing_key.pub. Подпись ML-DSA не подделать и на квантовом компьютере."},
+           "pq": "Постквантовая подпись системы Adal Baspana (демонстрационный ключ)", "pqalg": "Алгоритм", "pqkey": "Отпечаток открытого ключа (SHA-384)", "pqsig": "Подпись (base64)",
+           "pqhow": "Как проверить подпись: в кабинете специалиста нажмите «Проверить акт» и выберите сохранённый файл; без нашего сервера проверка выполняется командой python3 tools/verify_act.py акт.html. Открытый ключ опубликован в docs/act_signing_key.pub. Это демонстрационный ключ разработчика системы, а не ключ государственного органа: подпись подтверждает только, что акт сформирован этой системой и после этого не изменён. При внедрении Управление создаёт собственный ключ и публикует его открытую часть. Подпись ML-DSA не подделать и на квантовом компьютере."},
     "kk": {"title": "ТК жарнамасын анықтау актісі", "sub": "Ашық көздерді автоматты бақылау анықтамасы", "when": "Жасалған уақыты", "n": "Жазба саны", "src": "Дереккөз", "cap": "Тіркелген уақыты",
            "hash": "SHA-384 бақылау сомасы", "quotes": "Дәйексөздер", "art23": "Жарнамаға қойылатын 23-бап талаптары", "reg": "Реестр", "basis": "Құқықтық негіз", "manifest": "Акт бақылау сомасы",
            "how": "Тексеру: жазба мәтініндегі бос орындар мен жол үзілімдерін жалғыз бос орынға келтіріп, SHA-384 есептеңіз; мән сәйкес келуі тиіс. Акт бақылау сомасы жазбалар бақылау сомаларының сұрыпталған тізімінен (жол үзілімімен біріктірілген) алынған SHA-384.",
            "found": "табылды", "missing": "мәтінде табылмады", "partial": "нөмір бар, күні жоқ", "none": "дәйексөз жоқ", "disc": "Құжат автоматты түрде жасалған, анықтамалық сипатта және маман мен заңгердің бағалауын қажет етеді. Мәтінде мәліметтің болмауы бұзушылықты дәлелдемейді: олар суретте болуы мүмкін.",
            "law": ["ҚР № 486-V Заңының 7-бабы: үлескерлердің ақшасын тек заңда көрсетілген тәсілдермен тартуға болады; басқа тәсілдерге тыйым салынған.", "23-бап: жарнамада әкімдік рұқсатының немесе кепілдік шартының нөмірі мен күні, құрылысшы және уәкілетті компания туралы мәліметтер болуы тиіс.", "41-бап: үлестік қатысу туралы заңнаманы бұзғаны үшін жауапкершілік."],
            "nolink": "дереккөзге сілтеме жоқ (жүктелген файлдағы жазба)", "chain": "Solana блокчейніндегі уақыт белгісі", "chainhow": "Транзакцияда (Memo бағдарламасы) акт бақылау сомасы мына түрде жазылған:",
-           "pq": "Басқарманың постквантты қолтаңбасы", "pqalg": "Алгоритм", "pqkey": "Ашық кілт ізі (SHA-384)", "pqsig": "Қолтаңба (base64)",
-           "pqhow": "Қолтаңбаны тексеру: актіні файл ретінде сақтап, python3 tools/verify_act.py акт.html орындаңыз; Басқарманың ашық кілті docs/act_signing_key.pub ішінде жарияланған. ML-DSA қолтаңбасын кванттық компьютерде де жасауға болмайды."},
+           "pq": "Adal Baspana жүйесінің постквантты қолтаңбасы (демонстрациялық кілт)", "pqalg": "Алгоритм", "pqkey": "Ашық кілт ізі (SHA-384)", "pqsig": "Қолтаңба (base64)",
+           "pqhow": "Қолтаңбаны тексеру: маман кабинетінде «Актіні тексеру» батырмасын басып, сақталған файлды таңдаңыз; біздің серверсіз тексеру python3 tools/verify_act.py акт.html командасымен орындалады. Ашық кілт docs/act_signing_key.pub ішінде жарияланған. Бұл мемлекеттік органның емес, жүйе әзірлеушісінің демонстрациялық кілті: қолтаңба актіні осы жүйе жасағанын және содан кейін өзгертілмегенін ғана растайды. Енгізу кезінде Басқарма өз кілтін жасап, оның ашық бөлігін жариялайды. ML-DSA қолтаңбасын кванттық компьютерде де жасауға болмайды."},
 }
 STYLE = ("body{font:14px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#15171c;max-width:820px;margin:32px auto;padding:0 20px}h1{font-size:26px;letter-spacing:-.02em;margin:0}"
          ".sub{color:#5a5e69;margin:4px 0 18px}.rec{border-top:1.5px solid #15171c;padding:16px 0;break-inside:avoid}.rec h2{font-size:17px;margin:0 0 6px}dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin:8px 0}"
@@ -50,18 +52,67 @@ def manifest(hashes: list[str]) -> str:
     return hashlib.sha384("\n".join(sorted(hashes)).encode("utf-8")).hexdigest()
 
 
-def _signature_block(signature: dict, root: str, hashes: list[str], t: dict) -> str:
-    """Visible signature plus a JSON block for tools/verify_act.py; shown only when it signs this very manifest."""
-    if signature.get("manifest") != root:
+SIGNATURE_MARK = "<!--adal-signature-->"
+SIGNED_REGION = re.compile(r"<!--adal-signature:begin-->.*?<!--adal-signature:end-->", re.DOTALL)
+
+
+def content_hash(page: str) -> str:
+    """SHA-384 of the act file with its signature block cut out (escaped text can never contain "<!--", so the cut is exact)."""
+    return hashlib.sha384(SIGNED_REGION.sub(SIGNATURE_MARK, page, count=1).encode("utf-8")).hexdigest()
+
+
+def _signature_block(signature: dict, root: str, content: str, hashes: list[str], t: dict) -> str:
+    """Visible signature plus a JSON block for tools/verify_act.py; shown only when it signs this very act."""
+    if signature.get("manifest") != root or signature.get("content") != content:
         return ""
     esc = html.escape
-    data = {"version": 2, "hash": "SHA-384", "records": sorted(hashes), "manifest": root,
+    data = {"version": 3, "hash": "SHA-384", "records": sorted(hashes), "manifest": root, "content": content,
             **{key: signature[key] for key in ("algorithm", "standard", "context", "key_id", "signature")}}
     payload = json.dumps(data, ensure_ascii=True).replace("</", "<\\/")
     return (f"<div><b>{esc(t['pq'])}</b></div><dl><dt>{esc(t['pqalg'])}</dt><dd>{esc(signature['algorithm'])} ({esc(signature['standard'])})</dd>"
             f"<dt>{esc(t['pqkey'])}</dt><dd><code>{esc(signature['key_id'])}</code></dd></dl>"
             f"<details><summary>{esc(t['pqsig'])}</summary><code style=\"word-break:break-all\">{esc(signature['signature'])}</code></details>"
             f"<p>{esc(t['pqhow'])}</p><script type=\"application/json\" id=\"adal-act\">{payload}</script>")
+
+
+def _with_signature(page: str, signature: dict | None, root: str, hashes: list[str], t: dict) -> str:
+    block = _signature_block(signature, root, content_hash(page), hashes, t) if signature else ""
+    return page.replace(SIGNATURE_MARK, f"<!--adal-signature:begin-->{block}<!--adal-signature:end-->" if block else "", 1)
+
+
+SIGNATURE_BLOCK = re.compile(r'<script type="application/json" id="adal-act">(.*?)</script>', re.DOTALL)
+class UnsignedActError(ValueError):
+    """The file carries no readable signature block: issued without a key, not an act, or the block was damaged."""
+
+
+def read_signature_block(page: str) -> dict:
+    match = SIGNATURE_BLOCK.search(page)
+    if not match:
+        raise UnsignedActError("no signature block: the act was issued without a signing key or this is not an act")
+    try:
+        data = json.loads(html.unescape(match.group(1)).replace("<\\/", "</"))
+    except ValueError as error:
+        raise UnsignedActError(f"signature block is damaged: {error}") from error
+    if not isinstance(data, dict):
+        raise UnsignedActError("signature block is damaged: not an object")
+    return data
+
+
+def verify_page(page: str, public_key: bytes) -> dict:
+    """Checks of a saved act: the manifest over the listed records, the file itself (v3), the key it names, the ML-DSA signature.
+    A v2 act (signed before 04.12.2026) has no file hash: its signature covers the record fingerprints only."""
+    from adal.pqsign import key_id, verify_manifest   # local: pqsign is only needed when an act is verified
+    data = read_signature_block(page)
+    root = str(data.get("manifest", ""))
+    records = data.get("records") if isinstance(data.get("records"), list) else []
+    content = str(data["content"]) if data.get("content") else None
+    results = {"manifest": manifest([str(h) for h in records]) == root}
+    if content:
+        results["content"] = content_hash(page) == content
+    results["key"] = data.get("key_id") == key_id(public_key)
+    results["signature"] = verify_manifest(root, str(data.get("signature", "")), public_key, content)
+    return {"ok": all(results.values()), "checks": results, "algorithm": str(data.get("algorithm", "")),
+            "version": 3 if content else 2, "records": len(records), "manifest": root}
 
 
 def _registry_line(entry: dict, registry: list[Complex], lang: str) -> str:
@@ -74,7 +125,8 @@ def _registry_line(entry: dict, registry: list[Complex], lang: str) -> str:
 
 
 def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime | None = None, anchor: dict | None = None,
-          signature: dict | None = None) -> str:
+          signer: Callable[[str, str], dict | None] | None = None) -> str:
+    """The act as one HTML file. signer(manifest, content_hash) returns the ML-DSA signature block or None (unsigned act)."""
     lang = lang if lang in TEXT else "ru"
     t, lab, req = TEXT[lang], LABELS[lang], labels(lang)
     now = now or datetime.now(timezone.utc)
@@ -105,8 +157,8 @@ def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime
         note = (f"<p><b>{esc(t['chain'])}</b>: {esc(anchor['cluster'])} · <a href=\"{esc(anchor['explorer'])}\">{esc(anchor['signature'][:24])}…</a> · {esc(local(anchor.get('anchored_at', '')))} ({tz}). "
                 f"{esc(t['chainhow'])} <code>{esc(anchor['memo'])}</code></p>")
     law = "".join(f"<li>{esc(x)}</li>" for x in t["law"])
-    signed = _signature_block(signature, root, hashes, t) if signature else ""
-    return (f"<!doctype html><html lang=\"{lang}\"><meta charset=\"utf-8\"><title>{esc(t['title'])}</title><style>{STYLE}</style><body>"
+    page = (f"<!doctype html><html lang=\"{lang}\"><meta charset=\"utf-8\"><title>{esc(t['title'])}</title><style>{STYLE}</style><body>"
             f"<h1>{esc(t['title'])}</h1><div class=\"sub\">{esc(t['sub'])} · {esc(t['when'])}: {local(now)} ({tz}) · {esc(t['n'])}: {len(entries)}</div>"
             f"<div><b>{esc(t['basis'])}</b></div><ul>{law}</ul>{''.join(parts)}"
-            f"<div class=\"foot\"><div><b>{esc(t['manifest'])}</b>: <code>{root}</code></div>{note}{signed}<p>{esc(t['how'])}</p><p>{esc(t['disc'])}</p></div></body></html>")
+            f"<div class=\"foot\"><div><b>{esc(t['manifest'])}</b>: <code>{root}</code></div>{note}{SIGNATURE_MARK}<p>{esc(t['how'])}</p><p>{esc(t['disc'])}</p></div></body></html>")
+    return _with_signature(page, signer(root, content_hash(page)) if signer else None, root, hashes, t)

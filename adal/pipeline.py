@@ -8,7 +8,7 @@ from adal.llm import LlmConfig
 from adal.match import Complex, MatchResult, load_registry, match_complex
 from adal.price import is_price_anomaly
 from adal.risk import assess
-from adal.signals import PRICE_MAX, PRICE_MIN, developer_mismatch, median_for, price_per_m2
+from adal.signals import PRICE_MAX, PRICE_MIN, developer_mismatch, median_for, microdistrict_id, price_per_m2
 
 DEPOSIT = re.compile(r"первоначальн\w* взнос|перв\w* взнос|бастапқы жарна|алғашқы жарна", re.IGNORECASE)
 PER_M2 = re.compile(r"(тг|₸|тенге)\s*/?\s*м[²2]|за\s*м[²2]|м[²2]\s*[-–—]\s*\d", re.IGNORECASE)
@@ -135,6 +135,7 @@ def check(text: str, *, listing_id: str = "-", published_at: str | None = None,
     flags_quotes, engine = (flags_override, "override") if flags_override is not None else extract(text, llm)
     price_kzt, area_m2 = _number(price_kzt), _number(area_m2)
     price_kind = _price_kind(text, flags_quotes, price_kzt, area_m2)
+    district_id = district_id or (microdistrict_id(item.address) if item else None)   # the complex's microdistrict when the listing names none
     price_evidence = _price_signal(text, price_kind, price_kzt, area_m2, median_for(as_of.isoformat(), district_id, prices), as_of.isoformat()[:7])
     anomaly = price_evidence is not None
     mismatch = developer_mismatch(text, item.developer) if use_registry else ""

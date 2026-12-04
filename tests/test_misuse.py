@@ -256,3 +256,16 @@ def test_the_journal_names_the_resident_and_links_the_report(server):
     status, log = call(server, "/api/audit", token=login(server))
     entry = next(e for e in reversed(log["entries"]) if e["action"] == "signal")
     assert status == 200 and entry["actor"] == "resident" and entry["detail"]["record"].startswith("u:s-")
+
+
+def test_saved_act_is_checked_by_the_server_without_login(server):
+    from adal import pqsign
+    from adal.act import build
+    entry = {"title": "ЖК Тест", "text": "ЖК Тест: бронь", "prediction": {"risk": "red", "flags": ["early_booking"], "evidence": []}}
+    forged = build([entry], [], "ru", signer=lambda root, content: pqsign.sign_manifest(root, bytes(32), content))
+    status, body = call(server, "/api/act/verify", raw=forged.encode(), headers={"Content-Type": "text/html"})
+    assert status == 200 and body["ok"] is False and body["checks"] == {"manifest": True, "content": True, "key": False, "signature": False}
+    status, body = call(server, "/api/act/verify", raw=build([entry], [], "ru").encode(), headers={"Content-Type": "text/html"})
+    assert (status, body) == (200, {"ok": False, "unsigned": True})
+    status, body = call(server, "/api/act/verify?lang=kk", raw=b"", headers={"Content-Type": "text/html"})
+    assert status == 400 and "2 МБ" in body["error"]

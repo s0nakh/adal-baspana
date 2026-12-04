@@ -24,8 +24,8 @@ from adal.monitor import Scan, load_feed
 from datetime import datetime, timedelta, timezone
 
 from adal import audit, hfsync, state
-from adal.act import build as build_act, fingerprint, manifest
-from adal.pqsign import SigningKeyError, sign_if_configured
+from adal.act import UnsignedActError, build as build_act, fingerprint, manifest, verify_page as verify_act_page
+from adal.pqsign import SigningKeyError, published_key, sign_if_configured
 from adal.solana import anchor as anchor_hash
 from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
@@ -271,6 +271,15 @@ def act_manifest(entries: list[dict]) -> str:
     return manifest([fingerprint(e.get("text", "")) for e in entries])
 
 
+def _act_signer(root: str, content: str) -> dict | None:
+    """ML-DSA signature of the act, or None. A broken key must not hide the act: it is issued unsigned and the log says why."""
+    try:
+        return sign_if_configured(root, content)
+    except SigningKeyError as error:
+        print(f"act signature skipped: {error}", flush=True)
+        return None
+
+
 def latest_anchor(root: str) -> dict | None:
     if not ANCHORS.exists():
         return None
@@ -420,12 +429,7 @@ class Handler(BaseHTTPRequestHandler):
             entries = act_entries(query.get("id", [""])[0])
             audit.log("act", {"records": len(entries), "single": bool(query.get("id", [""])[0]), **({"record": query["id"][0]} if query.get("id", [""])[0] else {})})
             root = act_manifest(entries)
-            try:
-                signature = sign_if_configured(root)
-            except SigningKeyError as error:   # a broken key must not hide the act: issue it unsigned and say why in the log
-                print(f"act signature skipped: {error}", flush=True)
-                signature = None
-            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root), signature=signature).encode("utf-8"), "text/html; charset=utf-8")
+            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root), signer=_act_signer).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/report":
             audit.log("report", {"format": query.get("format", ["html"])[0]})
             report = briefing(REGISTRY, load_feed(), lang)
@@ -436,6 +440,23 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, briefing_html(report).encode("utf-8"), "text/html; charset=utf-8")
         else:
             self._json({"error": "Не найдено"}, 404)
+
+    def _verify_act(self) -> None:
+        """Check a saved act file against the published key. Open to anyone: the key is public, nothing is stored."""
+        kk = "lang=kk" in self.path
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0 or length > MAX_UPLOAD:
+            self._json({"error": "Файл бос немесе 2 МБ-тан үлкен" if kk else "Файл пустой или больше 2 МБ"}, 400)
+            return
+        public_key = published_key()
+        if not public_key:
+            self._json({"error": "Ашық кілт жарияланбаған" if kk else "Открытый ключ системы не опубликован"}, 503)
+            return
+        page = self.rfile.read(length).decode("utf-8", errors="replace")
+        try:
+            self._json(verify_act_page(page, public_key))
+        except UnsignedActError:
+            self._json({"ok": False, "unsigned": True})
 
     def _body(self) -> dict | None:
         length = int(self.headers.get("Content-Length", "0"))
@@ -477,6 +498,9 @@ class Handler(BaseHTTPRequestHandler):
     def _post(self) -> None:
         if self.path == "/api/telegram":
             self._telegram()
+            return
+        if self.path.split("?", 1)[0] == "/api/act/verify":
+            self._verify_act()
             return
         if self.path == "/api/auth":
             body = self._body()

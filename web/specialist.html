@@ -164,9 +164,13 @@ td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
             <button class="btn" type="button" data-dl="/api/export/json" data-name="adal-baspana.json" data-i="json"></button>
             <button class="btn" type="button" data-doc="/api/report" data-i="brief"></button>
             <button class="btn" type="button" data-doc="/api/act" data-i="act"></button>
+            <button class="btn" type="button" data-dl="/api/act" data-name="akt-vyyavleniya-{date}.html" data-i="act_dl"></button>
+            <button class="btn" type="button" id="actCheckBtn" data-i="act_check"></button>
+            <input type="file" id="actFile" accept=".html,.htm,text/html" hidden>
             <button class="btn" type="button" id="anchorBtn" data-i="anchor"></button>
           </div>
           <p class="mute small" id="anchorOut" data-i="anchor_p"></p>
+          <p class="mute small" id="actCheckOut" aria-live="polite"></p>
           <div class="scanlog" id="scanlog"></div>
           <p class="sub-h" data-i="queue_h"></p>
           <div class="q-chips" id="queue"></div>
@@ -259,7 +263,7 @@ ru: {
   st: [["registry", "ЖК в реестре"], ["problem", "без основания продажи"], ["high", "проверить первыми"], ["items", "записей в ленте"]],
   ad23_h: "Реклама по ст. 23", ad23_t: "публикаций застройщиков без номера и даты разрешения в тексте (из {n} проверенных). Это повод запросить документы, сведения могут быть на картинке.",
   prio_h: "Приоритет записей", pr: { high: "высокий", medium: "средний", low: "низкий" },
-  do_h: "Действия", scan: "Сканировать источники", scanning: "Сканирую…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Акт выявления", anchor: "Записать акт в Solana", anchor_p: "Отпечаток SHA-384 акта по записям высокого приоритета уходит в блокчейн Solana: потом можно доказать, что акт не меняли. Сам акт подписан постквантовой подписью ML-DSA-65 Управления.", anchored: "Записано в Solana:", already: "Этот акт уже записан:",
+  do_h: "Действия", scan: "Сканировать источники", scanning: "Сканирую…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Акт выявления", act_dl: "Скачать акт", act_check: "Проверить акт", act_checking: "Проверяю подпись…", act_ok: "Акт подлинный: подпись ML-DSA-65 системы верна, в файле не изменено ни одного символа.", act_bad: "Акт не прошёл проверку:", act_unsigned: "В файле нет подписи системы: акт выдан без ключа или это не акт.", act_records: "записей", act_v2: "Акт старого формата (до 04.12.2026): подпись верна, но она защищает только отпечатки записей, а не текст акта.", act_ck: { manifest: "контрольная сумма записей", content: "текст акта изменён", key: "ключ не совпадает с опубликованным", signature: "подпись не сходится" }, anchor: "Записать акт в Solana", anchor_p: "Отпечаток SHA-384 акта по записям высокого приоритета уходит в блокчейн Solana: потом можно доказать, что акт не меняли. Сам акт подписан постквантовой подписью ML-DSA-65 (демонстрационный ключ системы).", anchored: "Записано в Solana:", already: "Этот акт уже записан:",
   queue_h: "Жители искали, а в реестре нет", queue_empty: "Очередь пуста.", to_reg: "в реестр →",
   v_feed: "Лента", feed_p: "Записи из открытых источников, сверенные с реестром на дату публикации. Нажмите строку, чтобы увидеть текст с цитатами.",
   search_ph: "Поиск по тексту, ЖК, застройщику", all: "Все приоритеты", f23: "без реквизитов по ст. 23",
@@ -295,7 +299,7 @@ kk: {
   st: [["registry", "реестрдегі ТК"], ["problem", "сату негіздемесі жоқ"], ["high", "алдымен тексеру"], ["items", "лентадағы жазба"]],
   ad23_h: "23-бап бойынша жарнама", ad23_t: "мәтінінде рұқсат нөмірі мен күні жоқ құрылысшы жарияланымдары ({n} тексерілгеннің ішінде). Бұл құжат сұрауға себеп, мәліметтер суретте болуы мүмкін.",
   prio_h: "Жазбалардың басымдығы", pr: { high: "жоғары", medium: "орташа", low: "төмен" },
-  do_h: "Әрекеттер", scan: "Дереккөздерді сканерлеу", scanning: "Сканерлеп жатырмын…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Анықтау актісі", anchor: "Актіні Solana-ға жазу", anchor_p: "Жоғары басымдықтағы жазбалар актісінің SHA-384 ізі Solana блокчейніне жазылады: кейін актінің өзгермегенін дәлелдеуге болады. Актінің өзіне Басқарманың ML-DSA-65 постквантты қолтаңбасы қойылады.", anchored: "Solana-ға жазылды:", already: "Бұл акт бұрын жазылған:",
+  do_h: "Әрекеттер", scan: "Дереккөздерді сканерлеу", scanning: "Сканерлеп жатырмын…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Анықтау актісі", act_dl: "Актіні жүктеу", act_check: "Актіні тексеру", act_checking: "Қолтаңбаны тексеріп жатырмын…", act_ok: "Акт түпнұсқа: жүйенің ML-DSA-65 қолтаңбасы дұрыс, файлда бірде-бір таңба өзгертілмеген.", act_bad: "Акт тексеруден өтпеді:", act_unsigned: "Файлда жүйенің қолтаңбасы жоқ: акт кілтсіз берілген немесе бұл акт емес.", act_records: "жазба", act_v2: "Ескі форматтағы акт (04.12.2026 дейін): қолтаңба дұрыс, бірақ ол акт мәтінін емес, тек жазба іздерін қорғайды.", act_ck: { manifest: "жазбалардың бақылау сомасы", content: "акт мәтіні өзгертілген", key: "кілт жарияланған кілтпен сәйкес емес", signature: "қолтаңба сәйкес емес" }, anchor: "Актіні Solana-ға жазу", anchor_p: "Жоғары басымдықтағы жазбалар актісінің SHA-384 ізі Solana блокчейніне жазылады: кейін актінің өзгермегенін дәлелдеуге болады. Актінің өзіне ML-DSA-65 постквантты қолтаңбасы қойылады (жүйенің демонстрациялық кілті).", anchored: "Solana-ға жазылды:", already: "Бұл акт бұрын жазылған:",
   queue_h: "Тұрғындар іздеді, реестрде жоқ", queue_empty: "Кезек бос.", to_reg: "реестрге →",
   v_feed: "Лента", feed_p: "Жариялану күніне реестрмен салыстырылған ашық дереккөздердегі жазбалар. Дәйексөздері бар мәтінді көру үшін жолды басыңыз.",
   search_ph: "Мәтін, ТК, құрылысшы бойынша іздеу", all: "Барлық басымдық", f23: "23-бап деректемелерінсіз",
@@ -408,7 +412,7 @@ document.addEventListener("click", async (e) => {
   e.preventDefault();
   try {
     if (act) { const href = act.getAttribute("href"); const b = await fetchBlob(href.split("?")[0] + (href.includes("format=md") ? "?format=md" : "")); return save(b, href.includes("xlsx") ? "adal-baspana.xlsx" : href.includes("format=md") ? "briefing.md" : href.includes("report") ? "briefing.html" : "adal-baspana.json", href.includes("report") && !href.includes("md")); }
-    if (dl) return save(await fetchBlob(dl.dataset.dl), dl.dataset.name, false);
+    if (dl) return save(await fetchBlob(dl.dataset.dl), dl.dataset.name.replace("{date}", new Date().toISOString().slice(0, 10)), false);
     const w = window.open("", "_blank"); const b = await fetchBlob(doc.dataset.doc);
     if (w) { w.location = URL.createObjectURL(b); AB.toast(t().doc_open); } else save(b, "document.html", true);
   } catch (x) { AB.toast(t().err + x.message); }
@@ -418,6 +422,23 @@ function save(blob, name, openIt) {
   if (openIt) { window.open(url, "_blank"); return; }
   const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
+
+/* Check a saved act: the server recomputes the manifest and verifies the ML-DSA-65 signature with the published key */
+$("actCheckBtn").addEventListener("click", () => $("actFile").click());
+$("actFile").addEventListener("change", async () => {
+  const file = $("actFile").files[0]; $("actFile").value = "";
+  if (!file) return;
+  const out = $("actCheckOut"), x = t();
+  out.textContent = x.act_checking;
+  try {
+    const res = await fetch("/api/act/verify?lang=" + LANG, { method: "POST", headers: { "Content-Type": "text/html; charset=utf-8" }, body: await file.text() });
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.error || res.statusText);
+    if (r.unsigned) { out.textContent = x.act_unsigned; return; }
+    const failed = Object.keys(r.checks).filter((k) => !r.checks[k]).map((k) => x.act_ck[k]);
+    out.textContent = r.ok && r.version === 2 ? x.act_v2 : r.ok ? x.act_ok + " " + r.records + " " + x.act_records + " · SHA-384 " + r.manifest.slice(0, 16) + "…" : x.act_bad + " " + failed.join(", ");
+  } catch (e) { out.textContent = x.err + e.message; }
+});
 
 /* Solana: only the act's SHA-384 goes on chain */
 $("anchorBtn").addEventListener("click", async () => {
@@ -471,7 +492,8 @@ function openItem(id) {
     (i.kind === "signal" ? '<div style="margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--acc-soft);border:1px solid rgba(255,154,46,.35);font-size:13.5px"><b>' + esc(x.sig_h) + "</b><br>" + esc(i.source || "") + (i.reports > 1 ? " · " + esc(x.reports) + " " + i.reports : "") + "<ol style=\"margin:6px 0 0;padding-left:18px\">" + x.sig_steps.map((st) => "<li>" + esc(st) + "</li>").join("") + "</ol></div>" : "") +
     '<p class="sub-h">' + esc(x.text) + '</p><div class="quoted">' + annotate(i.text || "", quotes) + "</div>" +
     (i.ad23 ? '<p class="sub-h">' + esc(x.ad23) + "</p>" + i.ad23.map((r) => "<div>" + (r.state === "found" ? "✓ " : "✕ ") + esc(lab[r.id] || r.id) + "</div>").join("") : "") +
-    '<div class="acts" style="margin-top:18px">' + (i.url ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(i.url) + '">' + esc(x.source) + "</a>" : "") + '<button class="btn sm" type="button" data-doc="/api/act?id=' + encodeURIComponent(i.id) + '">' + esc(x.act_one) + "</button></div>");
+    '<div class="acts" style="margin-top:18px">' + (i.url ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(i.url) + '">' + esc(x.source) + "</a>" : "") + '<button class="btn sm" type="button" data-doc="/api/act?id=' + encodeURIComponent(i.id) + '">' + esc(x.act_one) + "</button>"
+    + '<button class="btn sm" type="button" data-dl="/api/act?id=' + encodeURIComponent(i.id) + '" data-name="akt-vyyavleniya-{date}.html">' + esc(x.act_dl) + "</button></div>");
 }
 function drawer(html) { $("dbody").innerHTML = html; $("drawer").classList.add("open"); $("shade").hidden = false; $("dclose").focus(); }
 function closeDrawer() { $("drawer").classList.remove("open"); $("shade").hidden = true; }
