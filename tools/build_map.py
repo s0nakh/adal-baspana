@@ -1,7 +1,7 @@
 """Base of the "map of promises": python3 tools/build_map.py   (about 2 minutes, needs internet, no key)
 
 1. A satellite picture of Aktau made by us: the clearest recent Sentinel-2 scene (Copernicus, open licence), 10.24 km square
-   around the city centre, averaged to 20 m per pixel -> web/assets/sat/city.png. No map service, no map library.
+   around the city centre, averaged to 20 m per pixel -> web/assets/sat/city.png, then city.jpg where the system has sips. No map service, no map library.
 2. Where the complexes are: plots of data/sources/complex_locations.csv first, then the pins of the open korter.kz catalogue
    (list pages, allowed by robots.txt), matched to the registry by name.
 Writes data/map.json: the picture, its scene and date, and every complex with its position on the picture in pixels.
@@ -10,6 +10,8 @@ What each complex shows (permit, ads, residents' reports, satellite result) is a
 import csv
 import json
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -28,6 +30,7 @@ CROP = 1024                  # pixels of 10 m
 SHRINK = 2                   # averaged to 20 m per pixel: 512 x 512 picture
 TARGET = ROOT / "data" / "map.json"
 PICTURE = ROOT / "web" / "assets" / "sat" / "city.png"
+JPEG_QUALITY = "72"          # the PNG is about 650 KB; a JPEG of the same picture about 130 KB, so the map opens fast on a phone
 LIST = "https://korter.kz/" + urllib.parse.quote("новостройки-актау")
 USER_AGENT = "Mozilla/5.0 (compatible; adal-baspana/0.3; open catalogue pins)"
 CARD = re.compile(r'\{"buildingId":(\d+),"url":"([^"]+)".*?"name":"([^"]+)","address":"([^"]*)".*?"location":\{"lat":([0-9.]+),"lng":([0-9.]+)\}')
@@ -78,11 +81,22 @@ def catalogue_pins() -> list[dict]:
     return list(pins.values())
 
 
+def smaller(png: Path) -> Path:
+    """A JPEG copy made by the system image tool where there is one (sips on macOS); the PNG stays otherwise."""
+    if not shutil.which("sips"):
+        return png
+    jpeg = png.with_suffix(".jpg")
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", JPEG_QUALITY, str(png), "--out", str(jpeg)], check=True, capture_output=True)
+    png.unlink()
+    return jpeg
+
+
 def main() -> None:
     scene = clearest_scene()
     rgb, side = picture(scene)
     PICTURE.parent.mkdir(parents=True, exist_ok=True)
     PICTURE.write_bytes(satellite.png(rgb, size=side, scale=1))
+    picture_file = smaller(PICTURE)
     registry = load_registry()
     by_id = {c.complex_id: c for c in registry}
     points, placed = [], set()
@@ -104,7 +118,7 @@ def main() -> None:
     inside = [p for p in points if 0 <= p["xy"][0] < side and 0 <= p["xy"][1] < side]
     TARGET.write_text(json.dumps({
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "picture": {"src": "/assets/sat/city.png", "size": side, "metres_per_pixel": 10 * SHRINK, "scene": scene["id"], "date": scene["date"],
+        "picture": {"src": "/assets/sat/" + picture_file.name, "size": side, "metres_per_pixel": 10 * SHRINK, "scene": scene["id"], "date": scene["date"],
                     "credit": "Copernicus Sentinel-2 (ESA), contains modified Copernicus Sentinel data"},
         "points": inside, "outside": [p["name"] for p in points if p not in inside]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{scene['id']} {scene['date']}: {len(inside)} complexes on the map, {sum(1 for p in inside if p['complex_id'])} from the registry; "

@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "web" / "index.html"
 SPECIALIST_PAGE = ROOT / "web" / "specialist.html"
 ASSETS = ROOT / "web" / "assets"
-ASSET_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
+ASSET_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"}
 MAX_BODY = 200_000
 MAX_TEXT = 20_000           # a pasted advertisement is never longer; the rest is cut, not refused
 REGISTRY = load_registry()

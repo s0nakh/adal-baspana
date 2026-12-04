@@ -7,6 +7,10 @@
   },
   "rewrites": [
     {
+      "source": "/specialist",
+      "destination": "/specialist.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/index?__path=/$1"
     }
@@ -15,6 +19,20 @@
     {
       "path": "/api/cron/scan",
       "schedule": "0 4 * * *"
+    }
+  ],
+  "regions": [
+    "fra1"
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

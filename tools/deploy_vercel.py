@@ -2,7 +2,7 @@
 
     python3 tools/deploy_vercel.py
 
-Builds build/vercel/ (api/index.py, adal/, data/, web/, schemas/, vercel.json), creates the project if needed, sets the
+Builds build/vercel/ (api/index.py, adal/, data/, web/, schemas/, vercel.json; the pages and assets also at the root for the CDN), creates the project if needed, sets the
 environment variables, deploys with the Vercel CLI and prints the address. The Netlify site then proxies to it (tools/build_proxy.py).
 """
 import json
@@ -54,6 +54,10 @@ def build() -> None:
     (OUT / "docs").mkdir()
     shutil.copy(ROOT / "docs" / "act_signing_key.pub", OUT / "docs" / "act_signing_key.pub")   # public key for "Check act"
     shutil.copy(ROOT / "vercel.json", OUT / "vercel.json")
+    # the pages and assets also go to the output root: Vercel serves them from its CDN before any rewrite reaches the function
+    for page in ("index.html", "specialist.html"):
+        shutil.copy(ROOT / "web" / page, OUT / page)
+    shutil.copytree(ROOT / "web" / "assets", OUT / "assets", ignore=ignore)
     (OUT / "requirements.txt").write_text("# standard library only\n", encoding="utf-8")
 
 

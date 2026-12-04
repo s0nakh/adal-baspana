@@ -531,7 +531,7 @@ function renderMap() {
   const m = DASH && DASH.map, x = t();
   if (!m || !m.points) { $("mapPic").innerHTML = '<p class="pad mute">' + esc(x.map_none) + "</p>"; $("mapList").innerHTML = ""; $("mapLegend").innerHTML = ""; $("mapCredit").textContent = ""; return; }
   const size = m.picture.size, pts = m.points.slice().reverse();                        // hottest drawn last, on top
-  $("mapPic").innerHTML = '<img src="' + esc(m.picture.src) + '" alt="" width="' + size + '" height="' + size + '">' +
+  $("mapPic").innerHTML = '<img src="' + esc(m.picture.src) + '" alt="" loading="lazy" decoding="async" width="' + size + '" height="' + size + '">' +
     '<svg viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="' + esc(x.v_map) + '">' + pts.map((p) =>
       '<circle tabindex="0" role="button" data-pt="' + m.points.indexOf(p) + '" class="map-pt ' + p.level + '" cx="' + p.xy[0] + '" cy="' + p.xy[1] + '" r="' + pointRadius(p) + '" fill="' + LEVEL_COLOUR[p.level] + '"><title>' + esc(p.name) + "</title></circle>").join("") +
     m.points.filter((p) => p.level !== "grey").map((p) => '<text class="map-lbl" x="' + (p.xy[0] + pointRadius(p) + 3) + '" y="' + (p.xy[1] + 4) + '">' + esc(p.name) + "</text>").join("") + "</svg>";

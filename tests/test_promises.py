@@ -75,4 +75,4 @@ def test_shipped_map_places_every_registry_plot_on_the_picture():
 def test_dashboard_carries_the_map():
     from adal import web
     view = promises.view(web.CITY_MAP, web.REGISTRY, [], web.SATELLITE)
-    assert view["points"] and view["picture"]["src"] == "/assets/sat/city.png"
+    assert view["points"] and view["picture"]["src"] == "/assets/sat/city.jpg"
