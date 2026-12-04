@@ -25,6 +25,17 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 ---
 
+## 🆕 What's new (December 2026)
+
+| | What | Where to see it |
+|---|---|---|
+| 🛰 | **The satellite does not lie.** From open Copernicus Sentinel-2 imagery the system shows whether work is going on at a complex's plot in the last year, with a year-by-year history since 2023. Three complexes without a permit where building is going on now stand out; finished complexes do not | ad check on the site (e.g. SK Towers), record card in the cabinet |
+| 🔏 | **Pictures and act under one signature.** Scene ids and SHA-384 of the pictures are part of the act: the post-quantum ML-DSA-65 signature and the Solana timestamp fix both the text and the pictures; changing any part fails verification | cabinet: "Act", "Check act" |
+| 🖨 | **Act as PDF.** The act file has a "Save as PDF / print" button; the original for signature checks is the HTML | any act from the cabinet |
+| 🚩 | **Repeated resident reports are recognised**, even as a screenshot or retyped: a report count instead of duplicates, a 🚩 mark on an ad already found by the scanner | cabinet feed |
+| 🏘 | **Prices by microdistrict**: medians for 10 Aktau microdistricts from 58 complexes in open catalogues, for the low-price signal | registry and data section |
+| ⚡ | **Faster cabinet**: state sync downloads only changed files, sign-in and the log in about 1 second instead of 7 | specialist cabinet |
+
 ## 🎬 Demo
 
 [![Adal Baspana: checking an ad on a laptop and a phone](docs/preview.png)](https://adal-baspana-zerolatency.netlify.app)

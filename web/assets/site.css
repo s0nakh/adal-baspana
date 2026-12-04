@@ -117,3 +117,5 @@ mark.q { background: rgba(255,154,46,.22); color: var(--ink); border-bottom: 2px
 .sat-v { margin: 10px 0 4px; font-weight: 600; }
 .sat-v.red { color: var(--red); } .sat-v.yel { color: var(--yel); } .sat-v.grn { color: var(--grn); }
 .sat-h { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+.sat-img { position: relative; display: block; width: 128px; height: 128px; }
+.sat-img::after { content: ""; position: absolute; left: 34.4%; top: 34.4%; width: 32.8%; height: 32.8%; border: 2px solid var(--yel); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.55); pointer-events: none; }
