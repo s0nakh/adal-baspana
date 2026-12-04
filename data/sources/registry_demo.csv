@@ -1,0 +1,8 @@
+complex_id,name_variants,address_or_plot,developer,developer_bin,construction_status,basis_status,valid_from,valid_to,source_ref,document_ref
+DEMO-C1,ЖК Демо,учебный адрес: корпус 1,ТОО «Демо»,unknown,building,confirmed_absent,2026-11-01,,"DEMO-R1 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R1
+DEMO-C2,Жасыл Бақ|Жасыл Бак|Zhasyl Bak,"учебный адрес: 50 мкр., уч. 7",ТОО «Демо Құрылыс»,unknown,building,permit,2026-06-01,,"DEMO-R2 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R2
+DEMO-C3,Теңіз Самалы|Тениз Самалы|Teniz Samaly,учебный адрес: 33 мкр.,ТОО «Демо Гарант»,unknown,building,guarantee,2026-05-01,,"DEMO-R3 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R3
+DEMO-C4,Ақ Желкен|Ак Желкен|Ak Zhelken,учебный адрес: 27 мкр.,ТОО «Демо Строй»,unknown,completed,permit,2026-03-01,,"DEMO-R4 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R4
+DEMO-C5,Шұғыла|Шугыла|Shugyla,учебный адрес: 26 мкр.,ТОО «Демо Проблем»,unknown,problem,unknown,2026-04-01,,"DEMO-R5 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R5
+DEMO-C6,Арай Резиденс|Aray Residence,учебный адрес: 37 мкр.,ТОО «Демо Арай»,unknown,building,confirmed_absent,2026-07-01,2026-10-01,"DEMO-R6 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R6
+DEMO-C6,Арай Резиденс|Aray Residence,учебный адрес: 37 мкр.,ТОО «Демо Арай»,unknown,building,permit,2026-10-01,,"DEMO-R7 (synthetic: учебная запись по ТЗ (раздел 5.2 и Приложение А), не реальный ЖК)",DEMO-R7

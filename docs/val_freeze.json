@@ -1,0 +1,98 @@
+{
+  "rule": "The validation split is fixed before any rule or model change and is not used to tune rules, prompts or the model.",
+  "sha256": {
+    "listings_val.jsonl": "08ee5c76c9edb68437c81f8c8187cd3f2fce66c6cca8f00527f6a27636b1e6c6",
+    "labels_val.jsonl": "3a1ac3bbe012ea1e487a090b3994ea00cd1e0c630ed5d52e3bc2e58abd3533ab"
+  },
+  "train": {
+    "listings": 75,
+    "source": {
+      "real": 28,
+      "synthetic": 47
+    },
+    "lang": {
+      "kk": 30,
+      "mixed": 13,
+      "ru": 32
+    },
+    "risk": {
+      "red": 25,
+      "yellow": 26,
+      "not_applicable": 4,
+      "insufficient_data": 15,
+      "green": 5
+    },
+    "flags": {
+      "completed": 7,
+      "developer_mismatch": 4,
+      "direct_installment": 14,
+      "early_booking": 16,
+      "no_permit": 41,
+      "preliminary_contract": 4,
+      "price_anomaly": 13,
+      "share_scheme": 3,
+      "unknown_object": 5
+    }
+  },
+  "val": {
+    "listings": 87,
+    "source": {
+      "real": 27,
+      "synthetic": 60
+    },
+    "lang": {
+      "mixed": 16,
+      "ru": 56,
+      "kk": 15
+    },
+    "risk": {
+      "red": 29,
+      "yellow": 32,
+      "insufficient_data": 14,
+      "not_applicable": 5,
+      "green": 7
+    },
+    "flags": {
+      "completed": 7,
+      "developer_mismatch": 4,
+      "direct_installment": 14,
+      "early_booking": 17,
+      "no_permit": 53,
+      "preliminary_contract": 4,
+      "price_anomaly": 5,
+      "share_scheme": 5,
+      "unknown_object": 4
+    }
+  },
+  "all": {
+    "listings": 162,
+    "source": {
+      "real": 55,
+      "synthetic": 107
+    },
+    "lang": {
+      "kk": 45,
+      "mixed": 29,
+      "ru": 88
+    },
+    "risk": {
+      "red": 54,
+      "yellow": 58,
+      "not_applicable": 9,
+      "insufficient_data": 29,
+      "green": 12
+    },
+    "flags": {
+      "completed": 14,
+      "developer_mismatch": 8,
+      "direct_installment": 28,
+      "early_booking": 33,
+      "no_permit": 94,
+      "preliminary_contract": 8,
+      "price_anomaly": 18,
+      "share_scheme": 8,
+      "unknown_object": 9
+    }
+  },
+  "kk_or_mixed_share": 0.457
+}

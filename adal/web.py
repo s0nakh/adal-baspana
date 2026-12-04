@@ -223,8 +223,8 @@ EXAMPLE_ID = "AKT-R-017"
 
 
 def example_listing() -> dict:
-    """One real public Instagram post from the organisers' validation set (phones already masked), for the 'try it' button."""
-    path = Path(__file__).resolve().parent.parent / "data" / "listings_val.jsonl"
+    """One real public Instagram post from our training set (phones already masked), for the 'try it' button."""
+    path = Path(__file__).resolve().parent.parent / "data" / "listings_train.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         if row["listing_id"] == EXAMPLE_ID:
