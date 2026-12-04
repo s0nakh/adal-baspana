@@ -3,8 +3,8 @@ const fs = require("fs"), path = require("path"), { execFileSync } = require("ch
 const root = path.resolve(__dirname, "..");
 const api = require(path.join(root, "web", "static_api.js"));
 const data = JSON.parse(fs.readFileSync(path.join(root, "dist", "static_data.json"), "utf8"));
-const texts = [...fs.readFileSync(path.join(root, "data", "listings_val.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).text),
-  ...fs.readFileSync(path.join(root, "data", "heldout_feed.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).text)];
+const texts = [...fs.readFileSync(path.join(root, "data", "listings_train.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).text),
+  ...fs.readFileSync(path.join(root, "data", "listings_val.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).text)];
 texts.push(  // synthetic regression fixtures (offers vs mentions, price, developer), not data
   "ЖК Terra Nova, 39 мкр. Внесите бронь 500 000 тг и закрепите квартиру за собой.", "ЖК Terra Nova, 39 мкр. Бронь бесплатная, деньги не принимаем до разрешения акимата.",
   "ЖК Terra Nova. В статье говорится, что бронь опасна: не вносите деньги без разрешения.", "ЖК Terra Nova: только ипотека через банк, рассрочки нет.",

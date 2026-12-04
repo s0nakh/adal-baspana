@@ -1,4 +1,4 @@
-"""Batch prediction: `python -m adal.predict --input data/listings.jsonl --output predictions.jsonl`."""
+"""Batch prediction: `python -m adal.predict --input data/listings_val.jsonl --output predictions.jsonl`."""
 import argparse
 import json
 import os

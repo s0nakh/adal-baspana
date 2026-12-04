@@ -38,11 +38,13 @@ class LlmConfig:
 
     @classmethod
     def from_env(cls) -> "LlmConfig":
-        return cls(
-            api_key=os.environ.get("ALEM_API_KEY") or os.environ.get("KAZLLM_API_KEY") or None,
-            url=os.environ.get("ALEM_URL", DEFAULT_URL),
-            model=os.environ.get("ALEM_MODEL", DEFAULT_MODEL),
-        )
+        """ALEM_API_KEY/ALEM_MODEL if set; else the AlemLLM chat key (ALEM_CHAT_API_KEY, model alemllm); else the KazLLM key."""
+        url = os.environ.get("ALEM_URL", DEFAULT_URL)
+        if os.environ.get("ALEM_API_KEY"):
+            return cls(api_key=os.environ["ALEM_API_KEY"], url=url, model=os.environ.get("ALEM_MODEL", DEFAULT_MODEL))
+        if os.environ.get("ALEM_CHAT_API_KEY"):
+            return cls(api_key=os.environ["ALEM_CHAT_API_KEY"], url=url, model=os.environ.get("ALEM_CHAT_MODEL", "alemllm"))
+        return cls(api_key=os.environ.get("KAZLLM_API_KEY") or None, url=url, model=DEFAULT_MODEL)
 
 
 def _http_post(url: str, headers: dict, payload: dict, timeout_s: int) -> dict:

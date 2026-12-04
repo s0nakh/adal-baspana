@@ -1,4 +1,4 @@
-"""Build data/heldout_feed.jsonl: the 55 public Instagram posts collected by the radar AFTER the rules were written.
+"""Historical: built the radar post set (now data/sources/real_val.jsonl after removing the 28 training posts it contained): the 55 public Instagram posts collected by the radar AFTER the rules were written.
 
 Gold labels were assigned by reading each text blind to the system output (annotator: Claude Code, not an independent human):
 the complex named in the text (registry id, none, or 'unknown' for a named complex that is not in the registry) and the payment

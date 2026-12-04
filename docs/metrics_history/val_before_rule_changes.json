@@ -1,0 +1,442 @@
+{
+  "split": "val",
+  "note": "val is frozen (docs/val_freeze.json) and never used to tune rules, prompts or the classifier",
+  "engines": {
+    "keyword_baseline": {
+      "all": {
+        "n": 87,
+        "match_accuracy": 0.092,
+        "recall_red": 0.655,
+        "fpr_red": 0.379,
+        "macro_f1_flags": 0.291,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.187,
+        "risk_accuracy": 0.23,
+        "price_kind_accuracy": 0.85,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": 0.75,
+          "early_booking": 0.788,
+          "direct_installment": 0.815,
+          "share_scheme": 0.267,
+          "developer_mismatch": 0.0,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.543,
+          "yellow": 0.0,
+          "green": 0.038,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      },
+      "real": {
+        "n": 27,
+        "match_accuracy": 0.037,
+        "recall_red": 1.0,
+        "fpr_red": 0.045,
+        "macro_f1_flags": 0.4,
+        "flags_defined": 5,
+        "risk_weighted_f1": 0.303,
+        "risk_accuracy": 0.185,
+        "price_kind_accuracy": null,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": null,
+          "preliminary_contract": null,
+          "early_booking": 1.0,
+          "direct_installment": 1.0,
+          "share_scheme": null,
+          "developer_mismatch": null,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.909,
+          "yellow": 0.0,
+          "green": 0.0,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      },
+      "synthetic": {
+        "n": 60,
+        "match_accuracy": 0.117,
+        "recall_red": 0.583,
+        "fpr_red": 0.583,
+        "macro_f1_flags": 0.279,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.169,
+        "risk_accuracy": 0.25,
+        "price_kind_accuracy": 0.85,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": 0.75,
+          "early_booking": 0.759,
+          "direct_installment": 0.737,
+          "share_scheme": 0.267,
+          "developer_mismatch": 0.0,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.475,
+          "yellow": 0.0,
+          "green": 0.062,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      },
+      "kk_and_mixed": {
+        "n": 31,
+        "match_accuracy": 0.129,
+        "recall_red": 0.538,
+        "fpr_red": 0.333,
+        "macro_f1_flags": 0.294,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.196,
+        "risk_accuracy": 0.258,
+        "price_kind_accuracy": 0.87,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": 0.667,
+          "early_booking": 0.909,
+          "direct_installment": 0.667,
+          "share_scheme": 0.4,
+          "developer_mismatch": 0.0,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.538,
+          "yellow": 0.0,
+          "green": 0.1,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      }
+    },
+    "rules": {
+      "all": {
+        "n": 87,
+        "match_accuracy": 0.989,
+        "recall_red": 0.655,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 0.862,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.772,
+        "risk_accuracy": 0.816,
+        "price_kind_accuracy": 0.967,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 0.889,
+          "preliminary_contract": 0.857,
+          "early_booking": 0.867,
+          "direct_installment": 0.88,
+          "share_scheme": 0.267,
+          "developer_mismatch": 1.0,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 0.792,
+          "yellow": 0.8,
+          "green": 0.25,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      },
+      "real": {
+        "n": 27,
+        "match_accuracy": 0.963,
+        "recall_red": 1.0,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 0.833,
+        "flags_defined": 6,
+        "risk_weighted_f1": 0.833,
+        "risk_accuracy": 1.0,
+        "price_kind_accuracy": null,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": null,
+          "early_booking": 1.0,
+          "direct_installment": 1.0,
+          "share_scheme": null,
+          "developer_mismatch": null,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 1.0,
+          "yellow": 1.0,
+          "green": null,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      },
+      "synthetic": {
+        "n": 60,
+        "match_accuracy": 1.0,
+        "recall_red": 0.583,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 0.866,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.727,
+        "risk_accuracy": 0.733,
+        "price_kind_accuracy": 0.967,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 1.0,
+          "preliminary_contract": 0.857,
+          "early_booking": 0.846,
+          "direct_installment": 0.824,
+          "share_scheme": 0.267,
+          "developer_mismatch": 1.0,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 0.737,
+          "yellow": 0.636,
+          "green": 0.25,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      },
+      "kk_and_mixed": {
+        "n": 31,
+        "match_accuracy": 0.968,
+        "recall_red": 0.538,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 0.834,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.789,
+        "risk_accuracy": 0.774,
+        "price_kind_accuracy": 0.957,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 0.8,
+          "preliminary_contract": 0.667,
+          "early_booking": 0.909,
+          "direct_installment": 0.727,
+          "share_scheme": 0.4,
+          "developer_mismatch": 1.0,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 0.7,
+          "yellow": 0.667,
+          "green": 0.667,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      }
+    }
+  },
+  "errors": {
+    "engine": "rules",
+    "listings": [
+      {
+        "listing_id": "SYN-001",
+        "source": "synthetic",
+        "gold": "green",
+        "predicted": "yellow",
+        "gold_flags": [],
+        "predicted_flags": [
+          "share_scheme"
+        ],
+        "text": "ЖК Жасыл Бақ, 50 мкр. Продажа квартир по договору долевого участия (ДДУ), разрешение акимата на привлечение денег дольщиков есть. 2-комнатные от 62 м²."
+      },
+      {
+        "listing_id": "SYN-003",
+        "source": "synthetic",
+        "gold": "green",
+        "predicted": "yellow",
+        "gold_flags": [],
+        "predicted_flags": [
+          "share_scheme"
+        ],
+        "text": "Zhasyl Bak ЖК: пәтерлер сатылымда! ДДУ через Отбасы банк, ипотека 7-20-25. Звоните."
+      },
+      {
+        "listing_id": "SYN-005",
+        "source": "synthetic",
+        "gold": "green",
+        "predicted": "yellow",
+        "gold_flags": [],
+        "predicted_flags": [
+          "share_scheme"
+        ],
+        "text": "ЖК Жасыл Бақ, корпус 2. Первый взнос 3 млн тенге, остальное по ДДУ."
+      },
+      {
+        "listing_id": "SYN-007",
+        "source": "synthetic",
+        "gold": "green",
+        "predicted": "yellow",
+        "gold_flags": [],
+        "predicted_flags": [
+          "share_scheme"
+        ],
+        "text": "ЖК Жасыл Бақ, 50 мкр: 2-комн., 50 м², цена 15 000 000 тг, договор ДДУ."
+      },
+      {
+        "listing_id": "SYN-012",
+        "source": "synthetic",
+        "gold": "green",
+        "predicted": "yellow",
+        "gold_flags": [],
+        "predicted_flags": [
+          "share_scheme"
+        ],
+        "text": "ЖК Арай Резиденс получил разрешение акимата. Продажи по ДДУ открыты."
+      },
+      {
+        "listing_id": "SYN-015",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "early_booking",
+          "no_permit"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "ЖК Batys Park, 41 мкр. Закрепим за вами квартиру — достаточно внести 1 млн до конца месяца."
+      },
+      {
+        "listing_id": "SYN-021",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "direct_installment",
+          "no_permit"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "Park Side ЖК: оплата частями напрямую застройщику, ай сайын 250 000 тг."
+      },
+      {
+        "listing_id": "SYN-025",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "no_permit",
+          "preliminary_contract"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "Centrium ТК: алдын ала сатып алу-сату шартын жасаймыз, кілт 2027 жылы."
+      },
+      {
+        "listing_id": "SYN-029",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "no_permit",
+          "share_scheme"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "ЖК Yrys: вступайте в ЖСК, паевой взнос от 5 млн тенге."
+      },
+      {
+        "listing_id": "SYN-031",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "no_permit",
+          "share_scheme"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "Ырыс ТК: тұрғын үй-құрылыс кооперативіне пай жарнасы арқылы қосылыңыз."
+      },
+      {
+        "listing_id": "SYN-067",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "early_booking",
+          "no_permit"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "Batys park JK: bron 500 000 tg, kvartira zakreplyaetsya za vami."
+      },
+      {
+        "listing_id": "SYN-071",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "early_booking",
+          "no_permit"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "ЖК ESG Plaza: успейте по старой цене — внесите задаток и цена за вами."
+      },
+      {
+        "listing_id": "SYN-086",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "no_permit",
+          "share_scheme"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "ESG Plaza ЖК: паевой взнос через ЖСК, кіру жарнасы 2 млн."
+      },
+      {
+        "listing_id": "SYN-088",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "early_booking",
+          "no_permit"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "ЖК Aqtas Hills: внесите депозит 500 000 ₸, мы снимем квартиру с продажи."
+      },
+      {
+        "listing_id": "SYN-090",
+        "source": "synthetic",
+        "gold": "red",
+        "predicted": "yellow",
+        "gold_flags": [
+          "direct_installment",
+          "no_permit"
+        ],
+        "predicted_flags": [
+          "no_permit"
+        ],
+        "text": "Ramazan ТК: құрылыс салушыға тікелей ай сайын төлейсіз, банк керек емес."
+      }
+    ]
+  }
+}

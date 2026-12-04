@@ -34,7 +34,7 @@ def test_listing_older_than_registry_record_is_insufficient_data():
 
 
 def test_rules_return_exact_line_quotes():
-    text = "Первая строка\nПервоначальный взнос от 30%\nтретья"
+    text = "Первая строка\nРассрочка от застройщика 12 месяцев\nтретья"
     quote = extract_rules(text)["direct_installment"]
     assert quote in text
 

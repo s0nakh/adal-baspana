@@ -61,10 +61,11 @@ def _schema_problems(pred: dict) -> list[str]:
     return out
 
 
-def _registry_problems() -> list[str]:
+def _registry_problems(registry) -> list[str]:
+    """Every real record needs a link to its source; teaching records (DEMO-*) are marked 'synthetic:' instead."""
     out = []
-    for item in load_registry():
-        if not re.search(r"https?://", item.source_ref):
+    for item in registry:
+        if not re.search(r"https?://", item.source_ref) and "synthetic:" not in item.source_ref:
             out.append(f"{item.complex_id}: source_ref has no link")
         if item.valid_to and item.valid_to <= item.valid_from:
             out.append(f"{item.complex_id}: valid_to <= valid_from")
@@ -77,14 +78,15 @@ def cmd_validate(args) -> int:
     preds = list(_rows(args.predictions))
     problems = [f"{len(preds)} predictions for {len(rows)} listings"] if len(preds) != len(rows) else []
     problems += [f"listing {lid}: no prediction" for lid in set(texts) - {str(p["listing_id"]) for p in preds}]
-    registry_ids = {c.complex_id for c in load_registry()}
+    registry = load_registry(Path(args.registry)) if args.registry else load_registry()
+    registry_ids = {c.complex_id for c in registry}
     for pred in preds:
         lid = pred.get("listing_id")
         problems += [f"{lid}: {p}" for p in _schema_problems(pred)]
         problems += [f"{lid}: {p}" for p in validate_evidence(texts.get(str(lid), ""), pred.get("evidence", []))]
         if pred.get("complex_id") and pred["complex_id"] not in registry_ids:
             problems.append(f"{lid}: complex_id {pred['complex_id']} is not in the registry")
-    problems += _registry_problems()
+    problems += _registry_problems(registry)
     for line in problems:
         print(line)
     print("validation:", "OK" if not problems else f"{len(problems)} problems", f"({len(preds)} predictions, schema, quotes, registry links and dates)")
@@ -98,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--listings", required=True), c.add_argument("--registry", required=True)
     c.add_argument("--prices"), c.add_argument("--out", required=True), c.add_argument("--llm", action="store_true")
     v = sub.add_parser("validate")
-    v.add_argument("--listings", required=True), v.add_argument("--predictions", required=True)
+    v.add_argument("--listings", required=True), v.add_argument("--predictions", required=True), v.add_argument("--registry")
     args = parser.parse_args(argv)
     return {"check": cmd_check, "validate": cmd_validate}[args.command](args)
 

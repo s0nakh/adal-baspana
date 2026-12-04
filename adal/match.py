@@ -11,7 +11,8 @@ from adal import state
 REGISTRY_PATH = state.path("registry.csv")
 MIN_NAME_LEN = 4
 KK_TO_RU = str.maketrans({"ә": "а", "ғ": "г", "қ": "к", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "һ": "х", "і": "и", "ё": "е"})
-COMPLEX_SUFFIX = re.compile(r"\b[A-Z][A-Za-z-]+\s+(?:Residence|Residences|Towers?|Plaza|Hills|Park|Town|City|Village|Terrace|Avenue)\b")
+COMPLEX_SUFFIX = re.compile(r"\b[A-Z][A-Za-z-]+\s+(?:Residence|Residences|Towers?|Plaza|Hills|Park|Town|City|Village|Terrace|Avenue)\b"
+                            r"|[А-ЯЁӘҒҚҢӨҰҮІ][а-яёәғқңөұүһі-]+\s+(?:Резиденс|Тауэрс?|Плаза|Хиллс|Парк|Таун|Сити|Террас+а)")
 COMPLEX_MARKERS = re.compile(r"\bжк\b|тұрғын үй кешен|жилой комплекс|\bтүк\b|\bтк\b", re.IGNORECASE)
 
 

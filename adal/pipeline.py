@@ -10,9 +10,9 @@ from adal.price import is_price_anomaly
 from adal.risk import assess
 from adal.signals import PRICE_MAX, PRICE_MIN, developer_mismatch, median_for, price_per_m2
 
-DEPOSIT = re.compile(r"первоначальн\w* взнос|бастапқы жарна", re.IGNORECASE)
+DEPOSIT = re.compile(r"первоначальн\w* взнос|перв\w* взнос|бастапқы жарна|алғашқы жарна", re.IGNORECASE)
 PER_M2 = re.compile(r"(тг|₸|тенге)\s*/?\s*м[²2]|за\s*м[²2]|м[²2]\s*[-–—]\s*\d", re.IGNORECASE)
-MONTHLY = re.compile(r"в месяц|ай сайын|ежемесячн", re.IGNORECASE)
+MONTHLY = re.compile(r"в месяц|ай сайын|ежемесячн|помесячн", re.IGNORECASE)
 
 QUESTIONS = {
     "ru": ["Каков точный адрес корпуса или очереди?", "Какой договор предлагают и с кем (ДДУ, бронь, предварительный)?",
@@ -62,7 +62,9 @@ def _lookup_key(text: str) -> str:
 
 def _price_kind(text: str, flags: dict[str, str], price_kzt: float | None = None, area_m2: float | None = None) -> str:
     """Meaning of the price: from the wording; a card sum with no wording counts as full only when sum / area is a plausible m2 price."""
-    kinds = {k for k, hit in (("full", PER_M2.search(text)), ("deposit", "direct_installment" in flags and DEPOSIT.search(text)),
+    if not price_kzt:   # price_kind is the meaning of the card sum (brief 5.1); no card sum, nothing to interpret
+        return "unknown"
+    kinds = {k for k, hit in (("full", PER_M2.search(text)), ("deposit", DEPOSIT.search(text)),
                               ("monthly", MONTHLY.search(text))) if hit}
     if len(kinds) == 1:
         return kinds.pop()

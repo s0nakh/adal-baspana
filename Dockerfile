@@ -5,4 +5,4 @@ COPY data ./data
 COPY schemas ./schemas
 COPY web ./web
 ENV PYTHONUNBUFFERED=1
-CMD ["python", "-m", "adal.predict", "--input", "data/listings.jsonl", "--output", "predictions.jsonl"]
+CMD ["python", "-m", "adal", "check", "--listings", "data/listings_val.jsonl", "--registry", "data/registry_eval.csv", "--prices", "data/market_prices_eval.csv", "--out", "predictions_val.jsonl"]

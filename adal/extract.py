@@ -8,23 +8,49 @@ from adal.signals import negated
 
 SCHEME_FLAGS = ("preliminary_contract", "early_booking", "direct_installment", "share_scheme")
 
-RULES = {
+# The brief's mandatory keyword baseline (section 9): frozen, never tuned, used only by adal.metrics_tz.
+KEYWORDS = {
     "early_booking": re.compile(r"бронь|бронир|броньд|брондау|брондап", re.IGNORECASE),
-    "direct_installment": re.compile(
-        r"рассрочк|бөліп төлеу|бөліп төлем|первоначальн\w* взнос|бастапқы жарна|пайызсыз|без процентов", re.IGNORECASE
-    ),
+    "direct_installment": re.compile(r"рассрочк|бөліп төлеу|бөліп төлем|первоначальн\w* взнос|бастапқы жарна|пайызсыз|без процентов", re.IGNORECASE),
     "preliminary_contract": re.compile(r"предварительн\w* договор|алдын ала шарт|пдкп|резервирован", re.IGNORECASE),
     "share_scheme": re.compile(r"\bдду\b|долев\w+|үлестік|инвестиционн\w+ (договор|соглаш)|уступк\w+ (права|требован)", re.IGNORECASE),
 }
 
+# Section 4.1 of the brief: a flag needs the seller's own offer. ДДУ / ҮҚШ (the legal shared-construction contract) and a first
+# instalment on their own are not schemes (Appendix A: guarantee + ДДУ is green; a 3 mln first instalment with a permit is green).
+RULES = {
+    "early_booking": re.compile(
+        r"бронь|бронир|броньд|брондау|брондап|\bbron|задат(?:ок|к)|zadatok|депозит|предоплат|гарантийн\w* платеж|резервир"
+        r"|закрепим|закрепл\w*|закрепля\w*|zakrepl\w*|пәтер\w*\s+(?:\S+\s+){0,2}?бекіт|сізге бекітіл|кепілақы|квартира ваша|снимем (?:квартиру )?с продажи|цена за вами",
+        re.IGNORECASE),
+    "direct_installment": re.compile(
+        r"рассрочк|rassrochk|бөліп төлеу|бөліп төлем|пайызсыз|без процентов|беспроцентн|оплат\w* частями|помесячно"
+        r"|напрямую (?:от )?(?:застройщик|нам)|без (?:участия )?банк|bez bank|банксіз|банк керек емес|тікелей\b.{0,30}төле"
+        r"|ай сайын\b.{0,25}төле",
+        re.IGNORECASE),
+    "preliminary_contract": re.compile(
+        r"предварительн\w* договор|договор\w* о намерени|predvaritel\w* dogovor|пдкп|алдын ала\s+(?:\w+\s+){0,3}?(?:шарт|келісімшарт)",
+        re.IGNORECASE),
+    "share_scheme": re.compile(
+        r"\bжск\b|жилищно-строительн\w* кооператив|кооператив|паев\w*|пайщик|пай жарна|инвестиционн\w+ (?:договор|соглаш)"
+        r"|инвестициялық шарт|долев\w* участи\w* через тоо|үлестік қатысу жшс",
+        re.IGNORECASE),
+}
+
 PROMPT = (
-    "Ты проверяешь текст объявления о продаже квартиры в новостройке. Найди ТОЛЬКО схемы оплаты из списка: "
-    "preliminary_contract (предварительный договор), early_booking (бронь, резервирование), "
-    "direct_installment (рассрочка напрямую от застройщика, первоначальный взнос с беспроцентной рассрочкой), "
-    "share_scheme (долевое участие, инвестиционный договор, уступка права требования). "
-    "Ипотека через банк и оплата наличными — НЕ схемы. Для каждой найденной схемы дай дословную цитату "
-    "из текста (скопируй символ в символ). Ответ строго JSON без пояснений: "
-    '{"flags":[{"flag":"...","quote":"..."}]}. Если схем нет: {"flags":[]}.\n\nТЕКСТ:\n'
+    "Ты размечаешь объявление о продаже квартиры в новостройке Актау (русский, казахский, смешанный текст или транслит) "
+    "по таксономии ТЗ. Найди ТОЛЬКО схемы оплаты, которые продавец сам предлагает покупателю:\n"
+    "- early_booking: внести плату, задаток, депозит или иной платёж, чтобы закрепить квартиру или цену за собой "
+    "(«бронь 500 000», «закрепим за вами квартиру», «внесите задаток», «брондау», «пәтерді бекітіп қою»);\n"
+    "- direct_installment: оплата или рассрочка напрямую застройщику до ввода дома («рассрочка без банка», "
+    "«оплата частями напрямую», «бөліп төлеу», «пайызсыз»);\n"
+    "- preliminary_contract: предварительный договор купли-продажи до ввода («ПДКП», «договор о намерениях», "
+    "«алдын ала шарт», «алдын ала келісімшарт»);\n"
+    "- share_scheme: паевые взносы, ЖСК, кооператив, «инвестиционный договор», «долевое участие через ТОО».\n"
+    "НЕ схемы: договор долевого участия (ДДУ, ҮҚШ) по гарантии или разрешению, ипотека через банк, первый взнос сам по себе, "
+    "бесплатная запись на просмотр. Отрицания («бронь бесплатная», «рассрочки нет», «деньги не принимаем»), предупреждения, "
+    "новости и чужие слова — НЕ предложение. Для каждой схемы дай дословную цитату из текста, символ в символ. "
+    'Ответ строго JSON без пояснений: {"flags":[{"flag":"...","quote":"..."}]}. Если схем нет: {"flags":[]}.\n\nТЕКСТ:\n'
 )
 
 
@@ -87,7 +113,7 @@ def extract_llm(text: str, config: LlmConfig) -> tuple[dict[str, str], list[str]
 
 
 def extract(text: str, config: LlmConfig | None = None) -> tuple[dict[str, str], str]:
-    """Hybrid: rules plus verified LLM output. Returns (flag->quote, engine used)."""
+    """Hybrid: rules plus the LLM for paraphrases. An LLM flag counts only with an exact quote that is not a negation."""
     found = extract_rules(text)
     if config is None or not config.api_key:
         return found, "rules"
@@ -95,7 +121,7 @@ def extract(text: str, config: LlmConfig | None = None) -> tuple[dict[str, str],
         verified, _ = extract_llm(text, config)
     except LlmUnavailable:
         return found, "rules"
-    for flag, quote in verified.items():
-        if gate(flag, quote):
+    for flag, quote in verified.items():   # extract_llm already proved the quote is an exact substring of the listing
+        if not negated(quote):               # a negation or a warning is never an offer, whatever the model says
             found.setdefault(flag, quote)
     return found, "rules+llm"
