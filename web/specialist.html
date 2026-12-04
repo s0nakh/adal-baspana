@@ -259,7 +259,7 @@ ru: {
   st: [["registry", "ЖК в реестре"], ["problem", "без основания продажи"], ["high", "проверить первыми"], ["items", "записей в ленте"]],
   ad23_h: "Реклама по ст. 23", ad23_t: "публикаций застройщиков без номера и даты разрешения в тексте (из {n} проверенных). Это повод запросить документы, сведения могут быть на картинке.",
   prio_h: "Приоритет записей", pr: { high: "высокий", medium: "средний", low: "низкий" },
-  do_h: "Действия", scan: "Сканировать источники", scanning: "Сканирую…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Акт выявления", anchor: "Записать акт в Solana", anchor_p: "Отпечаток SHA-256 акта по записям высокого приоритета уходит в блокчейн Solana: потом можно доказать, что акт не меняли.", anchored: "Записано в Solana:", already: "Этот акт уже записан:",
+  do_h: "Действия", scan: "Сканировать источники", scanning: "Сканирую…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Акт выявления", anchor: "Записать акт в Solana", anchor_p: "Отпечаток SHA-384 акта по записям высокого приоритета уходит в блокчейн Solana: потом можно доказать, что акт не меняли. Сам акт подписан постквантовой подписью ML-DSA-65 Управления.", anchored: "Записано в Solana:", already: "Этот акт уже записан:",
   queue_h: "Жители искали, а в реестре нет", queue_empty: "Очередь пуста.", to_reg: "в реестр →",
   v_feed: "Лента", feed_p: "Записи из открытых источников, сверенные с реестром на дату публикации. Нажмите строку, чтобы увидеть текст с цитатами.",
   search_ph: "Поиск по тексту, ЖК, застройщику", all: "Все приоритеты", f23: "без реквизитов по ст. 23",
@@ -295,7 +295,7 @@ kk: {
   st: [["registry", "реестрдегі ТК"], ["problem", "сату негіздемесі жоқ"], ["high", "алдымен тексеру"], ["items", "лентадағы жазба"]],
   ad23_h: "23-бап бойынша жарнама", ad23_t: "мәтінінде рұқсат нөмірі мен күні жоқ құрылысшы жарияланымдары ({n} тексерілгеннің ішінде). Бұл құжат сұрауға себеп, мәліметтер суретте болуы мүмкін.",
   prio_h: "Жазбалардың басымдығы", pr: { high: "жоғары", medium: "орташа", low: "төмен" },
-  do_h: "Әрекеттер", scan: "Дереккөздерді сканерлеу", scanning: "Сканерлеп жатырмын…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Анықтау актісі", anchor: "Актіні Solana-ға жазу", anchor_p: "Жоғары басымдықтағы жазбалар актісінің SHA-256 ізі Solana блокчейніне жазылады: кейін актінің өзгермегенін дәлелдеуге болады.", anchored: "Solana-ға жазылды:", already: "Бұл акт бұрын жазылған:",
+  do_h: "Әрекеттер", scan: "Дереккөздерді сканерлеу", scanning: "Сканерлеп жатырмын…", xlsx: "Excel", json: "JSON", brief: "Брифинг", act: "Анықтау актісі", anchor: "Актіні Solana-ға жазу", anchor_p: "Жоғары басымдықтағы жазбалар актісінің SHA-384 ізі Solana блокчейніне жазылады: кейін актінің өзгермегенін дәлелдеуге болады. Актінің өзіне Басқарманың ML-DSA-65 постквантты қолтаңбасы қойылады.", anchored: "Solana-ға жазылды:", already: "Бұл акт бұрын жазылған:",
   queue_h: "Тұрғындар іздеді, реестрде жоқ", queue_empty: "Кезек бос.", to_reg: "реестрге →",
   v_feed: "Лента", feed_p: "Жариялану күніне реестрмен салыстырылған ашық дереккөздердегі жазбалар. Дәйексөздері бар мәтінді көру үшін жолды басыңыз.",
   search_ph: "Мәтін, ТК, құрылысшы бойынша іздеу", all: "Барлық басымдық", f23: "23-бап деректемелерінсіз",
@@ -419,13 +419,13 @@ function save(blob, name, openIt) {
   const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-/* Solana: only the act's SHA-256 goes on chain */
+/* Solana: only the act's SHA-384 goes on chain */
 $("anchorBtn").addEventListener("click", async () => {
   $("anchorBtn").disabled = true;
   try {
     const r = await post("/api/anchor", {});
     const url = "https://explorer.solana.com/tx/" + encodeURIComponent(r.signature) + "?cluster=" + encodeURIComponent(r.cluster || "devnet");
-    $("anchorOut").innerHTML = esc(t().anchored) + ' <a class="link ext" target="_blank" rel="noopener" href="' + url + '">' + esc(r.signature.slice(0, 18)) + "…</a> · SHA-256 " + esc((r.manifest || "").slice(0, 16)) + "…";
+    $("anchorOut").innerHTML = esc(t().anchored) + ' <a class="link ext" target="_blank" rel="noopener" href="' + url + '">' + esc(r.signature.slice(0, 18)) + "…</a> · SHA-384 " + esc((r.manifest || "").slice(0, 16)) + "…";
   } catch (e) { $("anchorOut").textContent = t().err + e.message; }
   $("anchorBtn").disabled = false;
 });

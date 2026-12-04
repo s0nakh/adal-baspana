@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/HYBRID-RULES%20%2B%20ALEMLLM-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-254%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-263%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A01-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 [![TELEGRAM BOT](https://img.shields.io/badge/TELEGRAM%20BOT-%40abaspanabot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/abaspanabot)[![OCR](https://img.shields.io/badge/OCR-SCREENSHOTS-ff9a2e?style=for-the-badge)](#-сделано-сверх-тз)[![VOICE](https://img.shields.io/badge/VOICE-KK%20%C2%B7%20RU-ff9a2e?style=for-the-badge)](#-сделано-сверх-тз)[![PRIVACY](https://img.shields.io/badge/PRIVACY-LAW%2094--V-17805a?style=for-the-badge)](#-персональные-данные)
 
@@ -66,14 +66,14 @@ _Проверка объявления по реестру разрешений 
 | 🎯 Сопоставление ЖК на val (87), система против базового варианта | **0,989** против 0,092 |
 | 🚦 recall(red) / FPR(red), правила + AlemLLM против базового варианта | **1,000 / 0,000** против 0,655 / 0,379 |
 | 📢 Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| 🧪 Код / тесты / зависимости | 4 900 строк кода (`adal/`) / **254** теста / **0** (только stdlib) |
+| 🧪 Код / тесты / зависимости | 4 900 строк кода (`adal/`) / **263** теста / **0** внешних (stdlib и встроенная копия dilithium-py) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Все 9 признаков и 5 уровней риска по лестнице ТЗ: [`adal/risk.py`](adal/risk.py); DEMO-01, приложение А и перефразирования раздела 9 в [`tests/test_brief_cases.py`](tests/test_brief_cases.py); построчная сверка с ТЗ в [`docs/TZ_COMPLIANCE.md`](docs/TZ_COMPLIANCE.md); реестр с датами действия; вывод по [`schemas/prediction.schema.json`](schemas/prediction.schema.json), проверка `make validate`; [данные и разметка](#-данные-и-разметка) задокументированы; [страница покупателя](https://adal-baspana-zerolatency.netlify.app) на RU/KK и [кабинет специалиста](https://adal-baspana-zerolatency.netlify.app/specialist) с таблицей, Excel и JSON |
-| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений за 1 с), 254 теста, [метрики на замороженной val](#-метрики-на-валидации) воспроизводятся `make eval`, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
+| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений за 1 с), 263 теста, [метрики на замороженной val](#-метрики-на-валидации) воспроизводятся `make eval`, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
 | Использование ИИ | 20 | Гибрид правил и AlemLLM (`make predict-llm`): recall(red) 0,966 → 1,000 на val при FPR(red) 0, флаг модели принимается только с дословной цитатой; базовый вариант на ключевых словах для сравнения; [стоимость на 1 000 объявлений](#-стоимость-на-1-000-объявлений); [Alem Plus](#-использование-alem-plus): ассистент, Embedder, OCR, голос |
 | Применимость и масштаб | 15 | Автоматизирует ручной мониторинг соцсетей; реестр с историей и [регламентом пополнения](#-реестр-и-его-актуализация); официальное сообщение → черновики реестра; акт выявления с отметкой времени в Solana; журнал действий; для новой области нужен только её реестр |
 | Презентация | 15 | [Живая версия](https://adal-baspana-zerolatency.netlify.app) на RU/KK, [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), видео-демо, README на трёх языках, [SUBMISSION](SUBMISSION.md) |
@@ -202,11 +202,13 @@ sequenceDiagram
 
 ## 🧾 Акт выявления и отметка времени в Solana
 
-Посты удаляют, когда на них обращают внимание. Для каждой записи ленты хранятся ссылка, время фиксации, цитаты, проверка по ст. 23, статус ЖК и **SHA-256 нормализованного текста** (пробелы сведены к одному). [`adal/act.py`](adal/act.py) собирает из них печатный «Акт выявления» со ссылками на статьи закона и контрольной суммой всего акта (SHA-256 от отсортированных хешей записей). Хеш доказывает целостность, но не время: его мог пересчитать сам оператор.
+Посты удаляют, когда на них обращают внимание. Для каждой записи ленты хранятся ссылка, время фиксации, цитаты, проверка по ст. 23, статус ЖК и **SHA-384 нормализованного текста** (пробелы сведены к одному). [`adal/act.py`](adal/act.py) собирает из них печатный «Акт выявления» со ссылками на статьи закона и контрольной суммой всего акта (SHA-384 от отсортированных хешей записей). Хеш доказывает целостность, но не время: его мог пересчитать сам оператор.
 
-Поэтому контрольную сумму акта можно **записать в блокчейн Solana** ([`adal/solana.py`](adal/solana.py)): транзакция программы Memo с текстом `adal:v1:<sha256>` (в цепочку попадает только хеш, не текст). Время блока не контролирует оператор, любой проверит запись в [Solana Explorer](https://explorer.solana.com/). Реализация без зависимостей: Ed25519 на чистом Python, сверен с тестовым вектором RFC 8032; base58 и формат транзакции свои, 3 теста. Ключ подписи хранится только локально (`.solana/`, в git не входит). Devnet бесплатен (тестовые SOL с [faucet.solana.com](https://faucet.solana.com)), в mainnet подпись стоит 5 000 лампортов, доли цента. Ограничения: в devnet реестр блоков могут сбросить, для боевого использования нужен mainnet; в статической версии на Netlify ключа нет, кнопка отвечает 501. Документ справочный и требует оценки специалиста и юриста.
+Поэтому контрольную сумму акта можно **записать в блокчейн Solana** ([`adal/solana.py`](adal/solana.py)): транзакция программы Memo с текстом `adal:v2:<sha384>` (акты до перехода на SHA-384: `adal:v1:<sha256>`; в цепочку попадает только хеш, не текст). Время блока не контролирует оператор, любой проверит запись в [Solana Explorer](https://explorer.solana.com/). Реализация без зависимостей: Ed25519 на чистом Python, сверен с тестовым вектором RFC 8032; base58 и формат транзакции свои, 3 теста. Ключ подписи хранится только локально (`.solana/`, в git не входит). Devnet бесплатен (тестовые SOL с [faucet.solana.com](https://faucet.solana.com)), в mainnet подпись стоит 5 000 лампортов, доли цента. Ограничения: в devnet реестр блоков могут сбросить, для боевого использования нужен mainnet; в статической версии на Netlify ключа нет, кнопка отвечает 501. Документ справочный и требует оценки специалиста и юриста.
 
-**Живой пример:** акт по 12 записям высокого приоритета, контрольная сумма `5d038a85069147d0d0c125e1b5573c793007ca45c55492c3123c7dae0468215d`, записана в devnet: [транзакция](https://explorer.solana.com/tx/5pLtUKzLdHr2aPXALZonBA1hM5GRfLobPBr5jt9rmq17dRWmRVZYTtsUouhP3KD8VBwBECqD2Z7TKLYamfvwQXYt?cluster=devnet). Запись подтверждена чтением из цепочки (`solana.verify`).
+**Постквантовая подпись акта.** Контрольная сумма акта подписывается ключом Управления по стандарту **ML-DSA-65 (NIST FIPS 204)** ([`adal/pqsign.py`](adal/pqsign.py)). Подпись доказывает, кто выдал акт, и её не подделать даже на квантовом компьютере, в отличие от Ed25519, которой Solana подписывает отметку времени (другую подпись блокчейн не принимает). Открытый ключ опубликован в [`docs/act_signing_key.pub`](docs/act_signing_key.pub); любой проверит сохранённый акт без сервера: `python3 tools/verify_act.py акт.html` (пересчёт контрольной суммы, сверка ключа, проверка подписи). Ключ Управления создаётся командой `python3 tools/make_act_key.py` и хранится только в `.env` (`ACT_SIGNING_SEED`); без ключа акт выдаётся без подписи. Реализация — [dilithium-py](https://github.com/GiacomoPope/dilithium-py) 1.5.1 (MIT, чистый Python), копия в [`adal/_vendor/`](adal/_vendor/), поэтому ставить ничего не нужно. Перед встраиванием она проверена на официальных векторах NIST ACVP: генерация ключей 75 из 75, подпись 90 из 90, проверка подписи 45 из 45; часть векторов ML-DSA-65 входит в тесты ([`tests/test_pqsign.py`](tests/test_pqsign.py)). Хеши акта переведены на SHA-384 (как в CNSA 2.0). SHA-256 остаётся во внутренних идентификаторах и в цепочке журнала действий: по оценке NIST он остаётся стойким и для квантового компьютера, а смена сломала бы проверку уже записанного журнала.
+
+**Живой пример** (акт до перехода на SHA-384, формат `adal:v1`): акт по 12 записям высокого приоритета, контрольная сумма `5d038a85069147d0d0c125e1b5573c793007ca45c55492c3123c7dae0468215d`, записана в devnet: [транзакция](https://explorer.solana.com/tx/5pLtUKzLdHr2aPXALZonBA1hM5GRfLobPBr5jt9rmq17dRWmRVZYTtsUouhP3KD8VBwBECqD2Z7TKLYamfvwQXYt?cluster=devnet). Запись подтверждена чтением из цепочки (`solana.verify`).
 
 ### Журнал действий (Audit Log)
 
@@ -389,7 +391,7 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry_eval.csv --prices data/market_prices_eval.csv --out predictions_val.jsonl   # команда из ТЗ (5.2)
-python3 -m pytest -q           # 254 passed
+python3 -m pytest -q           # 263 passed
 make eval                      # метрики по формулам ТЗ на val: базовый вариант против правил
 make eval-llm                  # то же с гибридом правил и AlemLLM (ключ в .env)
 python3 tools/llm_cost.py      # стоимость LLM на 1 000 объявлений, замер настоящими вызовами
@@ -419,7 +421,7 @@ web/         index.html (граждане) · specialist.html (кабинет) �
 api/         index.py (точка входа Vercel)
 data/        registry.csv · market_prices.csv · listings_{train,val}.jsonl · labels_{train,val}.jsonl · predictions_val.jsonl · *_eval.csv · sources/ · feed.json
 schemas/     listing.schema.json · prediction.schema.json
-tests/       254 теста: DEMO-01 и приложение А ТЗ, перефразирования, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
+tests/       263 теста: DEMO-01 и приложение А ТЗ, перефразирования, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
 tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
@@ -449,6 +451,7 @@ tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.
 | 🗂 | **Очередь «жители искали, а в реестре нет»** | жители сами подсказывают, какие ЖК добавить |
 | 🚩 | **Сигнал жителя в Управление**: кнопка «Сообщить в Управление» под красным или жёлтым вердиктом в боте и на сайте; анонимно (без имени, чата и телефона), сигнал сразу в ленте кабинета с высоким приоритетом | связь «житель → госорган» без звонков и бумаг |
 | 🔔 | **Уведомления специалисту в Telegram**: специалист подключает рабочий чат командой `/specialist <код>`, получает каждый новый сигнал жителя; `/stop` — отписаться | не нужно заходить в кабинет, чтобы узнать о новом |
+| 🔏 | **Постквантовая подпись акта** ML-DSA-65 (NIST FIPS 204) ключом Управления, хеши SHA-384, офлайн-проверка `tools/verify_act.py` | акт остаётся доказательством и после появления квантовых компьютеров |
 | 🧪 | **Тесты на ошибки людей** ([`tests/test_misuse.py`](tests/test_misuse.py)): пустые и битые запросы, опечатки, капс, транслит, длинные тексты, CSV из Excel в cp1251, «шапка» над таблицей, даты 30/11/2026 и 2026.11.30, мусорные файлы, перебор кода, голосовые и стикеры в боте — настоящий сервер в отдельном процессе | сервис не падает от того, как его реально используют |
 
 ## 🗺 План
@@ -476,6 +479,7 @@ tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.
 | Плагин ECC для Claude Code; Firecrawl (MCP) | инструменты разработки и сбора данных, в репозиторий не входят |
 | **ElevenLabs**, голос Marusya G | озвучка видео-демо |
 | Шрифты Inter и Source Serif 4 (Google Fonts, OFL) | оформление сайта |
+| **dilithium-py** 1.5.1 (Giacomo Pope, MIT), копия в `adal/_vendor/` | постквантовая подпись акта ML-DSA-65 (FIPS 204), проверена на векторах NIST ACVP |
 | Python (stdlib), pytest | среда выполнения и тесты |
 
 ## 👥 Команда

@@ -13,7 +13,7 @@ _Хабарландыруды рұқсаттар реестрімен және �
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/HYBRID-RULES%20%2B%20ALEMLLM-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-254%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-263%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A01-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 [![TELEGRAM BOT](https://img.shields.io/badge/TELEGRAM%20BOT-%40abaspanabot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/abaspanabot)[![OCR](https://img.shields.io/badge/OCR-SCREENSHOTS-ff9a2e?style=for-the-badge)](#-тз-дан-тыс-жасалғаны)[![VOICE](https://img.shields.io/badge/VOICE-KK%20%C2%B7%20RU-ff9a2e?style=for-the-badge)](#-тз-дан-тыс-жасалғаны)[![PRIVACY](https://img.shields.io/badge/PRIVACY-LAW%2094--V-17805a?style=for-the-badge)](#-дербес-деректер)
 
@@ -66,14 +66,14 @@ _Хабарландыруды рұқсаттар реестрімен және �
 | 🎯 val-дегі (87) ТК сәйкестендіру, жүйе мен кілт сөздерге негізделген базалық нұсқа | **0,989** және 0,092 |
 | 🚦 recall(red) / FPR(red), ережелер + AlemLLM мен базалық нұсқа | **1,000 / 0,000** және 0,655 / 0,379 |
 | 📢 Мәтінінде рұқсат нөмірі мен күні бар құрылысшы жарияланымдары (23-бап) | **42-нің 0-і** |
-| 🧪 Код / тест / тәуелділік | 4 900 жол код (`adal/`) / **254** тест / **0** (тек stdlib) |
+| 🧪 Код / тест / тәуелділік | 4 900 жол код (`adal/`) / **263** тест / **0** сыртқы (stdlib және dilithium-py кіріктірілген көшірмесі) |
 
 ### 🎯 Кейс өлшемдері → дәлел қайда
 
 | Өлшем | Балл | Не істелген және қайдан тексеруге болады |
 |---|---|---|
 | Тапсырманы шешу | 25 | Тапсырма сатысы бойынша 9 белгі және 5 тәуекел деңгейі: [`adal/risk.py`](adal/risk.py); DEMO-01, А қосымшасы және 9-бөлім перифраздары [`tests/test_brief_cases.py`](tests/test_brief_cases.py) ішінде; тапсырмамен жол-жолымен салыстыру [`docs/TZ_COMPLIANCE.md`](docs/TZ_COMPLIANCE.md) ішінде; жарамдылық күндері бар реестр; [`schemas/prediction.schema.json`](schemas/prediction.schema.json) бойынша шығыс, `make validate` тексеруі; [деректер және таңбалау](#-деректер-және-таңбалау) сипатталған; RU/KK [сатып алушы беті](https://adal-baspana-zerolatency.netlify.app) және кестесі, Excel және JSON бар [маман кабинеті](https://adal-baspana-zerolatency.netlify.app/specialist) |
-| Техникалық іске асыру | 25 | Желісіз таза Docker-де `make predict` (600 хабарландыру 1 с ішінде), 254 тест, [бекітілген val-дегі метрикалар](#-метрикалар) `make eval` арқылы қайталанады, [архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); күй қоймасы бар Vercel-дегі тікелей сервер |
+| Техникалық іске асыру | 25 | Желісіз таза Docker-де `make predict` (600 хабарландыру 1 с ішінде), 263 тест, [бекітілген val-дегі метрикалар](#-метрикалар) `make eval` арқылы қайталанады, [архитектура](#-архитектура), [API](#-api), [қауіпсіздік](#-қауіпсіздік-және-қатер-моделі); күй қоймасы бар Vercel-дегі тікелей сервер |
 | ЖИ қолдану | 20 | Ережелер мен AlemLLM гибриді (`make predict-llm`): val-де recall(red) 0,966 → 1,000, FPR(red) 0; модель белгісі тек сөзбе-сөз дәйексөзбен қабылданады; салыстыру үшін кілт сөздерге негізделген базалық нұсқа; [1 000 хабарландырудың құны](#-1-000-хабарландырудың-құны); [Alem Plus](#-alem-plus-қолдану): көмекші, Embedder, OCR, дауыс |
 | Қолданылуы және ауқымы | 15 | Әлеуметтік желілерді қолмен бақылауды автоматтандырады; тарихы бар реестр және [толықтыру тәртібі](#-реестр-және-оны-жаңартып-отыру); ресми хабарлама → реестр жобалары; Solana уақыт белгісі бар анықтау актісі; әрекеттер журналы; жаңа облыс үшін тек оның реестрі керек |
 | Презентация | 15 | RU/KK [тікелей нұсқа](https://adal-baspana-zerolatency.netlify.app), [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), видео-демо, үш тілді README, [SUBMISSION](SUBMISSION.md) |
@@ -202,11 +202,13 @@ sequenceDiagram
 
 ## 🧾 Анықтау актісі және Solana-дағы уақыт белгісі
 
-Жазбалар назар аударылғанда жойылады. Лентаның әр жазбасы үшін сілтеме, тіркелген уақыт, дәйексөздер, 23-бап нәтижесі, ТК мәртебесі және **қалыпқа келтірілген мәтіннің SHA-256 мәні** (бос орындар біреуге келтірілген) сақталады. [`adal/act.py`](adal/act.py) осыдан заң баптарына сілтемелері және бүкіл актінің бақылау сомасы (жазба хэштерінің сұрыпталған тізімінен алынған SHA-256) бар басып шығаруға жарамды «Анықтау актісін» жасайды. Хэш тұтастықты дәлелдейді, бірақ уақытты емес: оны оператордың өзі қайта есептей алар еді.
+Жазбалар назар аударылғанда жойылады. Лентаның әр жазбасы үшін сілтеме, тіркелген уақыт, дәйексөздер, 23-бап нәтижесі, ТК мәртебесі және **қалыпқа келтірілген мәтіннің SHA-384 мәні** (бос орындар біреуге келтірілген) сақталады. [`adal/act.py`](adal/act.py) осыдан заң баптарына сілтемелері және бүкіл актінің бақылау сомасы (жазба хэштерінің сұрыпталған тізімінен алынған SHA-384) бар басып шығаруға жарамды «Анықтау актісін» жасайды. Хэш тұтастықты дәлелдейді, бірақ уақытты емес: оны оператордың өзі қайта есептей алар еді.
 
-Сондықтан акт бақылау сомасын **Solana блокчейніне жазуға** болады ([`adal/solana.py`](adal/solana.py)): Memo бағдарламасының `adal:v1:<sha256>` мәтіні бар транзакциясы (тізбекке тек хэш түседі, мәтін емес). Блок уақытын оператор бақыламайды, жазбаны кез келген адам [Solana Explorer](https://explorer.solana.com/) арқылы тексере алады. Тәуелділіксіз іске асырылған: таза Python-дағы Ed25519 RFC 8032 сынақ векторымен салыстырылған; base58 және транзакция форматы өзіміздікі, 3 тест. Қол қою кілті тек жергілікті сақталады (`.solana/`, git-ке кірмейді). Devnet тегін ([faucet.solana.com](https://faucet.solana.com) сайтынан сынақ SOL), mainnet-те қол қою 5 000 лампорт тұрады, центтің үлесі. Шектеулер: devnet жазбаларын тастап жіберуі мүмкін, сондықтан нақты қолдану үшін mainnet қажет; Netlify статикалық нұсқасында кілт жоқ, түйме 501 жауап береді. Құжат анықтамалық сипатта және маман мен заңгердің бағалауын қажет етеді.
+Сондықтан акт бақылау сомасын **Solana блокчейніне жазуға** болады ([`adal/solana.py`](adal/solana.py)): Memo бағдарламасының `adal:v2:<sha384>` мәтіні бар транзакциясы (SHA-384-ке дейінгі актілер: `adal:v1:<sha256>`; тізбекке тек хэш түседі, мәтін емес). Блок уақытын оператор бақыламайды, жазбаны кез келген адам [Solana Explorer](https://explorer.solana.com/) арқылы тексере алады. Тәуелділіксіз іске асырылған: таза Python-дағы Ed25519 RFC 8032 сынақ векторымен салыстырылған; base58 және транзакция форматы өзіміздікі, 3 тест. Қол қою кілті тек жергілікті сақталады (`.solana/`, git-ке кірмейді). Devnet тегін ([faucet.solana.com](https://faucet.solana.com) сайтынан сынақ SOL), mainnet-те қол қою 5 000 лампорт тұрады, центтің үлесі. Шектеулер: devnet жазбаларын тастап жіберуі мүмкін, сондықтан нақты қолдану үшін mainnet қажет; Netlify статикалық нұсқасында кілт жоқ, түйме 501 жауап береді. Құжат анықтамалық сипатта және маман мен заңгердің бағалауын қажет етеді.
 
-**Тікелей мысал:** 12 жоғары басымдықты жазба бойынша акт, бақылау сомасы `5d038a85069147d0d0c125e1b5573c793007ca45c55492c3123c7dae0468215d`, devnet-ке жазылды: [транзакция](https://explorer.solana.com/tx/5pLtUKzLdHr2aPXALZonBA1hM5GRfLobPBr5jt9rmq17dRWmRVZYTtsUouhP3KD8VBwBECqD2Z7TKLYamfvwQXYt?cluster=devnet). Жазба тізбектен оқу арқылы расталған (`solana.verify`).
+**Актінің постквантты қолтаңбасы.** Акт бақылау сомасына Басқарманың кілтімен **ML-DSA-65 (NIST FIPS 204)** стандарты бойынша қол қойылады ([`adal/pqsign.py`](adal/pqsign.py)). Қолтаңба актіні кім бергенін дәлелдейді және оны кванттық компьютерде де жасауға болмайды, ал Solana уақыт белгісіне қоятын Ed25519 қолтаңбасы мұндай қорғаныс бермейді (блокчейн басқа қолтаңбаны қабылдамайды). Ашық кілт [`docs/act_signing_key.pub`](docs/act_signing_key.pub) ішінде жарияланған; сақталған актіні кез келген адам серверсіз тексере алады: `python3 tools/verify_act.py акт.html` (бақылау сомасын қайта есептейді, кілтті салыстырады, қолтаңбаны тексереді). Басқарма кілті `python3 tools/make_act_key.py` командасымен жасалады және тек `.env` ішінде сақталады (`ACT_SIGNING_SEED`); кілт болмаса, акт қолтаңбасыз беріледі. Іске асыру: [dilithium-py](https://github.com/GiacomoPope/dilithium-py) 1.5.1 (MIT, таза Python), көшірмесі [`adal/_vendor/`](adal/_vendor/) ішінде, сондықтан ештеңе орнатудың қажеті жоқ. Енгізер алдында ол NIST ACVP ресми векторларымен тексерілді: кілт жасау 75/75, қол қою 90/90, тексеру 45/45; ML-DSA-65 векторларының бір бөлігі тесттерге кірді ([`tests/test_pqsign.py`](tests/test_pqsign.py)). Акт хэштері SHA-384-ке ауыстырылды (CNSA 2.0 сияқты). SHA-256 ішкі идентификаторларда және әрекеттер журналының тізбегінде қалды: NIST бағасы бойынша ол кванттық компьютерге де төзімді, ал ауыстыру бұрын жазылған журналды тексеруді бұзар еді.
+
+**Тікелей мысал** (SHA-384-ке дейінгі акт, `adal:v1` форматы): 12 жоғары басымдықты жазба бойынша акт, бақылау сомасы `5d038a85069147d0d0c125e1b5573c793007ca45c55492c3123c7dae0468215d`, devnet-ке жазылды: [транзакция](https://explorer.solana.com/tx/5pLtUKzLdHr2aPXALZonBA1hM5GRfLobPBr5jt9rmq17dRWmRVZYTtsUouhP3KD8VBwBECqD2Z7TKLYamfvwQXYt?cluster=devnet). Жазба тізбектен оқу арқылы расталған (`solana.verify`).
 
 ### Әрекеттер журналы (Audit Log)
 
@@ -389,7 +391,7 @@ Alem Plus-тың бес сервисі қолданылады (OpenAI-үйлес
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, маман коды 123 (өз кодыңыз: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry_eval.csv --prices data/market_prices_eval.csv --out predictions_val.jsonl   # тапсырмадағы команда (5.2)
-python3 -m pytest -q           # 254 passed
+python3 -m pytest -q           # 263 passed
 make eval                      # val-де тапсырма формулалары бойынша метрикалар: базалық нұсқа мен ережелер
 make eval-llm                  # дәл осы, ережелер мен AlemLLM гибридімен (кілт .env ішінде)
 python3 tools/llm_cost.py      # 1 000 хабарландыруға LLM құны, нақты шақырулармен өлшенеді
@@ -419,7 +421,7 @@ web/         index.html (азаматтар) · specialist.html (кабинет)
 api/         index.py (Vercel кіру нүктесі)
 data/        registry.csv · market_prices.csv · listings_{train,val}.jsonl · labels_{train,val}.jsonl · predictions_val.jsonl · *_eval.csv · sources/ · feed.json
 schemas/     listing.schema.json · prediction.schema.json
-tests/       254 тест: DEMO-01 және тапсырма А қосымшасы, перифраздар, сәйкестендіру, схемалар, чат және көмекші, реестр тарихы, сессиялар, акт, QA, 23-бап, Ed25519 (RFC 8032)
+tests/       263 тест: DEMO-01 және тапсырма А қосымшасы, перифраздар, сәйкестендіру, схемалар, чат және көмекші, реестр тарихы, сессиялар, акт, QA, 23-бап, Ed25519 (RFC 8032)
 tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
@@ -449,6 +451,7 @@ tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.
 | 🗂 | **«Тұрғындар іздеді, реестрде жоқ» кезегі** | қандай ТК қосу керегін тұрғындардың өздері көрсетеді |
 | 🚩 | **Тұрғынның басқармаға белгісі**: ботта және сайтта қызыл немесе сары қорытынды астында «Басқармаға хабарлау» батырмасы; жасырын (атсыз, чатсыз, телефонсыз), белгі кабинет лентасына жоғары басымдықпен түседі | «тұрғын → мемлекеттік орган» байланысы қоңыраусыз және қағазсыз |
 | 🔔 | **Маманға Telegram-хабарламалар**: маман жұмыс чатын `/specialist <код>` командасымен қосады, тұрғындардың әр жаңа белгісін алады; `/stop` — жазылудан бас тарту | жаңалықты білу үшін кабинетке кірудің қажеті жоқ |
+| 🔏 | **Актінің постквантты қолтаңбасы**: Басқарма кілтімен ML-DSA-65 (NIST FIPS 204), SHA-384 хэштері, `tools/verify_act.py` арқылы офлайн тексеру | кванттық компьютерлер пайда болғаннан кейін де акт дәлел болып қалады |
 | 🧪 | **Адам қателеріне тесттер** ([`tests/test_misuse.py`](tests/test_misuse.py)): бос және бұзық сұраулар, қате жазу, бас әріптер, транслит, ұзын мәтіндер, cp1251-дегі Excel CSV, кесте үстіндегі тақырып жолы, 30/11/2026 және 2026.11.30 күндері, қоқыс файлдар, кодты таңдау, боттағы дауыстық хабарламалар мен стикерлер — нақты сервер бөлек процесте | сервис адамдар оны шынымен қалай пайдаланса, солай бұзылмайды |
 
 ## 🗺 Жоспар
@@ -476,6 +479,7 @@ tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.
 | Claude Code үшін ECC плагині; Firecrawl (MCP) | әзірлеу және дерек жинау құралдары, репозиторийге кірмейді |
 | **ElevenLabs**, Marusya G дауысы | видео-демо дыбыстауы |
 | Inter және Source Serif 4 қаріптері (Google Fonts, OFL) | сайт безендірілуі |
+| **dilithium-py** 1.5.1 (Giacomo Pope, MIT), көшірмесі `adal/_vendor/` ішінде | актінің ML-DSA-65 (FIPS 204) постквантты қолтаңбасы, NIST ACVP векторларымен тексерілген |
 | Python (stdlib), pytest | орындау ортасы және тесттер |
 
 ## 👥 Команда

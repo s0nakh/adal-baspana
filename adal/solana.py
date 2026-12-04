@@ -1,7 +1,7 @@
 """Anchoring an act's manifest fingerprint on Solana with the Memo program: a public, independent timestamp.
 
 Standard library only: a pure-Python Ed25519 (RFC 8032), base58 and the legacy transaction format. Only a hash goes on chain
-(memo "adal:v1:<sha256>"), never text. Devnet is free; mainnet costs the 5,000 lamport signature fee (a fraction of a cent).
+(memo "adal:v2:<sha384>"; older acts carry "adal:v1:<sha256>"), never text. Devnet is free; mainnet costs the 5,000 lamport signature fee (a fraction of a cent).
 The signing key stays in a git-ignored local file (SOLANA_KEY_FILE, default .solana/devnet.key).
 """
 import base64
@@ -18,7 +18,9 @@ SQRT_M1 = pow(2, (P - 1) // 4, P)
 MEMO_PROGRAM = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
 ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 RPC = {"devnet": "https://api.devnet.solana.com", "mainnet": "https://api.mainnet-beta.solana.com"}
-MEMO_PREFIX = "adal:v1:"
+MEMO_PREFIX = "adal:v2:"
+LEGACY_PREFIX = "adal:v1:"   # acts anchored before the switch to SHA-384
+LEGACY_HASH_HEX = 64
 AIRDROP_LAMPORTS = 100_000_000
 MIN_BALANCE = 10_000
 KEY_FILE = Path(os.environ.get("SOLANA_KEY_FILE", Path(__file__).resolve().parent.parent / ".solana" / "devnet.key"))
@@ -163,4 +165,5 @@ def verify(signature: str, manifest_hash: str, cluster: str = "devnet") -> bool:
     tx = rpc(cluster, "getTransaction", [signature, {"encoding": "json", "maxSupportedTransactionVersion": 0, "commitment": "confirmed"}])
     if not tx:
         return False
-    return any(MEMO_PREFIX + manifest_hash in line for line in tx.get("meta", {}).get("logMessages", []))
+    prefix = LEGACY_PREFIX if len(manifest_hash) == LEGACY_HASH_HEX else MEMO_PREFIX
+    return any(prefix + manifest_hash in line for line in tx.get("meta", {}).get("logMessages", []))

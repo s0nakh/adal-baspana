@@ -25,6 +25,7 @@ from datetime import datetime, timedelta, timezone
 
 from adal import audit, hfsync, state
 from adal.act import build as build_act, fingerprint, manifest
+from adal.pqsign import SigningKeyError, sign_if_configured
 from adal.solana import anchor as anchor_hash
 from adal.ad_law import applies, check_ad
 from adal.pipeline import check, public_prediction
@@ -419,7 +420,12 @@ class Handler(BaseHTTPRequestHandler):
             entries = act_entries(query.get("id", [""])[0])
             audit.log("act", {"records": len(entries), "single": bool(query.get("id", [""])[0]), **({"record": query["id"][0]} if query.get("id", [""])[0] else {})})
             root = act_manifest(entries)
-            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root)).encode("utf-8"), "text/html; charset=utf-8")
+            try:
+                signature = sign_if_configured(root)
+            except SigningKeyError as error:   # a broken key must not hide the act: issue it unsigned and say why in the log
+                print(f"act signature skipped: {error}", flush=True)
+                signature = None
+            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root), signature=signature).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/report":
             audit.log("report", {"format": query.get("format", ["html"])[0]})
             report = briefing(REGISTRY, load_feed(), lang)
@@ -623,7 +629,7 @@ class Handler(BaseHTTPRequestHandler):
             if body is not None:
                 digest = fingerprint(str(body.get("text", "")))
                 hit = next((i for i in load_feed().get("items", []) if fingerprint(i.get("text", "")) == digest), None)
-                self._json({"sha256": digest, "recorded": bool(hit), "captured_at": hit.get("fetched_at") if hit else None, "url": hit.get("url") if hit else None})
+                self._json({"sha384": digest, "recorded": bool(hit), "captured_at": hit.get("fetched_at") if hit else None, "url": hit.get("url") if hit else None})
         elif self.path == "/api/signal":
             body = self._body()
             if body is not None:

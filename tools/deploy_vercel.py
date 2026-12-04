@@ -69,7 +69,7 @@ def main() -> None:
 
     variables = {"SPECIALIST_PIN": values.get("SPECIALIST_PIN") or "123", "HF_DATASET": "s0nakh/adal-baspana-state",
                  "SESSION_SECRET": secrets.token_hex(32), "CRON_SECRET": secrets.token_hex(24), "ALEM_CHAT_MODEL": values.get("ALEM_CHAT_MODEL") or "alemllm"}
-    for key in ("HF_TOKEN", "KAZLLM_API_KEY", "ALEM_CHAT_API_KEY", "ALEM_EMBED_API_KEY", "ALEM_RERANK_API_KEY", "ALEM_OCR_API_KEY", "ALEM_STT_API_KEY", "TELEGRAM_BOT_TOKEN"):
+    for key in ("HF_TOKEN", "KAZLLM_API_KEY", "ALEM_CHAT_API_KEY", "ALEM_EMBED_API_KEY", "ALEM_RERANK_API_KEY", "ALEM_OCR_API_KEY", "ALEM_STT_API_KEY", "TELEGRAM_BOT_TOKEN", "ACT_SIGNING_SEED"):
         if real(values.get(key)):
             variables[key] = values[key]
     key_file = ROOT / ".solana" / "devnet.key"

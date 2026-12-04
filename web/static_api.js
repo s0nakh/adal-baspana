@@ -345,7 +345,11 @@
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
-  const fingerprint = (text) => sha256(text.split(/\s+/u).filter(Boolean).join(" "));
+  async function sha384(text) {   // acts: record fingerprints and the manifest (adal/act.py)
+    const buf = await crypto.subtle.digest("SHA-384", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const fingerprint = (text) => sha384(text.split(/\s+/u).filter(Boolean).join(" "));
   async function audit(action, detail = {}, actor = "specialist") {
     const body = { ts: new Date().toISOString().slice(0, 19) + "+00:00", actor, action, detail };
     const prev = AUDIT.length ? AUDIT[AUDIT.length - 1].hash : "0".repeat(64);
@@ -394,7 +398,7 @@
         `<dt>${esc(t.cap)}</dt><dd>${esc(String(e.fetched_at || "").slice(0, 19).replace("T", " "))} UTC</dd><dt>${esc(t.reg)}</dt><dd>${esc(reg)}</dd><dt>${esc(t.hash)}</dt><dd><code>${digest}</code></dd></dl>` +
         `<div><b>${esc(t.quotes)}</b></div>${quotes.map((q) => `<p><q>${esc(q)}</q></p>`).join("") || `<p>${esc(t.none)}</p>`}${ad ? `<div><b>${esc(t.art23)}</b></div><ul>${ad}</ul>` : ""}</section>`);
     }
-    const root = await sha256([...hashes].sort().join("\n")), anchor = [...D.anchors].reverse().find((a) => a.manifest === root);
+    const root = await sha384([...hashes].sort().join("\n")), anchor = [...D.anchors].reverse().find((a) => a.manifest === root);
     const note = anchor ? `<p><b>${esc(t.chain)}</b>: ${esc(anchor.cluster)} · <a href="${esc(anchor.explorer)}">${esc(anchor.signature.slice(0, 24))}…</a> · ${esc(String(anchor.anchored_at || "").slice(0, 19).replace("T", " "))} UTC. ${esc(t.chainhow)} <code>${esc(anchor.memo)}</code></p>` : "";
     const now = new Date().toISOString().slice(0, 16).replace("T", " ");
     return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${esc(t.title)}</title><style>${D.act.STYLE}</style><body><h1>${esc(t.title)}</h1><div class="sub">${esc(t.sub)} · ${esc(t.when)}: ${now} UTC · ${esc(t.n)}: ${entries.length}</div>` +
@@ -457,13 +461,13 @@
       const d = data() || {}, digest = await fingerprint(String(d.text || ""));
       let hit = null;
       for (const i of D.feed_items) if ((await fingerprint(i.text || "")) === digest) { hit = i; break; }
-      return json({ sha256: digest, recorded: !!hit, captured_at: hit ? hit.fetched_at : null, url: hit ? hit.url : null });
+      return json({ sha384: digest, recorded: !!hit, captured_at: hit ? hit.fetched_at : null, url: hit ? hit.url : null });
     }
     if (path === "/api/anchor") {
       if (!specialist) return json({ error: "specialist access only" }, 401);
       const d = data() || {}, id = String(d.id || ""), entries = [...UPLOADS, ...D.feed_items].filter((i) => (id ? i.id === id : i.priority === "high"));
       const hashes = []; for (const e of entries) hashes.push(await fingerprint(e.text || ""));
-      const root = await sha256(hashes.sort().join("\n")), hit = [...D.anchors].reverse().find((x) => x.manifest === root);
+      const root = await sha384(hashes.sort().join("\n")), hit = [...D.anchors].reverse().find((x) => x.manifest === root);
       if (hit) { await audit("anchor", { cluster: hit.cluster, signature: hit.signature, records: entries.length, already: true }); return json({ ...hit, already: true }); }
       const last = D.anchors[D.anchors.length - 1];
       if (last) return json({ ...last, stale: true });
