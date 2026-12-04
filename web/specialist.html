@@ -490,6 +490,7 @@ function openItem(id) {
   const p = i.prediction || {}, x = t(), quotes = (p.evidence || []).filter((ev) => ev.quote).map((ev) => ev.quote).concat((i.ad23 || []).map((r) => r.quote).filter(Boolean));
   const lab = { permit: LANG === "kk" ? "Рұқсат нөмірі мен күні" : "Номер и дата разрешения", developer: LANG === "kk" ? "Құрылысшы" : "Застройщик", authorized: LANG === "kk" ? "Уәкілетті компания" : "Уполномоченная компания" };
   drawer('<span class="pill ' + (AB.RISK[p.risk] || "gray") + '">' + esc(x.risk[p.risk] || "—") + "</span><h3>" + esc(i.title) + "</h3>" +
+    AB.sat(((DASH.satellite || {})[p.complex_id] || {})[LANG]) +
     (i.resident_reports ? '<p class="small"><b>🚩 ' + esc(x.residents) + " " + i.resident_reports + "</b></p>" : "") +
     (i.kind === "signal" ? '<div style="margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--acc-soft);border:1px solid rgba(255,154,46,.35);font-size:13.5px"><b>' + esc(x.sig_h) + "</b><br>" + esc(i.source || "") + (i.reports > 1 ? " · " + esc(x.reports) + " " + i.reports : "") + "<ol style=\"margin:6px 0 0;padding-left:18px\">" + x.sig_steps.map((st) => "<li>" + esc(st) + "</li>").join("") + "</ol></div>" : "") +
     '<p class="sub-h">' + esc(x.text) + '</p><div class="quoted">' + annotate(i.text || "", quotes) + "</div>" +

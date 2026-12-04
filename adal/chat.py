@@ -161,7 +161,7 @@ def complex_block(item: Complex, lang: str, specialist: bool, feed: dict) -> dic
     rows = [_row(t["dev"], item.developer if item.developer != "unknown" else ""), _row(t["bin"], item.developer_bin if item.developer_bin != "unknown" else ""),
             _row(t["addr"], item.address if item.address != "unknown" else ""), _row(t["stage"], lab["stage"].get(item.construction_status, "")),
             _row(t["basis"], lab["basis"].get(item.basis_status, "")), _row(t["asof"], item.valid_from)]
-    block = {"type": "verdict", "risk": risk, "title": item.names[0], "sub": f"{t['safe_q']}? " + lab["risk"][risk], "rows": rows,
+    block = {"type": "verdict", "risk": risk, "complex_id": item.complex_id, "title": item.names[0], "sub": f"{t['safe_q']}? " + lab["risk"][risk], "rows": rows,
              "text": verdict_text, "note": t["conflict"] if conflict else "", "link": {"label": t["source"], "url": _first_url(item.source_ref)}}
     if specialist:
         ads = [e for e in feed.get("items", []) if (e.get("prediction") or {}).get("complex_id") == item.complex_id]
@@ -270,7 +270,7 @@ def respond(message: str, *, lang: str, specialist: bool, registry: list[Complex
         quotes = [e["quote"] for e in pred["evidence"] if e["type"] == "text"]
         rows = [_row(t["dev"], item.developer if item and item.developer != "unknown" else ""), _row(t["stage"], lab["stage"].get(item.construction_status, "") if item else ""),
                 _row(t["basis"], lab["basis"].get(item.basis_status, "") if item else "")]
-        blocks.append({"type": "verdict", "risk": pred["risk"], "title": item.names[0] if item else "—", "sub": lab["risk"][pred["risk"]], "rows": rows,
+        blocks.append({"type": "verdict", "risk": pred["risk"], "complex_id": item.complex_id if item else None, "title": item.names[0] if item else "—", "sub": lab["risk"][pred["risk"]], "rows": rows,
                        "flags": [lab["flag"].get(f, f) for f in pred["flags"]], "quotes": quotes, "text": pred["advice_kk" if lang == "kk" else "advice_ru"],
                        "note": t["conflict"] if item and "КОНФЛИКТ" in item.document_ref else "",
                        "ad23": check_ad(text, registry), "ad23_labels": ad_labels(lang),

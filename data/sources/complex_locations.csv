@@ -1,0 +1,9 @@
+complex_id,lat,lon,source_url,accessed,note
+AKT-SK-TOWERS,43.64757131,51.14728394,https://korter.kz/жк-sk-towers-актау,2026-12-04,метка каталога; совпадает с контуром участка OpenStreetMap way 1474396427 (43.64754 51.14723)
+AKT-MUNARA,43.66779261,51.1778389,https://korter.kz/жк-мунара-актау,2026-12-04,метка каталога (мкрн 29а 38/8)
+AKT-NOYA,43.68614,51.13735,https://www.openstreetmap.org/way/1464233149,2026-12-04,центр контура «Noya» в OpenStreetMap (41 мкрн; в реестре указан 42 мкрн)
+AKT-TARAS,43.64079698,51.15345455,https://korter.kz/жк-taras-актау,2026-12-04,метка каталога (мкрн 7а 18)
+AKT-ADAL-TOWN,43.66714738,51.19189908,https://korter.kz/жк-adal-town-актау,2026-12-04,метка каталога (мкрн 29а)
+AKT-SAMAL-PARK,43.67982248,51.14405859,https://korter.kz/жк-samal-park-актау,2026-12-04,метка каталога (мкрн 18 28)
+AKT-DOSTYK,43.68318815,51.14649998,https://korter.kz/жк-достык-актау,2026-12-04,метка каталога (мкрн 20 уч. 39)
+AKT-AKTAU-RIVIERA,43.50019515,51.29854906,https://korter.kz/жк-aktau-riviera-актау,2026-12-04,метка каталога (б/о Тёплый пляж 120)

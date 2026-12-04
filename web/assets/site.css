@@ -108,3 +108,12 @@ mark.q { background: rgba(255,154,46,.22); color: var(--ink); border-bottom: 2px
   .label { margin-top: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* satellite pictures of a plot */
+.sat { margin-top: 14px; }
+.sat-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sat-row figure { margin: 0; display: grid; gap: 4px; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.sat-row img { width: 128px; height: 128px; image-rendering: pixelated; border-radius: 8px; outline: 1px solid rgba(255,255,255,.12); outline-offset: -1px; }
+.sat-v { margin: 10px 0 4px; font-weight: 600; }
+.sat-v.red { color: var(--red); } .sat-v.yel { color: var(--yel); } .sat-v.grn { color: var(--grn); }
+.sat-h { margin: 0 0 4px; font-variant-numeric: tabular-nums; }

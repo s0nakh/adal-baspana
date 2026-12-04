@@ -25,6 +25,7 @@ from adal.monitor import Scan, load_feed
 from datetime import datetime, timedelta, timezone
 
 from adal import audit, hfsync, state
+from adal.act_satellite import load_plots, plot_hashes, summary as satellite_summary, with_satellite
 from adal.act import UnsignedActError, build as build_act, fingerprint, manifest, verify_page as verify_act_page
 from adal.pqsign import SigningKeyError, published_key, sign_if_configured
 from adal.solana import anchor as anchor_hash
@@ -274,8 +275,11 @@ def act_entries(wanted: str) -> list[dict]:
     return [i for i in load_feed().get("items", []) + UPLOADS if (i.get("id") == wanted if wanted else i.get("priority") == "high")]
 
 
+SATELLITE = load_plots()
+
+
 def act_manifest(entries: list[dict]) -> str:
-    return manifest([fingerprint(e.get("text", "")) for e in entries])
+    return manifest([fingerprint(e.get("text", "")) for e in entries] + plot_hashes(entries, SATELLITE))
 
 
 def _act_signer(root: str, content: str) -> dict | None:
@@ -320,7 +324,8 @@ def dashboard() -> dict:
     items = _with_ad23(fold_signals(UPLOADS, _with_photos(feed.get("items", []))))
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
-            "ad23": _ad23_counts(items), "unknown_queue": unknown_queue(), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
+            "ad23": _ad23_counts(items), "satellite": {cid: {lang: satellite_summary(plot, lang) for lang in ("ru", "kk")} for cid, plot in SATELLITE.items()},
+            "unknown_queue": unknown_queue(), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
                        "high": sum(1 for i in items if i.get("priority") == "high"),
                        "medium": sum(1 for i in items if i.get("priority") == "medium")}}
 
@@ -393,9 +398,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path in ("/specialist", "/specialist.html"):
             self._send(200, SPECIALIST_PAGE.read_bytes(), "text/html; charset=utf-8")
         elif path.startswith("/assets/"):
-            name = path.rsplit("/", 1)[-1]
+            name = path[len("/assets/"):]
             target = ASSETS / name
-            if re.fullmatch(r"[\w.-]+", name) and target.suffix in ASSET_TYPES and target.is_file():
+            if re.fullmatch(r"(sat/)?[\w-]+\.[a-z]+", name) and target.suffix in ASSET_TYPES and target.is_file():   # one known subfolder, no ".."
                 self._send(200, target.read_bytes(), ASSET_TYPES[target.suffix])
             else:
                 self._json({"error": "Не найдено"}, 404)
@@ -436,7 +441,7 @@ class Handler(BaseHTTPRequestHandler):
             entries = act_entries(query.get("id", [""])[0])
             audit.log("act", {"records": len(entries), "single": bool(query.get("id", [""])[0]), **({"record": query["id"][0]} if query.get("id", [""])[0] else {})})
             root = act_manifest(entries)
-            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root), signer=_act_signer).encode("utf-8"), "text/html; charset=utf-8")
+            self._send(200, build_act(entries, REGISTRY, lang, anchor=latest_anchor(root), signer=_act_signer, satellite=SATELLITE).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/report":
             audit.log("report", {"format": query.get("format", ["html"])[0]})
             report = briefing(REGISTRY, load_feed(), lang)
@@ -594,6 +599,8 @@ class Handler(BaseHTTPRequestHandler):
                 audit.log("unknown", {"name": answer["unknown_mention"][:60]}, actor="resident")
             if answer.get("action") == "scan" and specialist:
                 self._start_scan()
+            if isinstance(answer.get("blocks"), list):
+                answer = {**answer, "blocks": with_satellite(answer["blocks"], SATELLITE, str(body.get("lang", "ru")))}
             self._json(answer)
         elif self.path == "/api/anchor":
             if not self._specialist():

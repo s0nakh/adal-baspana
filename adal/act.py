@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 
 from adal.timefmt import LABEL, local
 
+from adal import act_satellite
 from adal.ad_law import check_ad, labels
 from adal.match import Complex
 from adal.reports import LABELS
@@ -127,8 +128,9 @@ def _registry_line(entry: dict, registry: list[Complex], lang: str) -> str:
 
 
 def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime | None = None, anchor: dict | None = None,
-          signer: Callable[[str, str], dict | None] | None = None) -> str:
-    """The act as one HTML file. signer(manifest, content_hash) returns the ML-DSA signature block or None (unsigned act)."""
+          signer: Callable[[str, str], dict | None] | None = None, satellite: dict | None = None) -> str:
+    """The act as one HTML file. signer(manifest, content_hash) returns the ML-DSA signature block or None (unsigned act).
+    satellite: checked plots by complex id (act_satellite.load_plots); their pictures are added and fixed by the manifest."""
     lang = lang if lang in TEXT else "ru"
     t, lab, req = TEXT[lang], LABELS[lang], labels(lang)
     now = now or datetime.now(timezone.utc)
@@ -153,6 +155,9 @@ def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime
             f"<dt>{esc(t['reg'])}</dt><dd>{esc(_registry_line(entry, registry, lang))}</dd><dt>{esc(t['hash'])}</dt><dd><code>{digest}</code></dd></dl>"
             f"<div><b>{esc(t['quotes'])}</b></div>" + ("".join(f"<p><q>{esc(q)}</q></p>" for q in quotes) or f"<p>{esc(t['none'])}</p>")
             + (f"<div><b>{esc(t['art23'])}</b></div><ul>{ad_rows}</ul>" if ad_rows else "") + "</section>")
+    plots = satellite or {}
+    parts.append(act_satellite.section(entries, plots, {c.complex_id: c.names[0] for c in registry}, lang))
+    hashes += act_satellite.plot_hashes(entries, plots)
     root = manifest(hashes)
     note = ""
     if anchor and anchor.get("manifest") == root:

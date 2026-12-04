@@ -269,3 +269,12 @@ def test_saved_act_is_checked_by_the_server_without_login(server):
     assert (status, body) == (200, {"ok": False, "unsigned": True})
     status, body = call(server, "/api/act/verify?lang=kk", raw=b"", headers={"Content-Type": "text/html"})
     assert status == 400 and "2 МБ" in body["error"]
+
+
+def test_plot_pictures_are_served_but_no_path_leaves_the_assets(server):
+    picture = next((ROOT / "web" / "assets" / "sat").glob("*.png"))
+    status, body = call(server, f"/assets/sat/{picture.name}")
+    assert status == 200 and body[:4] == b"\x89PNG"
+    for path in ("/assets/sat/../../adal/web.py", "/assets/sat/%2e%2e/site.css", "/assets/other/" + picture.name, "/assets/sat/sub/x.png"):
+        assert call(server, path)[0] == 404, path
+    assert call(server, "/assets/site.css")[0] == 200

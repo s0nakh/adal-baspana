@@ -451,6 +451,7 @@ function verdict(v, text, rest) {
     (v.flags && v.flags.length ? '<p class="sub-h">' + esc(t().s_flags) + '</p><div class="flags">' + v.flags.map((f) => '<span class="pill plain">' + esc(f) + "</span>").join("") + "</div>" : "") +
     '<p class="sub-h">' + esc(t().s_text) + '</p><div class="quoted">' + annotate(text, v.quotes) + "</div>" +
     (law ? '<p class="sub-h">' + esc(t().s_law) + '</p><div class="law">' + law + "</div>" : "") +
+    AB.sat(v.satellite) +
     (v.questions && v.questions.length ? '<p class="sub-h">' + esc(t().s_ask) + '</p><ol class="ask">' + v.questions.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ol>" : "") +
     (rest && rest.length ? '<div class="msg bot" style="max-width:none;margin-top:14px">' + AB.blocks(rest, t()) + "</div>" : "") +
     (v.link ? '<p class="note"><a class="link ext" target="_blank" rel="noopener" href="' + esc(v.link.url) + '">' + esc(t().src) + "</a></p>" : "") +

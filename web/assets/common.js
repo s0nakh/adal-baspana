@@ -55,6 +55,10 @@
   };
 
   A.RISK = { red: "red", yellow: "yel", green: "grn", insufficient_data: "gray", not_applicable: "gray" };
+  /* open satellite pictures of the plot (Sentinel-2, one median picture per autumn) with the result in one sentence */
+  A.sat = (s) => !s ? "" : '<div class="sat"><p class="sub-h">🛰 ' + A.esc(s.heading) + '</p><div class="sat-row">' +
+    s.images.map((i) => '<figure><img src="' + A.esc(i.src) + '" alt="' + A.esc(String(i.year)) + '" width="128" height="128" loading="lazy"><figcaption>' + A.esc(String(i.year)) + "</figcaption></figure>").join("") +
+    '</div><p class="sat-v ' + ({ changed: "red", same: "grn", unclear: "yel" }[s.verdict] || "") + '">' + A.esc(s.text) + '</p><p class="small sat-h">' + A.esc(s.history || "") + '</p><p class="mute small">' + A.esc(s.note) + "</p></div>";
 
   /* chat blocks from /api/chat */
   A.blocks = (blocks, t) =>
