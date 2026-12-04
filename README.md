@@ -13,7 +13,7 @@ _Проверка объявления по реестру разрешений 
 <div align="center">
 
 ![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/HYBRID-RULES%20%2B%20ALEMLLM-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-282%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![TESTS](https://img.shields.io/badge/TESTS-287%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A01-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 [![TELEGRAM BOT](https://img.shields.io/badge/TELEGRAM%20BOT-%40abaspanabot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/abaspanabot)[![OCR](https://img.shields.io/badge/OCR-SCREENSHOTS-ff9a2e?style=for-the-badge)](#-сделано-сверх-тз)[![VOICE](https://img.shields.io/badge/VOICE-KK%20%C2%B7%20RU-ff9a2e?style=for-the-badge)](#-сделано-сверх-тз)[![PRIVACY](https://img.shields.io/badge/PRIVACY-LAW%2094--V-17805a?style=for-the-badge)](#-персональные-данные)
 
@@ -66,14 +66,14 @@ _Проверка объявления по реестру разрешений 
 | 🎯 Сопоставление ЖК на val (87), система против базового варианта | **0,989** против 0,092 |
 | 🚦 recall(red) / FPR(red), правила + AlemLLM против базового варианта | **1,000 / 0,000** против 0,655 / 0,379 |
 | 📢 Публикации застройщиков с номером и датой разрешения в тексте (ст. 23) | **0 из 42** |
-| 🧪 Код / тесты / зависимости | 4 900 строк кода (`adal/`) / **282** теста / **0** внешних (stdlib и встроенная копия dilithium-py) |
+| 🧪 Код / тесты / зависимости | 4 900 строк кода (`adal/`) / **287** тестов / **0** внешних (stdlib и встроенная копия dilithium-py) |
 
 ### 🎯 Критерии кейса → где доказательство
 
 | Критерий | Баллы | Что сделано и где проверить |
 |---|---|---|
 | Решение задачи | 25 | Все 9 признаков и 5 уровней риска по лестнице ТЗ: [`adal/risk.py`](adal/risk.py); DEMO-01, приложение А и перефразирования раздела 9 в [`tests/test_brief_cases.py`](tests/test_brief_cases.py); построчная сверка с ТЗ в [`docs/TZ_COMPLIANCE.md`](docs/TZ_COMPLIANCE.md); реестр с датами действия; вывод по [`schemas/prediction.schema.json`](schemas/prediction.schema.json), проверка `make validate`; [данные и разметка](#-данные-и-разметка) задокументированы; [страница покупателя](https://adal-baspana-zerolatency.netlify.app) на RU/KK и [кабинет специалиста](https://adal-baspana-zerolatency.netlify.app/specialist) с таблицей, Excel и JSON |
-| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений за 1 с), 282 теста, [метрики на замороженной val](#-метрики-на-валидации) воспроизводятся `make eval`, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
+| Техническая реализация | 25 | `make predict` в чистом Docker без сети (600 объявлений за 1 с), 287 тестов, [метрики на замороженной val](#-метрики-на-валидации) воспроизводятся `make eval`, [архитектура](#-архитектура), [API](#-api), [безопасность](#-безопасность-и-модель-угроз); живой сервер на Vercel с хранилищем состояния |
 | Использование ИИ | 20 | Гибрид правил и AlemLLM (`make predict-llm`): recall(red) 0,966 → 1,000 на val при FPR(red) 0, флаг модели принимается только с дословной цитатой; базовый вариант на ключевых словах для сравнения; [стоимость на 1 000 объявлений](#-стоимость-на-1-000-объявлений); [Alem Plus](#-использование-alem-plus): ассистент, Embedder, OCR, голос |
 | Применимость и масштаб | 15 | Автоматизирует ручной мониторинг соцсетей; реестр с историей и [регламентом пополнения](#-реестр-и-его-актуализация); официальное сообщение → черновики реестра; акт выявления с отметкой времени в Solana; журнал действий; для новой области нужен только её реестр |
 | Презентация | 15 | [Живая версия](https://adal-baspana-zerolatency.netlify.app) на RU/KK, [презентация](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), видео-демо, README на трёх языках, [SUBMISSION](SUBMISSION.md) |
@@ -391,7 +391,7 @@ sequenceDiagram
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, код специалиста 123 (свой: SPECIALIST_PIN)
 bin/adal check --listings data/listings_val.jsonl --registry data/registry_eval.csv --prices data/market_prices_eval.csv --out predictions_val.jsonl   # команда из ТЗ (5.2)
-python3 -m pytest -q           # 282 passed
+python3 -m pytest -q           # 287 passed
 make eval                      # метрики по формулам ТЗ на val: базовый вариант против правил
 make eval-llm                  # то же с гибридом правил и AlemLLM (ключ в .env)
 python3 tools/llm_cost.py      # стоимость LLM на 1 000 объявлений, замер настоящими вызовами
@@ -421,7 +421,7 @@ web/         index.html (граждане) · specialist.html (кабинет) �
 api/         index.py (точка входа Vercel)
 data/        registry.csv · market_prices.csv · listings_{train,val}.jsonl · labels_{train,val}.jsonl · predictions_val.jsonl · *_eval.csv · sources/ · feed.json
 schemas/     listing.schema.json · prediction.schema.json
-tests/       282 теста: DEMO-01 и приложение А ТЗ, перефразирования, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
+tests/       287 тестов: DEMO-01 и приложение А ТЗ, перефразирования, сопоставление, схемы, чат и ассистент, реестр с историей, сессии, акт, QA, ст. 23, Ed25519 (RFC 8032)
 tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 

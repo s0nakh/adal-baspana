@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from adal.chat import respond
+from adal.dedupe import find_same, fold_signals
 from adal.images import load_images
 from adal.llm import LlmConfig
 from adal.match import load_registry
@@ -156,14 +157,18 @@ def add_signal(text: str, channel: str) -> "bool | str":
     if len(text) < 10 or len(_signal_times) >= SIGNALS_PER_HOUR:
         return False
     key = "s-" + hashlib.sha256(text.encode()).hexdigest()[:12]
-    existing = next((i for i in UPLOADS if i.get("id") == "u:" + key), None)
+    existing = (next((i for i in UPLOADS if i.get("id") == "u:" + key), None)
+                or find_same(text, [i for i in UPLOADS if i.get("kind") == "signal"]))   # the same ad as a screenshot or retyped
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if existing is not None:
         reported = datetime.fromisoformat(str(existing.get("fetched_at") or stamp))
+        counted = {**existing, "reports": (existing.get("reports") or 1) + 1}
         if (datetime.now(timezone.utc) - reported).total_seconds() < DUPLICATE_WINDOW_S:
-            return "duplicate"                       # the same ad within a day: no copy, no second notice (no IP or name needed)
+            UPLOADS[:] = [counted if i is existing else i for i in UPLOADS]
+            save_uploads()
+            return "duplicate"                       # the same ad within a day: counted on the record, no copy, no second notice
         _signal_times.append(now)                    # a day later it is news again: the record moves up and the specialist is told
-        updated = {**existing, "fetched_at": stamp, "priority": "high"}
+        updated = {**counted, "fetched_at": stamp, "priority": "high"}
         UPLOADS[:] = [updated] + [i for i in UPLOADS if i is not existing]
         save_uploads()
         audit.log("signal", {"channel": channel, "risk": updated["prediction"]["risk"], "again": True, "record": updated["id"]}, actor="resident")
@@ -177,11 +182,13 @@ def add_signal(text: str, channel: str) -> "bool | str":
     prediction = items[0]["prediction"]
     name = next((c.names[0] for c in REGISTRY if c.complex_id == prediction.get("complex_id")), "")
     quote = next((e["quote"] for e in prediction.get("evidence", []) if e.get("type") == "text" and e.get("quote")), "")
+    in_feed = find_same(text, load_feed().get("items", []))      # the scanner already found this ad: the report goes on its row
     excerpt = quote or next((line.strip() for line in text.splitlines() if len(line.strip()) >= 12), text)[:80]
     item = {**items[0], "kind": "signal", "source": SIGNAL_SOURCE.get(channel, SIGNAL_SOURCE["site"]), "reports": 1,
             "complex_name": name, "quote": quote,
             "title": f"🚩 {name or 'ЖК не определён'} — «{excerpt[:80]}»",
-            "priority": "high" if prediction["risk"] == "red" else "medium"}
+            "priority": "high" if prediction["risk"] == "red" else "medium",
+            **({"same_as": in_feed["id"]} if in_feed else {})}
     UPLOADS.insert(0, item)
     save_uploads()
     audit.log("signal", {"channel": channel, "risk": item["prediction"]["risk"], "record": item["id"]}, actor="resident")
@@ -198,8 +205,8 @@ def _notify_signal(item: dict, channel: str) -> None:
     name = item.get("complex_name") or next((c.names[0] for c in REGISTRY if c.complex_id == prediction.get("complex_id")), "")
     quote = item.get("quote") or next((e["quote"] for e in prediction.get("evidence", []) if e.get("type") == "text" and e.get("quote")), "")
     risk = {"red": "🔴 высокий риск", "yellow": "🟡 есть риски"}.get(prediction.get("risk"), "⚪ проверить")
-    link = f"{telegram_bot.SITE}/specialist#item={urllib.parse.quote(item['id'])}"
-    repeat = ""
+    link = f"{telegram_bot.SITE}/specialist#item={urllib.parse.quote(item.get('same_as') or item['id'])}"
+    repeat = " · это объявление уже есть в ленте сканера" if item.get("same_as") else ""
     try:
         telegram_bot.notify_specialists(
             f"🚩 <b>Сигнал жителя</b> ({'через Telegram-бот' if channel == 'telegram' else 'с сайта'}), анонимно{repeat}\n\n"
@@ -310,7 +317,7 @@ def _ad23_counts(items: list[dict]) -> dict:
 
 def dashboard() -> dict:
     feed = load_feed()
-    items = _with_ad23(UPLOADS + _with_photos(feed.get("items", [])))
+    items = _with_ad23(fold_signals(UPLOADS, _with_photos(feed.get("items", []))))
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
             "ad23": _ad23_counts(items), "unknown_queue": unknown_queue(), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),

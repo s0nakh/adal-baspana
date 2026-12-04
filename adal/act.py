@@ -27,6 +27,7 @@ TEXT = {
            "found": "найдено", "missing": "в тексте не найдено", "partial": "номер без даты", "none": "нет цитат", "disc": "Документ подготовлен автоматически, носит справочный характер и требует оценки специалиста и юриста. Отсутствие сведений в тексте не доказывает нарушения: они могут быть на изображении.",
            "law": ["Ст. 7 Закона РК № 486-V: деньги дольщиков можно привлекать только способами, перечисленными в законе; иные способы запрещены.", "Ст. 23: реклама должна содержать номер и дату разрешения акимата или договора гарантии, сведения о застройщике и об уполномоченной компании.", "Ст. 41: ответственность за нарушение законодательства о долевом участии."],
            "nolink": "ссылки на источник нет (запись из загруженного файла)", "chain": "Отметка времени в блокчейне Solana", "chainhow": "В транзакции (программа Memo) записана контрольная сумма акта в виде:",
+           "pdf": "Сохранить как PDF / печать", "pdfnote": "Подлинник для проверки — этот HTML-файл: подпись и контрольная сумма считаются по нему. PDF — копия для чтения, печати и приложения к письму; в PDF подпись не проверяется.",
            "pq": "Постквантовая подпись системы Adal Baspana (демонстрационный ключ)", "pqalg": "Алгоритм", "pqkey": "Отпечаток открытого ключа (SHA-384)", "pqsig": "Подпись (base64)",
            "pqhow": "Как проверить подпись: в кабинете специалиста нажмите «Проверить акт» и выберите сохранённый файл; без нашего сервера проверка выполняется командой python3 tools/verify_act.py акт.html. Открытый ключ опубликован в docs/act_signing_key.pub. Это демонстрационный ключ разработчика системы, а не ключ государственного органа: подпись подтверждает только, что акт сформирован этой системой и после этого не изменён. При внедрении Управление создаёт собственный ключ и публикует его открытую часть. Подпись ML-DSA не подделать и на квантовом компьютере."},
     "kk": {"title": "ТК жарнамасын анықтау актісі", "sub": "Ашық көздерді автоматты бақылау анықтамасы", "when": "Жасалған уақыты", "n": "Жазба саны", "src": "Дереккөз", "cap": "Тіркелген уақыты",
@@ -35,13 +36,14 @@ TEXT = {
            "found": "табылды", "missing": "мәтінде табылмады", "partial": "нөмір бар, күні жоқ", "none": "дәйексөз жоқ", "disc": "Құжат автоматты түрде жасалған, анықтамалық сипатта және маман мен заңгердің бағалауын қажет етеді. Мәтінде мәліметтің болмауы бұзушылықты дәлелдемейді: олар суретте болуы мүмкін.",
            "law": ["ҚР № 486-V Заңының 7-бабы: үлескерлердің ақшасын тек заңда көрсетілген тәсілдермен тартуға болады; басқа тәсілдерге тыйым салынған.", "23-бап: жарнамада әкімдік рұқсатының немесе кепілдік шартының нөмірі мен күні, құрылысшы және уәкілетті компания туралы мәліметтер болуы тиіс.", "41-бап: үлестік қатысу туралы заңнаманы бұзғаны үшін жауапкершілік."],
            "nolink": "дереккөзге сілтеме жоқ (жүктелген файлдағы жазба)", "chain": "Solana блокчейніндегі уақыт белгісі", "chainhow": "Транзакцияда (Memo бағдарламасы) акт бақылау сомасы мына түрде жазылған:",
+           "pdf": "PDF ретінде сақтау / басып шығару", "pdfnote": "Тексеруге арналған түпнұсқа — осы HTML-файл: қолтаңба мен бақылау сомасы соған есептеледі. PDF — оқуға, басып шығаруға және хатқа қосуға арналған көшірме; PDF-те қолтаңба тексерілмейді.",
            "pq": "Adal Baspana жүйесінің постквантты қолтаңбасы (демонстрациялық кілт)", "pqalg": "Алгоритм", "pqkey": "Ашық кілт ізі (SHA-384)", "pqsig": "Қолтаңба (base64)",
            "pqhow": "Қолтаңбаны тексеру: маман кабинетінде «Актіні тексеру» батырмасын басып, сақталған файлды таңдаңыз; біздің серверсіз тексеру python3 tools/verify_act.py акт.html командасымен орындалады. Ашық кілт docs/act_signing_key.pub ішінде жарияланған. Бұл мемлекеттік органның емес, жүйе әзірлеушісінің демонстрациялық кілті: қолтаңба актіні осы жүйе жасағанын және содан кейін өзгертілмегенін ғана растайды. Енгізу кезінде Басқарма өз кілтін жасап, оның ашық бөлігін жариялайды. ML-DSA қолтаңбасын кванттық компьютерде де жасауға болмайды."},
 }
 STYLE = ("body{font:14px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#15171c;max-width:820px;margin:32px auto;padding:0 20px}h1{font-size:26px;letter-spacing:-.02em;margin:0}"
          ".sub{color:#5a5e69;margin:4px 0 18px}.rec{border-top:1.5px solid #15171c;padding:16px 0;break-inside:avoid}.rec h2{font-size:17px;margin:0 0 6px}dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin:8px 0}"
          "dt{color:#8a8d97}dd{margin:0;overflow-wrap:anywhere}code{font:12px ui-monospace,Menlo,monospace;background:#f3f1ec;padding:2px 5px;border-radius:4px}q{quotes:none;background:#ffe9a6;padding:0 3px}"
-         ".ok{color:#17805a}.bad{color:#cf3a2c}.foot{border-top:1.5px solid #15171c;margin-top:12px;padding-top:12px;color:#5a5e69;font-size:12.5px}@media print{body{margin:0}}")
+         ".ok{color:#17805a}.bad{color:#cf3a2c}.foot{border-top:1.5px solid #15171c;margin-top:12px;padding-top:12px;color:#5a5e69;font-size:12.5px}.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 18px;padding:10px 12px;background:#f3f1ec;border-radius:8px;font-size:12.5px;color:#5a5e69}.bar button{font:600 13px system-ui,sans-serif;padding:7px 14px;border:0;border-radius:6px;background:#15171c;color:#fff;cursor:pointer}@page{margin:16mm}@media print{body{margin:0;max-width:none}.bar{display:none}}")
 
 
 def fingerprint(text: str) -> str:
@@ -158,6 +160,7 @@ def build(entries: list[dict], registry: list[Complex], lang: str, now: datetime
                 f"{esc(t['chainhow'])} <code>{esc(anchor['memo'])}</code></p>")
     law = "".join(f"<li>{esc(x)}</li>" for x in t["law"])
     page = (f"<!doctype html><html lang=\"{lang}\"><meta charset=\"utf-8\"><title>{esc(t['title'])}</title><style>{STYLE}</style><body>"
+            f"<div class=\"bar\"><button type=\"button\" onclick=\"print()\">{esc(t['pdf'])}</button><span>{esc(t['pdfnote'])}</span></div>"
             f"<h1>{esc(t['title'])}</h1><div class=\"sub\">{esc(t['sub'])} · {esc(t['when'])}: {local(now)} ({tz}) · {esc(t['n'])}: {len(entries)}</div>"
             f"<div><b>{esc(t['basis'])}</b></div><ul>{law}</ul>{''.join(parts)}"
             f"<div class=\"foot\"><div><b>{esc(t['manifest'])}</b>: <code>{root}</code></div>{note}{SIGNATURE_MARK}<p>{esc(t['how'])}</p><p>{esc(t['disc'])}</p></div></body></html>")
