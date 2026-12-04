@@ -1,0 +1,19 @@
+{
+  "model": "alemllm",
+  "listings": 87,
+  "calls_ok": 87,
+  "calls_failed": 0,
+  "input_tokens_per_listing": 521.5,
+  "output_tokens_per_listing": 27.3,
+  "input_tokens_per_1000": 521540,
+  "output_tokens_per_1000": 27276,
+  "latency_avg_s": 2.21,
+  "latency_max_s": 8.74,
+  "rules_only_kzt_per_1000": 0,
+  "example_kzt_per_1000": {
+    "100 ₸ per 1M tokens": 54.9,
+    "500 ₸ per 1M tokens": 274.4,
+    "1000 ₸ per 1M tokens": 548.8,
+    "5000 ₸ per 1M tokens": 2744.1
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "split": "train",
+  "note": "val is frozen (docs/val_freeze.json) and never used to tune rules or prompts",
+  "engines": {
+    "keyword_baseline": {
+      "all": {
+        "n": 75,
+        "match_accuracy": 0.08,
+        "recall_red": 0.583,
+        "fpr_red": 0.353,
+        "macro_f1_flags": 0.243,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.188,
+        "risk_accuracy": 0.227,
+        "price_kind_accuracy": 0.872,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": 0.333,
+          "early_booking": 0.8,
+          "direct_installment": 0.8,
+          "share_scheme": 0.25,
+          "developer_mismatch": 0.0,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.5,
+          "yellow": 0.0,
+          "green": 0.125,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      },
+      "real": {
+        "n": 28,
+        "match_accuracy": 0.036,
+        "recall_red": 1.0,
+        "fpr_red": 0.174,
+        "macro_f1_flags": 0.315,
+        "flags_defined": 6,
+        "risk_weighted_f1": 0.238,
+        "risk_accuracy": 0.179,
+        "price_kind_accuracy": null,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": null,
+          "early_booking": 1.0,
+          "direct_installment": 0.889,
+          "share_scheme": null,
+          "developer_mismatch": null,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.714,
+          "yellow": 0.0,
+          "green": 0.0,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      },
+      "synthetic": {
+        "n": 47,
+        "match_accuracy": 0.106,
+        "recall_red": 0.474,
+        "fpr_red": 0.5,
+        "macro_f1_flags": 0.229,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.177,
+        "risk_accuracy": 0.255,
+        "price_kind_accuracy": 0.872,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": 0.333,
+          "early_booking": 0.727,
+          "direct_installment": 0.75,
+          "share_scheme": 0.25,
+          "developer_mismatch": 0.0,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.429,
+          "yellow": 0.0,
+          "green": 0.207,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      },
+      "kk_and_mixed": {
+        "n": 43,
+        "match_accuracy": 0.023,
+        "recall_red": 0.615,
+        "fpr_red": 0.367,
+        "macro_f1_flags": 0.182,
+        "flags_defined": 9,
+        "risk_weighted_f1": 0.179,
+        "risk_accuracy": 0.209,
+        "price_kind_accuracy": 0.944,
+        "flag_f1": {
+          "no_permit": 0.0,
+          "unknown_object": 0.0,
+          "preliminary_contract": 0.0,
+          "early_booking": 0.842,
+          "direct_installment": 0.8,
+          "share_scheme": 0.0,
+          "developer_mismatch": 0.0,
+          "price_anomaly": 0.0,
+          "completed": 0.0
+        },
+        "risk_f1": {
+          "red": 0.5,
+          "yellow": 0.0,
+          "green": 0.077,
+          "insufficient_data": 0.0,
+          "not_applicable": 0.0
+        }
+      }
+    },
+    "rules": {
+      "all": {
+        "n": 75,
+        "match_accuracy": 1.0,
+        "recall_red": 1.0,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 1.0,
+        "flags_defined": 9,
+        "risk_weighted_f1": 1.0,
+        "risk_accuracy": 1.0,
+        "price_kind_accuracy": 1.0,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 1.0,
+          "preliminary_contract": 1.0,
+          "early_booking": 1.0,
+          "direct_installment": 1.0,
+          "share_scheme": 1.0,
+          "developer_mismatch": 1.0,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 1.0,
+          "yellow": 1.0,
+          "green": 1.0,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      },
+      "real": {
+        "n": 28,
+        "match_accuracy": 1.0,
+        "recall_red": 1.0,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 1.0,
+        "flags_defined": 6,
+        "risk_weighted_f1": 0.833,
+        "risk_accuracy": 1.0,
+        "price_kind_accuracy": null,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 1.0,
+          "preliminary_contract": null,
+          "early_booking": 1.0,
+          "direct_installment": 1.0,
+          "share_scheme": null,
+          "developer_mismatch": null,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 1.0,
+          "yellow": 1.0,
+          "green": null,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      },
+      "synthetic": {
+        "n": 47,
+        "match_accuracy": 1.0,
+        "recall_red": 1.0,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 1.0,
+        "flags_defined": 9,
+        "risk_weighted_f1": 1.0,
+        "risk_accuracy": 1.0,
+        "price_kind_accuracy": 1.0,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 1.0,
+          "preliminary_contract": 1.0,
+          "early_booking": 1.0,
+          "direct_installment": 1.0,
+          "share_scheme": 1.0,
+          "developer_mismatch": 1.0,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 1.0,
+          "yellow": 1.0,
+          "green": 1.0,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      },
+      "kk_and_mixed": {
+        "n": 43,
+        "match_accuracy": 1.0,
+        "recall_red": 1.0,
+        "fpr_red": 0.0,
+        "macro_f1_flags": 1.0,
+        "flags_defined": 9,
+        "risk_weighted_f1": 1.0,
+        "risk_accuracy": 1.0,
+        "price_kind_accuracy": 1.0,
+        "flag_f1": {
+          "no_permit": 1.0,
+          "unknown_object": 1.0,
+          "preliminary_contract": 1.0,
+          "early_booking": 1.0,
+          "direct_installment": 1.0,
+          "share_scheme": 1.0,
+          "developer_mismatch": 1.0,
+          "price_anomaly": 1.0,
+          "completed": 1.0
+        },
+        "risk_f1": {
+          "red": 1.0,
+          "yellow": 1.0,
+          "green": 1.0,
+          "insufficient_data": 1.0,
+          "not_applicable": 1.0
+        }
+      }
+    }
+  },
+  "errors": {
+    "engine": "rules",
+    "listings": []
+  }
+}

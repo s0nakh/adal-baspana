@@ -16,8 +16,8 @@
       "ru": 32
     },
     "risk": {
-      "red": 25,
-      "yellow": 26,
+      "red": 24,
+      "yellow": 27,
       "not_applicable": 4,
       "insufficient_data": 15,
       "green": 5
@@ -25,7 +25,7 @@
     "flags": {
       "completed": 7,
       "developer_mismatch": 4,
-      "direct_installment": 14,
+      "direct_installment": 13,
       "early_booking": 16,
       "no_permit": 41,
       "preliminary_contract": 4,
@@ -76,8 +76,8 @@
       "ru": 88
     },
     "risk": {
-      "red": 54,
-      "yellow": 58,
+      "red": 53,
+      "yellow": 59,
       "not_applicable": 9,
       "insufficient_data": 29,
       "green": 12
@@ -85,7 +85,7 @@
     "flags": {
       "completed": 14,
       "developer_mismatch": 8,
-      "direct_installment": 28,
+      "direct_installment": 27,
       "early_booking": 33,
       "no_permit": 94,
       "preliminary_contract": 8,

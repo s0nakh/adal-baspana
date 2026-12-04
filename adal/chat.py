@@ -180,7 +180,7 @@ def _unknown_blocks(t: dict, lang: str, count: int) -> list[dict]:
             {"type": "checklist", "title": t["ask_title"], "items": t["ask_items"], "links": [{"label": SOURCES[k][lang], "url": SOURCES[k]["url"]} for k in ("homeportal", "bin")]}]
 
 
-AD_SIGNS = re.compile(r"<phone>|<handle>|#\w|тг\b|₸|тенге|м²|м2|кв\.?\s?м|звоните|пишите|директ|direct|сатылым|продаж|продаю|продаётся|в продаже|акция|успейте", re.IGNORECASE)
+AD_SIGNS = re.compile(r"<phone>|<handle>|<url>|<name>|#\w|тг\b|₸|тенге|м²|м2|кв\.?\s?м|звоните|пишите|директ|direct|сатылым|продаж|продаю|продаётся|в продаже|акция|успейте", re.IGNORECASE)
 TALK = re.compile(r"\?|^(привет|здравств|сәлем|салем)|поможе|подскаж|помоги|как мне|что делать|стоит ли|можно ли|мне предлага|мне сказали|я хочу|хочу купить|"
                   r"көмектес|қалай|не істеу|бола ма|маған ұсын|сатып алғым", re.IGNORECASE)
 

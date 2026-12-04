@@ -15,7 +15,9 @@ const messages = ["Как проверить застройщика?", "Каки
   "Terra Nova ТК-да сатып алу қауіпсіз бе?", "Қандай ТК рұқсатсыз?", "ЖК Вымышленный Парк. Бронь 500 000 тг, рассрочка без процентов, звоните сейчас, квартир мало!", "Расскажи про ЖК Мунара", "привет"];
 (async () => {
   await api.load(async () => ({ json: async () => data }));
-  const py = JSON.parse(execFileSync(path.join(root, ".venv", "bin", "python"), ["-c", `
+  const venvPython = path.join(root, ".venv", "bin", "python");
+  const python = process.env.PYTHON || (fs.existsSync(venvPython) ? venvPython : "python3");
+  const py = JSON.parse(execFileSync(python, ["-c", `
 import json,sys,os
 os.environ["ADAL_QA_LLM"]="0"
 sys.path.insert(0,".")

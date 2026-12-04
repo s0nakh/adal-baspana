@@ -8,12 +8,12 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 </div>
 
-> **AI Hackathon 2026 · Aktau · Case 1 “Checking a residential complex before purchase”** (solo, team **ZeroLatency**). Customer: the State Institution “Department of Construction, Architecture and Urban Planning of Mangystau Region”. The customer has no data, so the registry, texts and sources were collected from open sources; no synthetic data.
+> **AI Hackathon 2026 · Aktau · Case 1 “Checking a residential complex before purchase”** (solo, team **ZeroLatency**). Customer: the State Institution “Department of Construction, Architecture and Urban Planning of Mangystau Region”. The customer has no data, so the registry, texts and sources were collected from open sources; 162 labelled ads (55 real and 107 synthetic marked `synthetic`).
 
 <div align="center">
 
-![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/LLM-KAZLLM%20OPTIONAL-e5655d?style=for-the-badge)
-![TESTS](https://img.shields.io/badge/TESTS-229%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![SYNTHETIC DATA](https://img.shields.io/badge/SYNTHETIC%20DATA-NONE-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![HACKATHON](https://img.shields.io/badge/HACKATHON-AI%202026%20%C2%B7%20AKTAU-2430ff?style=for-the-badge)![CASE](https://img.shields.io/badge/CASE-ADAL%20BASPANA-15171c?style=for-the-badge)![PYTHON](https://img.shields.io/badge/PYTHON-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)![RUNTIME](https://img.shields.io/badge/RUNTIME-STDLIB%20ONLY-5a5f68?style=for-the-badge)![DOCKER](https://img.shields.io/badge/DOCKER-MAKE%20PREDICT-2496ED?style=for-the-badge&logo=docker&logoColor=white)![LLM](https://img.shields.io/badge/HYBRID-RULES%20%2B%20ALEMLLM-e5655d?style=for-the-badge)
+![TESTS](https://img.shields.io/badge/TESTS-254%20PASSED-17805a?style=for-the-badge)![REGISTRY](https://img.shields.io/badge/REGISTRY-18%20%D0%96%D0%9A-2430ff?style=for-the-badge)![ART.23](https://img.shields.io/badge/LAW-ART.%2023%20X--RAY-cf3a2c?style=for-the-badge)![UI](https://img.shields.io/badge/UI-RU%20%C2%B7%20KK-c8a45d?style=for-the-badge)![EXPORT](https://img.shields.io/badge/EXPORT-XLSX%20%C2%B7%20JSON-1d6f42?style=for-the-badge)![ROBOTS.TXT](https://img.shields.io/badge/ROBOTS.TXT-RESPECTED-17805a?style=for-the-badge)![DATA](https://img.shields.io/badge/DATA-162%20LABELLED%20%C2%B7%2046%25%20KK-17805a?style=for-the-badge)![BUILT WITH](https://img.shields.io/badge/BUILT%20WITH-CLAUDE%20CODE-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![LIVE DEMO](https://img.shields.io/badge/LIVE%20DEMO-NETLIFY-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://adal-baspana-zerolatency.netlify.app)[![VIDEO DEMO](https://img.shields.io/badge/VIDEO%20DEMO-YOUTUBE%20%C2%B7%202%3A01-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=1duRExa5rX4)[![SLIDES](https://img.shields.io/badge/SLIDES-GOOGLE%20DRIVE-2430ff?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing)![VOICE](https://img.shields.io/badge/VOICE-ELEVENLABS%20MARUSYA%20G-15171c?style=for-the-badge&logo=elevenlabs&logoColor=white)
 [![TELEGRAM BOT](https://img.shields.io/badge/TELEGRAM%20BOT-%40abaspanabot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/abaspanabot)[![OCR](https://img.shields.io/badge/OCR-SCREENSHOTS-ff9a2e?style=for-the-badge)](#-done-beyond-the-brief)[![VOICE](https://img.shields.io/badge/VOICE-KK%20%C2%B7%20RU-ff9a2e?style=for-the-badge)](#-done-beyond-the-brief)[![PRIVACY](https://img.shields.io/badge/PRIVACY-LAW%2094--V-17805a?style=for-the-badge)](#-personal-data)
 
@@ -63,18 +63,18 @@ Input: the text of an advertisement (ru, kk or mixed). Output: the complex from 
 | Indicator | Value |
 |---|---|
 | 🗂 Registry / radar feed | **18** Aktau complexes with source and date / **76** records (55 Instagram posts, 21 Korter pages) |
-| 🎯 Complex matching, system vs keyword baseline | **0.964** vs 0.036 |
-| 🚦 FPR(red), system vs keyword baseline | **0.000** vs 0.136 |
+| 🎯 Complex matching on val (87), system vs keyword baseline | **0.989** vs 0.092 |
+| 🚦 recall(red) / FPR(red), rules + AlemLLM vs keyword baseline | **1.000 / 0.000** vs 0.655 / 0.379 |
 | 📢 Developer posts with a permit number and date in the text (art. 23) | **0 of 42** |
-| 🧪 Code / tests / dependencies | 4,900 lines of code (`adal/`) / **229** tests / **0** (standard library only) |
+| 🧪 Code / tests / dependencies | 4,900 lines of code (`adal/`) / **254** tests / **0** (standard library only) |
 
 ### 🎯 Case criteria → where to verify
 
 | Criterion | Points | What was done and where to check |
 |---|---|---|
-| Task solved | 25 | All 9 flags and 5 risk levels by the brief's ladder: [`adal/risk.py`](adal/risk.py), Appendix A in [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py); registry with validity dates; output by [`schemas/prediction.schema.json`](schemas/prediction.schema.json), checked by `make validate`; [data and labelling](#-data-and-labelling) documented; [buyer page](https://adal-baspana-zerolatency.netlify.app) in RU/KK and [specialist cabinet](https://adal-baspana-zerolatency.netlify.app/specialist) with a table, Excel and JSON |
-| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in under a second), 229 tests, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
-| Use of AI | 20 | [Alem Plus](#-use-of-alem-plus): AlemLLM (assistant), Embedder (meaning-based search), KazLLM (second reader, parsing official notices); code checks every answer (quotes, links, numbers); rules set the risk; [measured weak spots of the model](#-metrics-on-validation) |
+| Task solved | 25 | All 9 flags and 5 risk levels by the brief's ladder: [`adal/risk.py`](adal/risk.py); DEMO-01, Appendix A and the section 9 paraphrases in [`tests/test_brief_cases.py`](tests/test_brief_cases.py); line-by-line check against the brief in [`docs/TZ_COMPLIANCE.md`](docs/TZ_COMPLIANCE.md); registry with validity dates; output by [`schemas/prediction.schema.json`](schemas/prediction.schema.json), checked by `make validate`; [data and labelling](#-data-and-labelling) documented; [buyer page](https://adal-baspana-zerolatency.netlify.app) in RU/KK and [specialist cabinet](https://adal-baspana-zerolatency.netlify.app/specialist) with a table, Excel and JSON |
+| Technical implementation | 25 | `make predict` in a clean Docker with no network (600 ads in 1 s), 254 tests, [metrics on the frozen val](#-metrics-on-validation) reproduced by `make eval`, [architecture](#-architecture), [API](#-api), [security](#-security-and-threat-model); live server on Vercel with a state store |
+| Use of AI | 20 | Hybrid of rules and AlemLLM (`make predict-llm`): recall(red) 0.966 → 1.000 on val with FPR(red) 0; a model flag is accepted only with a verbatim quote; a keyword baseline for comparison; [cost per 1,000 ads](#-cost-per-1000-ads); [Alem Plus](#-use-of-alem-plus): assistant, Embedder, OCR, voice |
 | Applicability and scale | 15 | Automates manual social media monitoring; registry with history and an [update procedure](#-the-registry-and-how-to-keep-it-current); official notice → registry drafts; detection act with a Solana timestamp; audit log; a new region needs only its registry |
 | Presentation | 15 | [Live version](https://adal-baspana-zerolatency.netlify.app) in RU/KK, [slides](https://drive.google.com/file/d/1XAwtQAcDO2sYWl-7SE0uIHk12Kz17Cou/view?usp=sharing), demo video, README in three languages, [SUBMISSION](SUBMISSION.md) |
 
@@ -96,7 +96,7 @@ flowchart LR
     FEED --> AD[ad_law.py<br/>art. 23] --> API
     FEED --> ACT[act.py<br/>SHA-256] --> SOL[(Solana Memo)]
     CK --> API[web.py · HTTP API]
-    QA[qa.py<br/>BM25 + KazLLM] --> API
+    QA[qa.py<br/>BM25 + AlemLLM] --> API
     API --> UI[web/index.html<br/>buyer · specialist · chat]
 ```
 
@@ -118,7 +118,7 @@ sequenceDiagram
     participant W as web.py
     participant C as chat.respond
     participant P as pipeline.check
-    participant L as KazLLM
+    participant L as AlemLLM
     U->>W: POST /api/chat {message, lang, strict}
     W->>C: respond()
     C->>C: intent rules (ru/kk) → howto · lookup · check_text · list_public
@@ -142,7 +142,7 @@ sequenceDiagram
 
 ### 2. Payment schemes ([`adal/extract.py`](adal/extract.py))
 
-Regular-expression rules (ru/kk) yield the flags `early_booking`, `direct_installment`, `preliminary_contract`, `share_scheme`; the quote is the whole text line around the trigger. Optionally KazLLM (`--llm`) proposes flags with quotes, and every proposal passes **two checks**: (1) the quote is verbatim in the text, (2) the quote contains words of that very flag. Only what passes enters `evidence`.
+Regular-expression rules (ru/kk/translit) built on the definitions of section 4.1 yield the flags `early_booking`, `direct_installment`, `preliminary_contract`, `share_scheme`; the quote is the whole text line around the trigger. ДДУ and ҮҚШ are legal contracts, not a scheme; a first instalment alone is not a scheme either (Appendix A, case 5); a negation or a warning (“бронь бесплатная”, “рассрочки нет”) gives no flag. In the hybrid (`--llm`, `make predict-llm`) AlemLLM receives the definitions of section 4.1 and returns flags with quotes. The code accepts a model flag only if (1) the quote occurs verbatim in the text and (2) the quote is not a negation. So the model adds paraphrases without trigger words (“закрепим за вами квартиру”, “алдын ала келісімшарт”) but cannot invent a scheme. What is accepted enters `evidence`.
 
 ### 3. Risk ladder ([`adal/risk.py`](adal/risk.py))
 
@@ -196,7 +196,7 @@ Record priority: `high` (red risk, or the object not found while selling under a
 
 Check response ([`schemas/prediction.schema.json`](schemas/prediction.schema.json)): `listing_id`, `complex_id`, `match_status`, `match_confidence`, `construction_scope`, `price_kind`, `flags[]`, `risk`, `evidence[]` (types `text`, `registry`, `lookup`), `advice_ru`, `advice_kk`. CLI: `python3 -m adal.predict --input X.jsonl --output Y.jsonl`.
 
-Configuration (environment or `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` and `ALEM_CHAT_MODEL` (AlemLLM for the assistant), `ALEM_EMBED_API_KEY` (Embedder), `ALEM_OCR_API_KEY` (Deepseek OCR), `ALEM_STT_API_KEY` (Speech-to-text), `TELEGRAM_BOT_TOKEN` (bot), `CRON_SECRET` (scheduled radar), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` and `HF_DATASET` (state store), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. A placeholder key `...` is ignored; template: [`.env.example`](.env.example).
+Configuration (environment or `.env`): `KAZLLM_API_KEY`, `ALEM_CHAT_API_KEY` and `ALEM_CHAT_MODEL` (AlemLLM: the assistant and the hybrid check), `ALEM_EMBED_API_KEY` (Embedder), `ALEM_OCR_API_KEY` (Deepseek OCR), `ALEM_STT_API_KEY` (Speech-to-text), `TELEGRAM_BOT_TOKEN` (bot), `CRON_SECRET` (scheduled radar), `SPECIALIST_PIN`, `SESSION_SECRET`, `HF_TOKEN` and `HF_DATASET` (state store), `ADAL_STATE_DIR`, `SOLANA_KEY_FILE` / `SOLANA_SEED_HEX`. A placeholder key `...` is ignored; template: [`.env.example`](.env.example).
 
 ---
 
@@ -217,72 +217,89 @@ Every specialist action (login, failed login, scan, upload and adding a post, ex
 
 ## 🏷 Data and labelling
 
+The set follows section 6.2 of the brief: [`tools/build_dataset.py`](tools/build_dataset.py) builds the files from [`data/sources/`](data/sources/); the requirement-by-requirement check is in [`docs/TZ_COMPLIANCE.md`](docs/TZ_COMPLIANCE.md).
+
+| | train | val | total |
+|---|---|---|---|
+| 📥 Real public Instagram posts (`source: real`) | 28 | 27 | 55 |
+| 🧪 Synthetic (`source: synthetic`) | 47 | 60 | 107 |
+| 🇰🇿 Kazakh or mixed | | | **45.7%** (74 of 162) |
+| 🚦 Risk levels | | red 29 · yellow 32 · insufficient_data 14 · not_applicable 5 · green 7 | each ≥12 |
+| 🚩 Flags | | each ≥4 | each ≥8 |
+
 | | How it was done |
 |---|---|
-| 📥 **Ads** | 28 real public Instagram posts selling flats in Aktau complexes ([`data/listings_val.jsonl`](data/listings_val.jsonl), `source: real`): 18 Kazakh, 7 mixed, 3 Russian. Second set: 55 posts collected by the radar after the rules were written ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl)). Collected by hand and by the radar, open pages only, no logins |
-| 🧪 **Synthetic data** | **0%** in the metrics. Synthetic texts exist only in the regression tests ([`tests/`](tests/)) and are not counted |
-| 🕶 **Anonymisation** | before publishing, phone numbers were replaced with `<phone>` and personal accounts with `<handle>`; complex and developer names are kept (brief 6.2) |
-| ✍️ **Who labelled** | the first set — the author, by section 4 of the brief: complex, flags, risk and a quote as evidence for every flag ([`data/labels_proposed.jsonl`](data/labels_proposed.jsonl)); the second set — the AI assistant (Claude Code) from the text, without seeing the system's answers |
-| ❔ **Disputed cases** | 15 of 28 are marked `needs_review` with a note. Rule: when sources disagree or the text is not enough, the label is “undetermined”, not a confident verdict |
+| 📥 **Real** | open Instagram pages, no login. Train holds the 28 posts the first rules were written on. Val holds 27 newer posts collected later by the radar; duplicates of train were removed. For 17 of them the radar kept the start of the caption (up to ~200 characters, ending in “…”), so val texts are shorter: 157 characters on average against 304 in train. Files: [`data/listings_train.jsonl`](data/listings_train.jsonl), [`data/listings_val.jsonl`](data/listings_val.jsonl), labels in `data/labels_*.jsonl` |
+| 🧪 **Synthetic** | 107 ads built from section 4 and Appendix A: the paraphrases of section 9 (“закрепим за вами квартиру”, “рассрочка без банка”), negations and warnings, transliteration, ДДУ and ҮҚШ as legal contracts, registry versions by date. Metrics for real and synthetic ads are reported separately |
+| 📚 **Teaching records** | synthetic ads refer to teaching registry rows DEMO-C1…C6 and the district DEMO-D1 with a 400,000 ₸/m² median (like DEMO-R1 in the brief). They live only in `data/registry_eval.csv` and `data/market_prices_eval.csv`; the site and the bot use the real registry [`data/registry.csv`](data/registry.csv) |
+| 🔒 **Frozen val** | SHA-256 of the validation files is stored in [`docs/val_freeze.json`](docs/val_freeze.json) by commit `b7ff49b`, before any rule change; val is not used to tune rules or the prompt |
+| 🕶 **Depersonalisation** | phones, names and links to personal profiles are replaced with `<phone>`, `<name>`, `<url>`; complex and developer names are kept (brief 6.2) |
+| ✍️ **Who labelled** | real train: the author, by the rules of section 4; real val: the AI assistant Claude Code from the post text, without seeing the system's output; synthetic: Claude Code together with the label, from the author's description. The same assistant wrote the rules and the synthetic ads, so the headline number is the metric on real texts |
+| ❔ **Disputed cases** | marked with `needs_review` and `label_note`. Rule: if sources disagree or the text is not enough, the label is “undetermined”, not a confident verdict |
 
 Examples that raised doubts:
-- **AKT-R-004/005/006** — the Department's notice of 02.09.2026 says the house is unfinished, the video shows it lived in: recorded as a source conflict.
-- **AKT-R-011/012** — the akimat says “unfinished”, the Korter catalogue says “4 houses delivered”: the complex status is undetermined.
-- **AKT-R-014/015** — a reseller selling below the developer's price (possibly an assignment of rights), not a sale by the developer.
-- **AKT-R-022** — “first payment 15%” may mean a mortgage, not the developer's instalment plan: no flag without an explicit offer.
-- **AKT-R-001/023** — the scheme is named only by a hashtag or in general words (“convenient payment terms”): no flag.
+- **AKT-R-004/005/006**: the Department's notice of 02.09.2026 says the building is unfinished, while a video shows it lived in: recorded as a source conflict.
+- **AKT-R-011/012**: the akimat says “unfinished”, the Korter catalogue says “4 buildings delivered”: the complex status is undetermined.
+- **AKT-R-014/015**: a reseller below the developer's price (possibly an assignment of claim), not a sale by the developer.
+- **AKT-R-022**: “first instalment 15%” without an instalment offer is not a scheme under Appendix A (case 5). The label was corrected from `direct_installment`/red to `no_permit`/yellow.
+- **AKT-R-001/023**: the scheme is named only by a hashtag or general words (“convenient payment terms”): no flag.
 
 ## 📊 Metrics on validation
 
-**Sample:** 28 real texts (25 Kazakh or mixed), labels set by the author and checked against the registry. **Honest warning:** the rules were written on these same texts, so this is a training-set estimate; there is no independent validation by humans; a second set of 55 posts is described below. Formulas of the brief: `python3 -m adal.evaluate` ([`docs/metrics.json`](docs/metrics.json)).
+87 val ads, formulas of section 10 of the brief. Three engines run the same pipeline (registry, dates, risk ladder) and differ only in how they find payment schemes:
 
-| Metric | System | Keyword baseline | kk and mixed |
+- **baseline**: keywords only, no registry and no dates (the comparison section 9 asks for);
+- **rules**: ru/kk/translit regular expressions built on the definitions of section 4.1;
+- **rules + AlemLLM**: the hybrid. The model proposes a flag with a quote; the code accepts it only if the quote occurs verbatim in the text and is not a negation.
+
+Reproduce: `make eval` and `make eval-llm` (key in `.env`) → [`docs/metrics_val.json`](docs/metrics_val.json).
+
+| Metric | Baseline | Rules | **Rules + AlemLLM** |
 |---|---|---|---|
-| Matching accuracy (`match_status` + `complex_id`) | **0.964** | 0.036 | 0.960 |
-| recall(red) | 1.000 | 1.000 | 1.000 |
-| FPR(red), lower is better | **0.000** | 0.136 | 0.000 |
-| macro-F1 over flags (6 of 9 defined) | **0.944** | 0.333 | 0.944 |
-| Weighted risk F1: brief formula / defined classes | **0.833 / 1.000** | 0.267 | 0.833 / 1.000 |
+| Matching accuracy (`match_status` + `complex_id`) | 0.092 | 0.989 | **0.989** |
+| recall(red) | 0.655 | 0.966 | **1.000** |
+| FPR(red), lower is better | 0.379 | 0.000 | **0.000** |
+| macro-F1 over 9 flags | 0.291 | 0.972 | **0.988** |
+| Weighted risk F1 (brief formula) | 0.187 | 0.992 | **1.000** |
+| `price_kind` accuracy | 0.850 | 1.000 | **1.000** |
 
-| | Worth knowing |
+By part (rules + AlemLLM):
+
+| Part | n | Matching | recall(red) | FPR(red) | Flag macro-F1 | Weighted risk F1 |
+|---|---|---|---|---|---|---|
+| Real | 27 | 0.963 | 1.000 | 0.000 | 0.833 (6 of 9 defined) | 0.833 |
+| Synthetic | 60 | 1.000 | 1.000 | 0.000 | 1.000 | 1.000 |
+| Kazakh and mixed | 31 | 0.968 | 1.000 | 0.000 | 0.978 | 1.000 |
+
+| | What to know |
 |---|---|
-| ⚖️ **Baseline** | keywords only, no registry and no dates. The registry and dates remove false reds (0.136 → 0.000). |
-| ❔ **Undefined** | `preliminary_contract`, `share_scheme`, `developer_mismatch` and `green` have no example in the real data; they are covered by synthetic regression tests (below). `price_anomaly` labels were added by the brief's formula from the price per m² recorded by the annotator (`tools/apply_price_labels.py`). |
-| ❌ **Where the system errs** | `AKT-R-002` names “Aktau Terrassa Townhouse town” without the words “ЖК” or “Residence”; it returns `insufficient_data` instead of `not_found`. Names outside the registry are found by markers. |
-| ⚡ **Speed and cost** | the main mode has no model: 28 texts in 0.13 s including interpreter start, 0 ₸ per 1,000 ads, no network. With KazLLM (`--llm`): about 0.35M input and 0.15M output tokens per 1,000 ads (estimate: a 624-character prompt + a 304-character average text, ≈2.7 characters per token, an answer of up to 150 tokens); the hackathon key has no stated tariff, so this is not converted to tenge. |
+| 🤖 **What the model adds** | paraphrases without trigger words. A val example: “Centrium ТК: алдын ала сатып алу-сату шартын жасаймыз”. The rules miss the preliminary contract, AlemLLM finds it with a quote. The model never added a false red (FPR 0) |
+| ⚖️ **Baseline** | without the registry and dates every post with the word “рассрочка” turns red: FPR(red) 0.379. The registry, dates and the rules of 4.1 bring it to 0 |
+| 🧮 **Real texts** | real Aktau posts have no example of `preliminary_contract`, `share_scheme`, `developer_mismatch` or the green level, so macro-F1 is over 6 flags and the weighted F1 is capped at 0.833. These classes are covered by synthetic ads and tests |
+| 📜 **History** | the same val measured with the old rules before the changes: [`docs/metrics_history/val_before_rule_changes.json`](docs/metrics_history/val_before_rule_changes.json) (recall(red) 0.655, macro-F1 0.862) |
+| ⚡ **Speed** | 600 ads in Docker in 1.0 s including interpreter start; with the model 2.1–2.2 s per ad on average (one call) |
 
-### Second set: 55 radar posts ([`data/heldout_feed.jsonl`](data/heldout_feed.jsonl))
+**Where the system errs.** Post `AKT-V-ig-Df9qwAKDX-V` (“…Ақтаудың 14-шағын ауданында орналасқан заманауи тұрғын үй кешені” with no name): the label is “complex not named” (`insufficient_data`), the system answers “complex not found” (`not_found` + `unknown_object`). The risk level matches (`insufficient_data`); only the match status is wrong: the system takes “тұрғын үй кешені” for a name marker.
 
-Public Instagram posts collected by the radar after the rules were written. Labels were set by reading each text without seeing the system output ([`tools/make_heldout.py`](tools/make_heldout.py): which complex is named and which schemes the text offers; status, flags and risk are derived with the brief's ladder). `python3 tools/heldout_eval.py` → [`docs/metrics_heldout.json`](docs/metrics_heldout.json).
+### 💰 Cost per 1,000 ads
 
-| Metric | System | Baseline |
+Measured with real AlemLLM calls on all 87 val and all 75 train ads; token counts come from the API's `usage` field: `python3 tools/llm_cost.py --split val|train` → [`docs/llm_cost_val.json`](docs/llm_cost_val.json), [`docs/llm_cost_train.json`](docs/llm_cost_train.json).
+
+| Mode | Tokens per 1,000 ads | Price |
 |---|---|---|
-| Matching accuracy | **0.982** | 0.055 |
-| recall(red) / FPR(red) | 1.000 / **0.000** | 1.000 / 0.048 |
-| macro-F1 over flags (6 defined) | **0.944** | 0.333 |
-| Weighted risk F1 (brief formula) | **0.833** (1.000 over defined classes) | 0.310 |
+| Rules (`make predict`) | 0 | **0 ₸**, no network |
+| Rules + AlemLLM (`make predict-llm`) | val: 521,540 input + 27,276 output; train (full posts): 567,720 + 28,840 | ≈0.55–0.60M tokens × tariff |
 
-The only error: a post with no complex name but with the words “тұрғын үй кешені” is treated by the system as “complex not found” while the label says “complex not named”. **Honest caveat:** the annotator is Claude Code, the same assistant that wrote the rules, and the source is the same; the set shows there is no overfitting to the 28 texts but does not replace independent labelling by humans.
+Alem Plus publishes no tariff, so the tenge price is given for several tariffs: 100 ₸ per 1M tokens → **55–60 ₸**, 500 ₸ → **274–298 ₸**, 1,000 ₸ → **549–597 ₸**, 5,000 ₸ → **2,744–2,983 ₸** per 1,000 ads. For your contract: `python3 tools/llm_cost.py --tariff-in <₸ per 1M> --tariff-out <₸ per 1M>`. About 90% of the input is the fixed instruction (1,278 characters against 93–304 characters of an ad), so provider-side prompt caching would cut the price noticeably.
 
-> 🤖 **The model as a reader:** on the 28 texts KazLLM alone marked 24 payment schemes, 3 of them correct (precision 0.125); after the two code checks 2 remained, both correct (precision 1.00), but only 2 of 9 were found (recall 0.22) ([experiment](docs/llm_experiment.json)); so the model does not replace the rules.
+### Control cases and tests
 
----
-
-### Control cases and regression tests
-
-Synthetic texts written for the rules ([`tests/test_regression_flags.py`](tests/test_regression_flags.py)); not part of any metric. They cover all 9 flags and all 5 risk levels, plus "offer or mention" cases: a trigger word inside a negation or a warning gives no flag.
-
-| Text | Result |
+| What | Where |
 |---|---|
-| “ЖК Terra Nova. Внесите бронь 500 000 тг” | 🔴 `early_booking`, **red** |
-| “ЖК Terra Nova. Бронь бесплатная, деньги не принимаем” | ✅ no flag, yellow (no permit) |
-| “В статье говорится, что бронь опасна” | ✅ no flag |
-| “Только ипотека через банк, рассрочки нет” | ✅ no `direct_installment` |
-| “Цена всего 150 000 тг за м²” | 🚩 `price_anomaly` (below 75% of the city average), calculation evidence |
-| “Застройщик: ТОО «Алем Строй»” for a complex with another developer | 🚩 `developer_mismatch` |
-| complex not in the registry | ⚪ `unknown_object`, “insufficient data” |
-
-The seven Appendix A cases of the brief: [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py). Output file check: `make validate` (schema, one line per input, exact quotes, registry links and dates).
+| DEMO-01 of section 5.2 exactly as in the brief; the seven Appendix A cases; the registry version on the ad's date; section 9 paraphrases in ru and kk; ДДУ/ҮҚШ, negations and warnings give no flag | [`tests/test_brief_cases.py`](tests/test_brief_cases.py) |
+| The risk ladder per Appendix A | [`tests/test_risk_appendix_a.py`](tests/test_risk_appendix_a.py) |
+| Offer or mention, price, developer | [`tests/test_regression_flags.py`](tests/test_regression_flags.py), [`tests/test_price_and_evidence.py`](tests/test_price_and_evidence.py) |
+| Output file: schema, one line per input, exact quotes, registry links and dates | `make validate` |
 
 ## 🗂 The registry and how to keep it current
 
@@ -335,7 +352,7 @@ The service follows the [Law of the Republic of Kazakhstan of 21.05.2013 No. 94-
 | Transfer to third parties | a screenshot or a voice note goes to Alem Plus (a Kazakhstan platform) only for recognition and is not stored; the Telegram bot keeps no messages |
 | Audit log | action codes and counters only, no texts, phones or IP addresses ([`adal/audit.py`](adal/audit.py)) |
 | Residents' reports and the specialist subscription | a report is anonymous: only the depersonalised ad text reaches the cabinet, no name, chat or phone; the draft behind the 🚩 button is kept for a day. Repeats are recognised by a fingerprint of the depersonalised ad text, not by the person: no IP or other sender data is collected, one ad is one report a day. The specialist subscription keeps only the work chat number connected with the code; `/stop` deletes it |
-| Data in the repository | depersonalised: `<phone>`, `<handle>` instead of phones and private accounts; checked by a search over every file |
+| Data in the repository | depersonalised: `<phone>`, `<name>`, `<url>` instead of phones, names and private accounts; checked by a search over every file |
 
 Outside our control, honestly: Netlify and Vercel write IP addresses to their own technical logs. For use in a state body the service moves to hosting in Kazakhstan (for example QazCloud) with one `Dockerfile.web`. Tests: [`tests/test_privacy.py`](tests/test_privacy.py).
 
@@ -345,19 +362,19 @@ Five Alem Plus services are used (OpenAI-compatible API `llm.alem.ai`):
 
 | Model | Where it works | What code checks |
 |---|---|---|
-| **AlemLLM** | the site assistant: answers in its own words, understands typos and mixed Russian and Kazakh, remembers the last turns | an answer is accepted only if its `[n]` references point to retrieved sources and every number occurs in the sources or the question; invented web addresses are cut out; off-topic gets a polite refusal; another city gets “the service covers Aktau” plus the general rules of the law |
+| **AlemLLM** | second reader of an ad in the hybrid (`--llm`); the site assistant: answers in its own words, understands typos and mixed Russian and Kazakh, remembers the last turns | an answer is accepted only if its `[n]` references point to retrieved sources and every number occurs in the sources or the question; invented web addresses are cut out; off-topic gets a polite refusal; another city gets “the service covers Aktau” plus the general rules of the law |
 | **Embedder** (`text-1024`) | meaning-based search over the corpus (law, buyer's guide, official notices, complex cards) | corpus vectors are precomputed ([`tools/build_embeddings.py`](tools/build_embeddings.py)), one call per question; without a key BM25 is used |
-| **KazLLM** | second reader of an ad (`--llm`), parsing an official notice into registry drafts, intent classifier | a quote is an exact substring and contains the scheme's words; a complex name from a notice is accepted only if it occurs verbatim in the text |
+| **AlemLLM** or **KazLLM** (if only `KAZLLM_API_KEY` is set) | parsing an official notice into registry drafts, intent classifier | an ad flag: the quote is an exact substring and not a negation; a complex name from a notice is accepted only if it occurs verbatim in the notice |
 | **Deepseek OCR** · **Speech-to-text Kazakh** | ad screenshot → text → the same check; voice question (🎙 button) → text → assistant | the model only turns an image or voice into text; quotes and risk are then computed by code, as for typed text |
 
-The model never sets a risk level: the rules do. Everything works without keys: the assistant shows the retrieved passages, `make predict` and `bin/adal check` never use the network. The models are based on open models (KazLLM on Llama 3.1): their licence terms need a separate check. We have not checked Alem Plus data retention terms, so ad texts from `make predict` are not sent to a model.
+The model never sets a risk level: the rules do. Everything works without keys: the assistant shows the retrieved passages, `make predict` and `bin/adal check` never use the network. KazLLM is based on Llama 3.1 (Llama 3.1 Community License); AlemLLM and Alem Plus terms follow the agreement with alem.ai. We found no public data retention terms for Alem Plus, so `make predict` runs without a model by default and the hybrid is switched on explicitly (`make predict-llm`); before sending, the code replaces phones, e-mails, card numbers and IINs.
 
-**Cost and data.** The hackathon key's tariff is not shown in the Alem Plus account, so cost is given in tokens and calls, not tenge.
+**Cost and data.** Alem Plus publishes no tariff: volume is measured in tokens, and the tenge price is computed for several tariffs ([details](#-cost-per-1000-ads)).
 
 | Service | What goes to Alem Plus | Volume | What we store | Without a key or on failure |
 |---|---|---|---|---|
 | Ad check (`make predict`, site) | nothing | 0 ₸ per 1,000 ads | nothing | always works |
-| KazLLM (`--llm`) | ad text | ≈0.35M input and 0.15M output tokens per 1,000 ads | nothing | rules only |
+| AlemLLM in the hybrid (`make predict-llm`) | depersonalised ad text | 0.55–0.60M tokens per 1,000 ads (measured), 55–60 ₸ at 100 ₸ per 1M | nothing | rules only |
 | AlemLLM + Embedder | question, 6 retrieved passages, recent turns | 1 chat call and 1 embedding call per question, ≈2–3k tokens | nothing | the retrieved official passages are shown |
 | Deepseek OCR | image, downscaled in the browser | 1 call per screenshot | neither the image nor the text | the 📷 button is hidden; on error a clear message |
 | Speech-to-text Kazakh | recording up to 45 s, 16 kHz | 1 call per question | neither the audio nor the text | the 🎙 button is hidden; on error a clear message |
@@ -371,11 +388,15 @@ Keys live only in the server environment (`.env` locally, encrypted Vercel varia
 ```bash
 git clone <repo> && cd hack-13240e65-zerolatency
 python3 -m adal.web            # http://127.0.0.1:8000, specialist code 123 (your own: SPECIALIST_PIN)
-bin/adal check --listings data/listings_val.jsonl --registry data/registry.csv --prices data/market_prices.csv --out predictions_val.jsonl   # the brief's command (5.2)
-python3 -m pytest -q           # 229 passed
-python3 -m adal.evaluate       # brief-formula metrics
+bin/adal check --listings data/listings_val.jsonl --registry data/registry_eval.csv --prices data/market_prices_eval.csv --out predictions_val.jsonl   # the brief's command (5.2)
+python3 -m pytest -q           # 254 passed
+make eval                      # brief-formula metrics on val: baseline vs rules
+make eval-llm                  # the same with the rules + AlemLLM hybrid (key in .env)
+python3 tools/llm_cost.py      # LLM cost per 1,000 ads, measured with real calls
+make dataset                   # rebuild data/listings_*.jsonl from data/sources/
 python3 tools/check_links.py   # README link check
-make predict                   # the same in a clean Docker with no network; own files: make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv
+make predict                   # the same in a clean Docker with no network; own files: make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv PRICES=p.csv
+make predict-llm               # rules + AlemLLM hybrid in the same container, key from .env
 python3 tools/deploy_vercel.py # live version: Vercel + Netlify proxy (keys from .env)
 ```
 
@@ -383,12 +404,12 @@ python3 tools/deploy_vercel.py # live version: Vercel + Netlify proxy (keys from
 
 | Image | Command | What it does |
 |---|---|---|
-| [`Dockerfile`](Dockerfile): the brief's check | `make predict` (own files: `make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv`) | builds a `python:3.12-slim` image and runs `adal check` in a clean container **with no network and no keys**; 600 ads in under a second |
-| [`Dockerfile.web`](Dockerfile.web): the whole service | `docker build -f Dockerfile.web -t adal-web . && docker run -p 7860:7860 adal-web` | the resident page, the specialist dashboard and the API at http://localhost:7860 (code `123`); keys via `-e KAZLLM_API_KEY=...` |
+| [`Dockerfile`](Dockerfile): the brief's check | `make predict` (own files: `make predict INPUT=x.jsonl OUTPUT=y.jsonl REGISTRY=r.csv PRICES=p.csv`); `make predict-llm` for the hybrid | builds a `python:3.12-slim` image and runs `adal check` in a clean container **with no network and no keys**; 600 ads in 1 s |
+| [`Dockerfile.web`](Dockerfile.web): the whole service | `docker build -f Dockerfile.web -t adal-web . && docker run -p 7860:7860 adal-web` | the resident page, the specialist dashboard and the API at http://localhost:7860 (code `123`); keys via `--env-file .env` |
 
 Both images were checked with a build from scratch: `make predict` produces the same file as a local run, byte for byte; `GET /api/health` → `{"ok": true}`.
 
-**Live version:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, see the diagram above). The radar works here too: “Scan” runs a short collection inside one request (it stops before Vercel's time limit and keeps the rest of the feed), and once a day the collection starts by itself (Vercel Cron, `/api/cron/scan` with a secret). A full collection without a time limit runs in `Dockerfile.web` and locally. A specialist uploads ads as Excel (.xlsx), CSV, JSON or JSONL. The JavaScript port of the check core ([`web/static_api.js`](web/static_api.js)) is compared with Python by `node tools/parity_static.js`: 91 text checks and 91 art. 23 checks, 0 mismatches; of 33 chat answers 29 match word for word and 4 differ in wording (the static mode is a fallback, the live version runs Python).
+**Live version:** <https://adal-baspana-zerolatency.netlify.app> (Netlify → Vercel, see the diagram above). The radar works here too: “Scan” runs a short collection inside one request (it stops before Vercel's time limit and keeps the rest of the feed), and once a day the collection starts by itself (Vercel Cron, `/api/cron/scan` with a secret). A full collection without a time limit runs in `Dockerfile.web` and locally. A specialist uploads ads as Excel (.xlsx), CSV, JSON or JSONL. The JavaScript port of the check core ([`web/static_api.js`](web/static_api.js)) is compared with Python by `node tools/parity_static.js`: 170 text checks and 170 art. 23 checks, 0 mismatches; of 33 chat answers 29 match word for word and 4 differ in wording (the static mode is a fallback, the live version runs Python).
 
 **Full version on your own server** (with scanning): [`Dockerfile.web`](Dockerfile.web) for any Docker host. Secrets are set in the host settings, not in the repository.
 
@@ -396,17 +417,17 @@ Both images were checked with a build from scratch: `make predict` produces the 
 adal/        core: match · extract · risk · pipeline · ad_law · qa · assistant · guide · knowledge · chat · registry_edit · act · solana · monitor · reports · xlsx · web · audit · hfsync · state
 web/         index.html (residents) · specialist.html (cabinet) · assets/ · static_api.js (JS port of the core)
 api/         index.py (Vercel entry point)
-data/        registry.csv · listings_val.jsonl · predictions_val.jsonl · feed.json · images.json · market_prices.csv
+data/        registry.csv · market_prices.csv · listings_{train,val}.jsonl · labels_{train,val}.jsonl · predictions_val.jsonl · *_eval.csv · sources/ · feed.json
 schemas/     listing.schema.json · prediction.schema.json
-tests/       229 tests: brief Appendix A, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
-tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
+tests/       254 tests: DEMO-01 and brief Appendix A, paraphrases, matching, schemes, chat and assistant, registry history, sessions, act, QA, art. 23, Ed25519 (RFC 8032)
+tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.py · build_embeddings.py · build_static.py
 ```
 
 ## ⚠️ Limitations
 
 | | Limitation | How we handle it |
 |---|---|---|
-| 📉 | 28 real texts, 15 of them marked “needs checking”; metrics are on the training sample; the brief recommends 150 labelled ads, we have 28 + 55 = 83 | the second set of 55 posts was collected after the rules were written; no independent labelling by humans |
+| 📉 | Of the 162 labelled ads 55 are real; real Aktau posts have no example of `preliminary_contract`, `share_scheme`, `developer_mismatch` or green | these classes are covered by synthetic ads and the DEMO-* teaching records; metrics for real and synthetic ads are reported separately; next step: a second human labeller |
 | 🖼 | Photos exist for 10 of 18 complexes | the rest have no image in open sources: a drawn illustration stands in, not someone else's photo |
 | 🔍 | The art. 23 x-ray reads the post text by default | text on an image is read by Deepseek OCR (“📷 Ad screenshot” button); the result is a reason to request documents, not proof of a violation |
 | 💰 | `price_anomaly` per the brief: the card's full price (`price_kzt` / `area_m2`, when `price_kind = full`) or the m² price stated in the text against the median of the 12 full months before the listing month, for the `district_id` in `--prices` | our open data has city-level medians only, so without a district the city median is used |
@@ -427,14 +448,14 @@ tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_
 | 📡 | **Scheduled radar**: Vercel Cron once a day | the specialist learns about new records the same day |
 | 🗂 | **“Residents asked, the registry lacks” queue** | residents themselves suggest which complexes to add |
 | 🚩 | **A resident's report to the department**: a “Report to the department” button under a red or yellow verdict in the bot and on the site; anonymous (no name, chat or phone), the report appears in the cabinet feed with high priority | a resident → state body channel without calls or paperwork |
-| 🔔 | **Telegram notices for the specialist**: the specialist connects a work chat with `/specialist <code>` and gets every new report and the daily radar summary; `/stop` unsubscribes | no need to open the cabinet to learn about something new |
+| 🔔 | **Telegram notices for the specialist**: the specialist connects a work chat with `/specialist <code>` and gets every new resident report; `/stop` unsubscribes | no need to open the cabinet to learn about something new |
 | 🧪 | **Tests for human mistakes** ([`tests/test_misuse.py`](tests/test_misuse.py)): empty and broken requests, typos, caps, translit, long texts, Excel CSV in cp1251, a title row above the table, dates 30/11/2026 and 2026.11.30, junk files, code guessing, voice notes and stickers in the bot — the real server in a separate process | the service does not break the way people really use it |
 
 ## 🗺 Plan
 
 | | Step | Why | How |
 |---|---|---|---|
-| 👥 | Independent human labelling up to 150+ ads | an honest measure of generalisation | a second annotator, inter-annotator agreement (Cohen's kappa) |
+| 👥 | A second human labeller for the 162 ads and more real posts | an honest measure of generalisation | a second annotator, inter-annotator agreement (Cohen's kappa) |
 | 📈 | Price medians by district | a more precise `price_anomaly` | a price source broken down by district |
 | 🇰🇿 | Hosting in Kazakhstan | data storage under art. 12 of Law No. 94-V in production | `Dockerfile.web` on QazCloud or another cloud in Kazakhstan |
 | ⛓ | Solana mainnet and the Instagram Graph API | a permanent timestamp; Instagram posts without manual adding | the department's key (under a cent per act); a Meta token |
@@ -444,11 +465,11 @@ tools/       check_links.py · deploy_vercel.py · build_embeddings.py · build_
 | Component | Role |
 |---|---|
 | **Claude Code** (Anthropic, Claude Opus 5.5 and Sonnet 5.5) | AI development assistant: code, tests, finding and checking sources. Decisions and result review stay with the author |
-| **AlemLLM** (Alem Plus) | the site assistant: answers from retrieved sources under code checks |
+| **AlemLLM** (Alem Plus) | second reader of an ad in the hybrid; the site assistant: answers from retrieved sources under code checks |
 | **Deepseek OCR** (Alem Plus) | text from an ad screenshot for the check |
 | **Speech-to-text Kazakh** (Alem Plus) | voice questions to the assistant |
 | **Embedder** (Alem Plus, `text-1024`) | meaning-based search in the assistant corpus |
-| **KazLLM** (Alem Plus, `llm.alem.ai`) | second reader, parsing official notices, intent classifier |
+| **KazLLM** (Alem Plus, `llm.alem.ai`, Llama 3.1) | fallback model when there is no AlemLLM key |
 | Solana RPC and the Memo program | a public timestamp |
 | Netlify (site, proxy), Vercel (serverless function), Hugging Face (private state dataset) | hosting, free plans |
 | Telegram Bot API | the residents' bot: receives a text or screenshot and replies; messages are not stored |
