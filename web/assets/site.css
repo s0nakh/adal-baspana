@@ -119,3 +119,22 @@ mark.q { background: rgba(255,154,46,.22); color: var(--ink); border-bottom: 2px
 .sat-h { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
 .sat-img { position: relative; display: block; width: 128px; height: 128px; }
 .sat-img::after { content: ""; position: absolute; left: 34.4%; top: 34.4%; width: 32.8%; height: 32.8%; border: 2px solid var(--yel); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.55); pointer-events: none; }
+
+/* map of promises */
+.map-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.map-pic { aspect-ratio: 1; }
+.map-pic img, .map-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-pic img { filter: saturate(.8) brightness(.85); }
+.map-pt { stroke: #0b0b0c; stroke-width: 1.5; cursor: pointer; transition-property: r, stroke-width; transition-duration: 150ms; }
+.map-pt.grey { opacity: .75; }
+.map-pt:hover, .map-pt:focus-visible { stroke: #fff; stroke-width: 2.5; outline: none; }
+.map-lbl { fill: #fff; font: 600 11px var(--sans); paint-order: stroke; stroke: rgba(0,0,0,.75); stroke-width: 3px; pointer-events: none; }
+.map-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.map-legend { display: grid; gap: 6px; font-size: 13px; color: var(--mute); }
+.map-legend i, .map-row i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; flex: none; }
+.map-legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.map-list { display: flex; flex-direction: column; gap: 6px; }
+.map-row { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink); cursor: pointer; font: inherit; transition-property: border-color; transition-duration: 150ms; }
+.map-row:hover, .map-row:focus-visible { border-color: var(--line-2); }
+.map-row span { grid-column: 2; font-size: 12.5px; color: var(--mute); text-wrap: pretty; }
+@media (max-width: 860px) { .map-wrap { grid-template-columns: 1fr; } }

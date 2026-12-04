@@ -1,0 +1,542 @@
+{
+ "built_at": "2026-12-04T16:05:24+00:00",
+ "picture": {
+  "src": "/assets/sat/city.png",
+  "size": 512,
+  "metres_per_pixel": 20,
+  "scene": "S2B_39TWJ_20260822_0_L2A",
+  "date": "2026-08-22",
+  "credit": "Copernicus Sentinel-2 (ESA), contains modified Copernicus Sentinel data"
+ },
+ "points": [
+  {
+   "complex_id": "AKT-SK-TOWERS",
+   "name": "SK Towers",
+   "lat": 43.64757131,
+   "lon": 51.14728394,
+   "source": "https://korter.kz/жк-sk-towers-актау",
+   "xy": [
+    184.9,
+    352.9
+   ]
+  },
+  {
+   "complex_id": "AKT-MUNARA",
+   "name": "Мұнара",
+   "lat": 43.66779261,
+   "lon": 51.1778389,
+   "source": "https://korter.kz/жк-мунара-актау",
+   "xy": [
+    307.9,
+    240.4
+   ]
+  },
+  {
+   "complex_id": "AKT-NOYA",
+   "name": "Noya",
+   "lat": 43.68614,
+   "lon": 51.13735,
+   "source": "https://www.openstreetmap.org/way/1464233149",
+   "xy": [
+    144.5,
+    138.8
+   ]
+  },
+  {
+   "complex_id": "AKT-TARAS",
+   "name": "Taras",
+   "lat": 43.64079698,
+   "lon": 51.15345455,
+   "source": "https://korter.kz/жк-taras-актау",
+   "xy": [
+    209.9,
+    390.5
+   ]
+  },
+  {
+   "complex_id": "AKT-ADAL-TOWN",
+   "name": "Adal Town",
+   "lat": 43.66714738,
+   "lon": 51.19189908,
+   "source": "https://korter.kz/жк-adal-town-актау",
+   "xy": [
+    364.6,
+    243.9
+   ]
+  },
+  {
+   "complex_id": "AKT-SAMAL-PARK",
+   "name": "Samal Park",
+   "lat": 43.67982248,
+   "lon": 51.14405859,
+   "source": "https://korter.kz/жк-samal-park-актау",
+   "xy": [
+    171.6,
+    173.9
+   ]
+  },
+  {
+   "complex_id": "AKT-DOSTYK",
+   "name": "Достык",
+   "lat": 43.68318815,
+   "lon": 51.14649998,
+   "source": "https://korter.kz/жк-достык-актау",
+   "xy": [
+    181.4,
+    155.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Family Home",
+   "lat": 43.69555558,
+   "lon": 51.17801785,
+   "address": "микрорайон 32в",
+   "source": "https://korter.kz/жк-family-home-актау",
+   "xy": [
+    308.3,
+    86.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Manhattan",
+   "lat": 43.68584346,
+   "lon": 51.14033978,
+   "address": "41-й микрорайoн",
+   "source": "https://korter.kz/жк-manhattan-актау",
+   "xy": [
+    156.5,
+    140.5
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Versailles",
+   "lat": 43.63176512,
+   "lon": 51.17332816,
+   "address": "мкрн 4а, 60",
+   "source": "https://korter.kz/жк-versailles-актау",
+   "xy": [
+    290.1,
+    440.5
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Гасыр",
+   "lat": 43.68558776,
+   "lon": 51.15257844,
+   "address": "мкрн 19а, 23, 24",
+   "source": "https://korter.kz/жк-гасыр-актау",
+   "xy": [
+    205.9,
+    141.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Капитал",
+   "lat": 43.65379982,
+   "lon": 51.15272457,
+   "address": "​11-й микрорайон, 58/1",
+   "source": "https://korter.kz/жк-капитал-актау",
+   "xy": [
+    206.8,
+    318.3
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Soho 14",
+   "lat": 43.65342178,
+   "lon": 51.14050716,
+   "address": "14-й микрорайон, 31",
+   "source": "https://korter.kz/soho-14-актау",
+   "xy": [
+    157.5,
+    320.5
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Golden Park",
+   "lat": 43.67309404,
+   "lon": 51.15306482,
+   "address": "мкрн 16-й, 112",
+   "source": "https://korter.kz/жк-golden-park-актау",
+   "xy": [
+    208.0,
+    211.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "East Houses",
+   "lat": 43.68192856,
+   "lon": 51.18216857,
+   "address": "мкрн Шыгыс 2, уч. 5",
+   "source": "https://korter.kz/кг-east-houses-актау",
+   "xy": [
+    325.2,
+    161.9
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Мизам",
+   "lat": 43.69071103,
+   "lon": 51.18335545,
+   "address": "микрорайoн 32в",
+   "source": "https://korter.kz/жк-мизам-актау",
+   "xy": [
+    329.8,
+    113.1
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Мансур",
+   "lat": 43.68169967,
+   "lon": 51.14884629,
+   "address": "​мкрн 20-й, 43/1",
+   "source": "https://korter.kz/жк-мансур-актау",
+   "xy": [
+    190.9,
+    163.4
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Aq Qala",
+   "lat": 43.67235732,
+   "lon": 51.18449936,
+   "address": "микрорайон 29а, 76а",
+   "source": "https://korter.kz/жк-aq-qala-актау",
+   "xy": [
+    334.7,
+    215.0
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Премьер",
+   "lat": 43.65118876,
+   "lon": 51.14832304,
+   "address": "мкрн 14-й, 87",
+   "source": "https://korter.kz/жк-premier-актау",
+   "xy": [
+    189.1,
+    332.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Берекели",
+   "lat": 43.67265732,
+   "lon": 51.18611911,
+   "address": "мкрн 29а, уч., 74",
+   "source": "https://korter.kz/жк-берекели-актау",
+   "xy": [
+    341.2,
+    213.3
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Шахар Towers",
+   "lat": 43.67687482,
+   "lon": 51.14855111,
+   "address": "мкрн ​18-й, 43/1-43/6",
+   "source": "https://korter.kz/жк-шахар-плаза-актау",
+   "xy": [
+    189.7,
+    190.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "B-Group Plaza",
+   "lat": 43.67405493,
+   "lon": 51.15394225,
+   "address": "мкрн 16-й, 85",
+   "source": "https://korter.kz/жк-b-group-plaza-актау",
+   "xy": [
+    211.5,
+    205.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Кыран",
+   "lat": 43.68453955,
+   "lon": 51.1547135,
+   "address": "",
+   "source": "https://korter.kz/жк-кыран-актау",
+   "xy": [
+    214.5,
+    147.6
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Nurbergen",
+   "lat": 43.66955865,
+   "lon": 51.15622468,
+   "address": "16-й микрорайон, 11/6",
+   "source": "https://korter.kz/жк-nurbergen-актау",
+   "xy": [
+    220.7,
+    230.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Central Park",
+   "lat": 43.68788856,
+   "lon": 51.14754611,
+   "address": "мкрн 40-й, 2",
+   "source": "https://korter.kz/жк-central-park-актау",
+   "xy": [
+    185.6,
+    129.1
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Medina Park",
+   "lat": 43.68840234,
+   "lon": 51.15410583,
+   "address": "33-й мкрн, 28",
+   "source": "https://korter.kz/жк-medina-park-актау",
+   "xy": [
+    212.0,
+    126.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "20a Avenue",
+   "lat": 43.68229979,
+   "lon": 51.13610559,
+   "address": "",
+   "source": "https://korter.kz/жк-20a-avenue-актау",
+   "xy": [
+    139.5,
+    160.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Asiya",
+   "lat": 43.67221881,
+   "lon": 51.1824596,
+   "address": "мкрн 29а, уч., 69/1",
+   "source": "https://korter.kz/жк-asiya-актау",
+   "xy": [
+    326.4,
+    215.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "The Boon",
+   "lat": 43.68555747,
+   "lon": 51.14222707,
+   "address": "мкрн 41-й, 2",
+   "source": "https://korter.kz/жк-the-boon-актау",
+   "xy": [
+    164.1,
+    142.0
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Алтын Уя",
+   "lat": 43.67313783,
+   "lon": 51.1502418,
+   "address": "16-й микрорайон, 35/1",
+   "source": "https://korter.kz/жк-алтын-уя-актау",
+   "xy": [
+    196.6,
+    211.0
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Sherqala",
+   "lat": 43.67224075,
+   "lon": 51.15142107,
+   "address": "мкрн 16-й, 64",
+   "source": "https://korter.kz/жк-sherqala-актау",
+   "xy": [
+    201.3,
+    215.9
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Fatima",
+   "lat": 43.68728042,
+   "lon": 51.1408164,
+   "address": "41 мкрн",
+   "source": "https://korter.kz/жк-fatima-актау",
+   "xy": [
+    158.4,
+    132.5
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Ilan Tower",
+   "lat": 43.65677307,
+   "lon": 51.13780539,
+   "address": "​мкрн 15-й, 6",
+   "source": "https://korter.kz/жк-ilan-tower-актау",
+   "xy": [
+    146.6,
+    301.9
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Amir",
+   "lat": 43.6595599,
+   "lon": 51.14997566,
+   "address": "12-й микрорайон",
+   "source": "https://korter.kz/жк-amir-актау",
+   "xy": [
+    195.6,
+    286.4
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Tolkyn Townhouse",
+   "lat": 43.67403778,
+   "lon": 51.17225571,
+   "address": "29 мкрн, уч. 202",
+   "source": "https://korter.kz/таунхаус-tolkyn-townhouse-актау",
+   "xy": [
+    285.3,
+    205.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Kausar",
+   "lat": 43.67213347,
+   "lon": 51.17735868,
+   "address": "29а мкрн",
+   "source": "https://korter.kz/клубныи-дом-kausar-актау",
+   "xy": [
+    305.9,
+    216.3
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Амина",
+   "lat": 43.67220282,
+   "lon": 51.19031521,
+   "address": "мкрн 29а",
+   "source": "https://korter.kz/жк-амина-актау",
+   "xy": [
+    358.1,
+    215.8
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Жаннур",
+   "lat": 43.67019924,
+   "lon": 51.17971642,
+   "address": "29а мкрн, за ТЦ Аккала",
+   "source": "https://korter.kz/жк-жаннур-актау",
+   "xy": [
+    315.4,
+    227.0
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Асемай",
+   "lat": 43.67935004,
+   "lon": 51.15496155,
+   "address": "19 мкрн, 31",
+   "source": "https://korter.kz/жк-асемаи-актау",
+   "xy": [
+    215.5,
+    176.4
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Асемай 2",
+   "lat": 43.68696991,
+   "lon": 51.14341638,
+   "address": "41 мкрн, 5/6",
+   "source": "https://korter.kz/жк-асемаи-2-актау",
+   "xy": [
+    168.9,
+    134.2
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Aulet",
+   "lat": 43.69427238,
+   "lon": 51.17548143,
+   "address": "35 мкрн",
+   "source": "https://korter.kz/жк-aulet-актау",
+   "xy": [
+    298.1,
+    93.4
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "IzMir Plaza",
+   "lat": 43.64508951,
+   "lon": 51.15019206,
+   "address": "9-ый мкрн",
+   "source": "https://korter.kz/жк-izmir-plaza-актау",
+   "xy": [
+    196.7,
+    366.7
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Avangard",
+   "lat": 43.68650937,
+   "lon": 51.1458103,
+   "address": "41 микрорайон, рядом с парком Первого Президента",
+   "source": "https://korter.kz/жк-avangard-актау",
+   "xy": [
+    178.6,
+    136.7
+   ]
+  },
+  {
+   "complex_id": null,
+   "name": "Латифа",
+   "lat": 43.6708813,
+   "lon": 51.19427134,
+   "address": "29а , уч. 140",
+   "source": "https://korter.kz/жк-латифа-актау",
+   "xy": [
+    374.1,
+    223.1
+   ]
+  }
+ ],
+ "outside": [
+  "Aktau Riviera",
+  "Family Village",
+  "Costa Blanca Aktau",
+  "Golden Sand Apartments",
+  "Bodrum Aparts",
+  "Aktau Terrace Avenue"
+ ]
+}

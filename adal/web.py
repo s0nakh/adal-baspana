@@ -25,6 +25,7 @@ from adal.monitor import Scan, load_feed
 from datetime import datetime, timedelta, timezone
 
 from adal import audit, hfsync, state
+from adal.promises import load_map, view as promises_view
 from adal.renders import from_data_url, load_library as load_renders
 from adal.act_satellite import load_plots, plot_hashes, summary as satellite_summary, with_satellite
 from adal.act import UnsignedActError, build as build_act, fingerprint, manifest, verify_page as verify_act_page
@@ -278,6 +279,7 @@ def act_entries(wanted: str) -> list[dict]:
 
 SATELLITE = load_plots()
 RENDERS = load_renders()
+CITY_MAP = load_map()
 
 
 def act_manifest(entries: list[dict]) -> str:
@@ -327,6 +329,7 @@ def dashboard() -> dict:
     problems = problem_complexes(REGISTRY, feed)
     return {"scanned_at": feed.get("scanned_at"), "sources": feed.get("sources", {}), "problems": problems, "items": items,
             "ad23": _ad23_counts(items), "satellite": {cid: {lang: satellite_summary(plot, lang) for lang in ("ru", "kk")} for cid, plot in SATELLITE.items()},
+            "map": promises_view(CITY_MAP, REGISTRY, items, SATELLITE),
             "unknown_queue": unknown_queue(), "counts": {"registry": len(REGISTRY), "problem": len(problems), "items": len(items),
                        "high": sum(1 for i in items if i.get("priority") == "high"),
                        "medium": sum(1 for i in items if i.get("priority") == "medium")}}

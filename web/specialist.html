@@ -189,6 +189,20 @@ td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
       <div class="tw"><table class="t"><thead><tr><th data-i="th_p"></th><th data-i="th_t"></th><th data-i="th_r"></th><th data-i="th_f"></th><th data-i="th_s"></th><th data-i="th_d"></th></tr></thead><tbody id="feedRows"></tbody></table></div>
     </section>
 
+    <!-- map of promises -->
+    <section class="view" data-view="map" hidden>
+      <h2 data-i="v_map"></h2><p class="sub" data-i="map_p"></p>
+      <div class="map-wrap">
+        <div class="panel map-pic" id="mapPic"></div>
+        <div class="map-side">
+          <div class="map-legend" id="mapLegend"></div>
+          <p class="sub-h" data-i="map_hot"></p>
+          <div class="map-list" id="mapList"></div>
+        </div>
+      </div>
+      <p class="mute small" id="mapCredit"></p>
+    </section>
+
     <!-- registry -->
     <section class="view" data-view="reg" hidden>
       <h2 data-i="v_reg"></h2><p class="sub" data-i="reg_p"></p>
@@ -258,7 +272,7 @@ ru: {
   brand_sub: "кабинет специалиста", gate_k: "Управление строительства, архитектуры и градостроительства Мангистауской области", gate_h: "Вход для специалистов",
   gate_p: "Лента объявлений из открытых источников, реестр разрешений, акты и выгрузки. Вход по коду доступа.", pin: "Код доступа", pin_ph: "Код", enter: "Войти",
   bad_pin: "Неверный код или слишком много попыток. Подождите минуту.", logout: "Выйти", expired: "Сессия завершена после 30 минут без действий. Введите код снова.", to_public: "← Страница для граждан",
-  tabs: [["home", "Обзор"], ["feed", "Лента"], ["reg", "Реестр"], ["notice", "Сообщение → реестр"], ["add", "Добавить данные"], ["ai", "Ассистент"], ["log", "Журнал"]],
+  tabs: [["home", "Обзор"], ["feed", "Лента"], ["map", "Карта"], ["reg", "Реестр"], ["notice", "Сообщение → реестр"], ["add", "Добавить данные"], ["ai", "Ассистент"], ["log", "Журнал"]],
   v_home: "Обзор", scanned: "Последнее сканирование: ", never: "ещё не запускалось",
   st: [["registry", "ЖК в реестре"], ["problem", "без основания продажи"], ["high", "проверить первыми"], ["items", "записей в ленте"]],
   ad23_h: "Реклама по ст. 23", ad23_t: "публикаций застройщиков без номера и даты разрешения в тексте (из {n} проверенных). Это повод запросить документы, сведения могут быть на картинке.",
@@ -271,6 +285,12 @@ ru: {
   risk: { red: "высокий", yellow: "есть риски", green: "нет рисков", insufficient_data: "мало данных", not_applicable: "дом сдан" },
   v_reg: "Реестр", reg_p: "Изменение статуса не перезаписывает историю: прежняя запись закрывается датой, новая добавляется. Так старые объявления оцениваются по записи на свою дату.",
   add: "Добавить ЖК", imp: "Импорт реестра (Excel/CSV)", restore: "Вернуть прежний реестр", imp_h: "Импорт реестра", imp_p: "Файл проверен, в реестр ещё ничего не записано.", imp_rows: "Строк в файле", imp_add: "Новых ЖК", imp_ver: "Новых версий", imp_same: "Без изменений", imp_total: "ЖК после импорта", imp_err: "Ошибки — исправьте файл, импорт не выполнен:", imp_merge: "Дополнить (история сохранится)", imp_replace: "Заменить реестр целиком", imp_replace_p: "При замене текущий реестр сохранится в резервной копии, его можно вернуть кнопкой «Вернуть прежний реестр».", imp_done: "Реестр обновлён", imp_restored: "Прежний реестр возвращён", imp_nobackup: "Резервной копии нет: реестр не заменяли", imp_cols: "Колонки: Название (или name_variants), Застройщик, БИН, Адрес, Стадия (строится/сдан/проблемный), Основание (разрешение/гарантия/нет разрешения), Действует с, Источник. Подойдут и колонки ТЗ.", hist: "показать историю", th_name: "Название", th_dev: "Застройщик", th_stage: "Стадия", th_basis: "Основание", th_valid: "Действует", new_ver: "Новая версия",
+  v_map: "Карта обещаний", map_p: "Все ЖК Актау на нашем спутниковом снимке. Цвет показывает, что система знает о комплексе сейчас: разрешение в реестре, объявления, жалобы жителей и изменения на снимках со спутника.",
+  map_hot: "Сначала самые горячие", map_sch_h: "Что обещают в объявлениях", map_lv: { red: "нет разрешения, но идут продажи или стройка", yellow: "нужна проверка", green: "есть разрешение или гарантия", grey: "есть в открытом каталоге, нет в реестре" },
+  map_ads: "объявлений", map_res: "жалоб жителей", map_sat: { changed: "на снимках за год есть изменения", same: "на снимках за год без изменений" },
+  map_sch: { early_booking: "бронь до разрешения", price_anomaly: "цена ниже рынка", direct_installment: "рассрочка от застройщика", share_scheme: "долевая схема", preliminary_contract: "предварительный договор" },
+  map_feed: "Объявления в ленте", map_src: "Источник координат", map_out: "За краем снимка: ", map_none: "Карта ещё не построена: запустите python3 tools/build_map.py",
+  map_credit: "Снимок: {credit}, сцена {scene}, {date}, {m} м на пиксель. Точки: реестр и открытый каталог korter.kz.",
   stage: { building: "строится", completed: "сдан", problem: "проблемный", unknown: "не определена" },
   basis: { confirmed_absent: "нет разрешения", permit: "разрешение", guarantee: "гарантия КЖК", unknown: "не подтверждено" },
   form_h: "Запись реестра", f: { complex_id: "ID (латиница)", name_variants: "Названия через |", address_or_plot: "Адрес / участок", developer: "Застройщик", developer_bin: "БИН застройщика",
@@ -294,7 +314,7 @@ kk: {
   brand_sub: "маман кабинеті", gate_k: "Маңғыстау облысының құрылыс, сәулет және қала құрылысы басқармасы", gate_h: "Мамандарға арналған кіру",
   gate_p: "Ашық дереккөздердегі хабарландырулар, рұқсаттар реестрі, актілер мен жүктеулер. Кіру коды арқылы.", pin: "Кіру коды", pin_ph: "Код", enter: "Кіру",
   bad_pin: "Код қате немесе әрекет тым көп. Бір минут күтіңіз.", logout: "Шығу", expired: "30 минут әрекетсіз болғандықтан сессия аяқталды. Кодты қайта енгізіңіз.", to_public: "← Азаматтарға арналған бет",
-  tabs: [["home", "Шолу"], ["feed", "Лента"], ["reg", "Реестр"], ["notice", "Хабарлама → реестр"], ["add", "Дерек қосу"], ["ai", "Көмекші"], ["log", "Журнал"]],
+  tabs: [["home", "Шолу"], ["feed", "Лента"], ["map", "Карта"], ["reg", "Реестр"], ["notice", "Хабарлама → реестр"], ["add", "Дерек қосу"], ["ai", "Көмекші"], ["log", "Журнал"]],
   v_home: "Шолу", scanned: "Соңғы сканерлеу: ", never: "әлі іске қосылмаған",
   st: [["registry", "реестрдегі ТК"], ["problem", "сату негіздемесі жоқ"], ["high", "алдымен тексеру"], ["items", "лентадағы жазба"]],
   ad23_h: "23-бап бойынша жарнама", ad23_t: "мәтінінде рұқсат нөмірі мен күні жоқ құрылысшы жарияланымдары ({n} тексерілгеннің ішінде). Бұл құжат сұрауға себеп, мәліметтер суретте болуы мүмкін.",
@@ -307,6 +327,12 @@ kk: {
   risk: { red: "жоғары", yellow: "тәуекел бар", green: "тәуекел жоқ", insufficient_data: "дерек аз", not_applicable: "үй берілген" },
   v_reg: "Реестр", reg_p: "Мәртебені өзгерту тарихты өшірмейді: бұрынғы жазба күнмен жабылады, жаңасы қосылады. Ескі хабарландырулар өз күніндегі жазба бойынша бағаланады.",
   add: "ТК қосу", imp: "Реестрді импорттау (Excel/CSV)", restore: "Бұрынғы реестрді қайтару", imp_h: "Реестрді импорттау", imp_p: "Файл тексерілді, реестрге әлі ештеңе жазылған жоқ.", imp_rows: "Файлдағы жолдар", imp_add: "Жаңа ТК", imp_ver: "Жаңа нұсқалар", imp_same: "Өзгеріссіз", imp_total: "Импорттан кейінгі ТК", imp_err: "Қателер — файлды түзетіңіз, импорт орындалмады:", imp_merge: "Толықтыру (тарих сақталады)", imp_replace: "Реестрді толық ауыстыру", imp_replace_p: "Ауыстырғанда қазіргі реестр сақтық көшірмеде қалады, оны «Бұрынғы реестрді қайтару» батырмасымен қайтаруға болады.", imp_done: "Реестр жаңартылды", imp_restored: "Бұрынғы реестр қайтарылды", imp_nobackup: "Сақтық көшірме жоқ: реестр ауыстырылмаған", imp_cols: "Бағандар: Атауы (немесе name_variants), Құрылысшы, БСН, Мекенжай, Кезең (строится/сдан/проблемный), Негіздеме (разрешение/гарантия/нет разрешения), Действует с, Дереккөз. ТЗ бағандары да жарайды.", hist: "тарихты көрсету", th_name: "Атауы", th_dev: "Құрылысшы", th_stage: "Кезең", th_basis: "Негіздеме", th_valid: "Жарамды", new_ver: "Жаңа нұсқа",
+  v_map: "Уәделер картасы", map_p: "Ақтаудағы барлық ТК біздің спутниктік суретте. Түс жүйенің кешен туралы қазір не білетінін көрсетеді: тізілімдегі рұқсат, хабарландырулар, тұрғындардың шағымдары және спутник суреттеріндегі өзгерістер.",
+  map_hot: "Алдымен ең өзектілері", map_sch_h: "Хабарландыруларда не уәде етіледі", map_lv: { red: "рұқсат жоқ, бірақ сату немесе құрылыс жүріп жатыр", yellow: "тексеру керек", green: "рұқсат немесе кепілдік бар", grey: "ашық каталогта бар, тізілімде жоқ" },
+  map_ads: "хабарландыру", map_res: "тұрғын шағымы", map_sat: { changed: "бір жылдағы суреттерде өзгерістер бар", same: "бір жылдағы суреттерде өзгеріс жоқ" },
+  map_sch: { early_booking: "рұқсатқа дейінгі брондау", price_anomaly: "баға нарықтан төмен", direct_installment: "құрылысшыдан бөліп төлеу", share_scheme: "үлестік схема", preliminary_contract: "алдын ала шарт" },
+  map_feed: "Лентадағы хабарландырулар", map_src: "Координат көзі", map_out: "Сурет шетінен тыс: ", map_none: "Карта әлі құрылмаған: python3 tools/build_map.py іске қосыңыз",
+  map_credit: "Сурет: {credit}, сахна {scene}, {date}, пиксельге {m} м. Нүктелер: тізілім және korter.kz ашық каталогы.",
   stage: { building: "салынып жатыр", completed: "берілген", problem: "проблемалық", unknown: "анықталмаған" },
   basis: { confirmed_absent: "рұқсат жоқ", permit: "рұқсат", guarantee: "ҚТК кепілдігі", unknown: "расталмаған" },
   form_h: "Реестр жазбасы", f: { complex_id: "ID (латынша)", name_variants: "Атаулары | арқылы", address_or_plot: "Мекенжай / учаске", developer: "Құрылысшы", developer_bin: "Құрылысшының БСН",
@@ -341,7 +367,7 @@ function applyLang() {
   document.querySelectorAll("[data-ph]").forEach((el) => (el.placeholder = t()[el.dataset.ph]));
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
   $("fp").innerHTML = '<option value="">' + esc(t().all) + "</option>" + Object.entries(t().pr).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
-  renderTabs(); if (DASH) { renderHome(); renderFeed(); } renderReg(); resetChat();
+  renderTabs(); if (DASH) { renderHome(); renderFeed(); renderMap(); } renderReg(); resetChat();
 }
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { LANG = b.dataset.lang; try { localStorage.setItem("ab_lang", LANG); } catch (e) { } applyLang(); if (VIEW === "log") loadLog(); }));
 
@@ -380,7 +406,7 @@ function show(v) {
 
 async function load() {
   const [d, r] = await Promise.all([api("/api/dashboard"), api("/api/registry")]);
-  DASH = d; REG = r; renderHome(); renderFeed(); renderReg(); renderTabs();
+  DASH = d; REG = r; renderHome(); renderFeed(); renderMap(); renderReg(); renderTabs();
 }
 
 /* overview */
@@ -467,7 +493,7 @@ $("scanBtn").addEventListener("click", async () => {
 /* feed */
 function feedRows() {
   const q = $("fq").value.trim().toLowerCase(), p = $("fp").value, only23 = $("f23").checked;
-  return DASH.items.filter((i) => (!p || i.priority === p || (p === "low" && i.priority === "info")) && (!q || (i.title + " " + i.text + " " + (i.developer || "") + " " + (i.account || "")).toLowerCase().includes(q))
+  return DASH.items.filter((i) => (!p || i.priority === p || (p === "low" && i.priority === "info")) && (!q || (i.title + " " + i.text + " " + (i.developer || "") + " " + (i.account || "") + " " + ((i.prediction || {}).complex_id || "")).toLowerCase().includes(q))
     && (!only23 || (i.ad23 && i.ad23.find((r) => r.id === "permit").state !== "found")));
 }
 function renderFeed() {
@@ -498,6 +524,45 @@ function openItem(id) {
     '<div class="acts" style="margin-top:18px">' + (i.url ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(i.url) + '">' + esc(x.source) + "</a>" : "") + '<button class="btn sm" type="button" data-doc="/api/act?id=' + encodeURIComponent(i.id) + '">' + esc(x.act_one) + "</button>"
     + '<button class="btn sm" type="button" data-dl="/api/act?id=' + encodeURIComponent(i.id) + '" data-name="akt-vyyavleniya-{date}.html">' + esc(x.act_dl) + "</button></div>");
 }
+/* map of promises: our own satellite picture with an SVG layer, no map service */
+const LEVEL_COLOUR = { red: "var(--red)", yellow: "var(--yel)", green: "var(--grn)", grey: "var(--gray)" };
+function pointRadius(p) { return p.level === "grey" ? 3.5 : Math.min(11, 5 + p.ads + 2 * p.residents); }
+function renderMap() {
+  const m = DASH && DASH.map, x = t();
+  if (!m || !m.points) { $("mapPic").innerHTML = '<p class="pad mute">' + esc(x.map_none) + "</p>"; $("mapList").innerHTML = ""; $("mapLegend").innerHTML = ""; $("mapCredit").textContent = ""; return; }
+  const size = m.picture.size, pts = m.points.slice().reverse();                        // hottest drawn last, on top
+  $("mapPic").innerHTML = '<img src="' + esc(m.picture.src) + '" alt="" width="' + size + '" height="' + size + '">' +
+    '<svg viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="' + esc(x.v_map) + '">' + pts.map((p) =>
+      '<circle tabindex="0" role="button" data-pt="' + m.points.indexOf(p) + '" class="map-pt ' + p.level + '" cx="' + p.xy[0] + '" cy="' + p.xy[1] + '" r="' + pointRadius(p) + '" fill="' + LEVEL_COLOUR[p.level] + '"><title>' + esc(p.name) + "</title></circle>").join("") +
+    m.points.filter((p) => p.level !== "grey").map((p) => '<text class="map-lbl" x="' + (p.xy[0] + pointRadius(p) + 3) + '" y="' + (p.xy[1] + 4) + '">' + esc(p.name) + "</text>").join("") + "</svg>";
+  $("mapLegend").innerHTML = ["red", "yellow", "green", "grey"].map((k) => '<span><i style="background:' + LEVEL_COLOUR[k] + '"></i>' + esc(x.map_lv[k]) + " <b>" + (m.counts[k] || 0) + "</b></span>").join("");
+  $("mapList").innerHTML = m.points.filter((p) => p.level !== "grey").map((p) => '<button type="button" class="map-row" data-pt="' + m.points.indexOf(p) + '"><i style="background:' + LEVEL_COLOUR[p.level] + '"></i><b>' + esc(p.name) + "</b><span>" + esc(pointFacts(p).join(" · ")) + "</span></button>").join("") +
+    (m.outside.length ? '<p class="mute small">' + esc(x.map_out + m.outside.join(", ")) + "</p>" : "");
+  $("mapCredit").textContent = x.map_credit.replace("{credit}", m.picture.credit).replace("{scene}", m.picture.scene).replace("{date}", m.picture.date).replace("{m}", m.picture.metres_per_pixel);
+}
+function pointFacts(p) {
+  const x = t(), out = [];
+  if (p.basis) out.push(x.basis[p.basis] || p.basis);
+  if (p.ads) out.push(p.ads + " " + x.map_ads);
+  if (p.residents) out.push("🚩 " + p.residents + " " + x.map_res);
+  if (p.satellite === "changed") out.push("🛰 " + x.map_sat.changed);
+  return out;
+}
+function openPoint(n) {
+  const p = DASH.map.points[n], x = t(); if (!p) return;
+  const schemes = Object.entries(p.schemes || {}).map(([k, c]) => "<li>" + esc(x.map_sch[k] || k) + (c > 1 ? " ×" + c : "") + "</li>").join("");
+  drawer('<span class="pill ' + ({ red: "red", yellow: "yel", green: "grn" }[p.level] || "gray") + '">' + esc(x.map_lv[p.level]) + "</span><h3>" + esc(p.name) + "</h3>" +
+    (p.address ? '<p class="mute small">' + esc(p.address) + "</p>" : "") +
+    "<ul>" + pointFacts(p).map((f) => "<li>" + esc(f) + "</li>").join("") + (p.stage ? "<li>" + esc(x.stage[p.stage] || p.stage) + "</li>" : "") + "</ul>" +
+    (schemes ? '<p class="sub-h">' + esc(x.map_sch_h) + "</p><ul>" + schemes + "</ul>" : "") +
+    (p.complex_id ? AB.sat(((DASH.satellite || {})[p.complex_id] || {})[LANG]) : "") +
+    '<div class="acts" style="margin-top:18px">' + (p.ads ? '<button class="btn sm primary" type="button" data-feed="' + esc(p.complex_id) + '">' + esc(x.map_feed) + "</button>" : "") +
+    (p.source ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(p.source) + '">' + esc(x.map_src) + "</a>" : "") + "</div>");
+}
+function pickPoint(e) { const el = e.target.closest("[data-pt]"); if (el) openPoint(+el.dataset.pt); }
+$("mapPic").addEventListener("click", pickPoint); $("mapList").addEventListener("click", pickPoint);
+$("mapPic").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickPoint(e); } });
+$("dbody").addEventListener("click", (e) => { const b = e.target.closest("[data-feed]"); if (!b) return; closeDrawer(); $("fq").value = b.dataset.feed; show("feed"); renderFeed(); });
 function drawer(html) { $("dbody").innerHTML = html; $("drawer").classList.add("open"); $("shade").hidden = false; $("dclose").focus(); }
 function closeDrawer() { $("drawer").classList.remove("open"); $("shade").hidden = true; }
 $("dclose").addEventListener("click", closeDrawer); $("shade").addEventListener("click", closeDrawer);
