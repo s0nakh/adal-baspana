@@ -23,6 +23,11 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 </div>
 
+## 🏁 Hackathon result: 55 points, not a finalist
+
+The jury's average score was **55 of 100**; the case finalists scored 91–96. The main reason, judged against the brief: most of the work (new site, specialist cabinet, AlemLLM assistant, OCR, voice, Telegram bot, privacy masking) was pushed after the deadline of 30.11.2026 12:00. The last commit before it is `34e32b8` (29.11 14:49), a rules-only version. It also had 28 labelled texts instead of the recommended 150, no fixed held-out validation, 6 of 9 flags and no "green" examples in the data, and no LLM in the default mode. Full analysis in Russian: [README.md](README.md#-итог-хакатона-55-баллов-не-финалист).
+
+
 ---
 
 ## 🎬 Demo
