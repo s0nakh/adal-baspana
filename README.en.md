@@ -23,11 +23,6 @@ _An ad checked against the permit registry and against the law: a risk traffic l
 
 </div>
 
-## 🏁 Hackathon result: 55 points, not a finalist
-
-The jury's average score was **55 of 100**; the case finalists scored 91–96. The deadline was extended to 01.12.2026 23:59 and all work was submitted on time. Measured against the brief, the gaps were: 28 labelled texts instead of the recommended 150, train and validation being the same set (rules written on it), 6 of 9 flags and no "green" examples in the data, no synthetic examples for rare cases, `make predict` running on rules only (no rules + LLM hybrid; paraphrases such as «закрепим за вами квартиру» are missed), and LLM cost given in tokens only. The extra features (bot, OCR, voice, Solana) earn no points on the score sheet. Full analysis in Russian: [README.md](README.md#-итог-хакатона-55-баллов-не-финалист).
-
-
 ---
 
 ## 🎬 Demo
