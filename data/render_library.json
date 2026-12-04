@@ -1,0 +1,706 @@
+{
+ "built_at": "2026-12-04T15:51:43+00:00",
+ "match_bits": 20,
+ "pictures": [
+  {
+   "complex": "Family Home",
+   "page": "https://korter.kz/жк-family-home-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/28790.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "81a350325213b3e9f1acda2101003fff",
+    "8305d4355551b168b0ee9b2609001fff",
+    "034414702411517524ef99668c0001ff",
+    "45d511d5d5d551716fdf90670c0000ff"
+   ]
+  },
+  {
+   "complex": "Aktau Riviera",
+   "page": "https://korter.kz/жк-aktau-riviera-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/23049.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-AKTAU-RIVIERA",
+   "ratio": 1.329,
+   "fingerprints": [
+    "00004d3d32726c78ffff871a3a454000",
+    "00004d3d72736afcffff0f1a3945e000",
+    "00004c7c7a736d6cfff70f1b791ce240",
+    "0004ce7a7be9f94eff660f1b717c8740"
+   ]
+  },
+  {
+   "complex": "Manhattan",
+   "page": "https://korter.kz/жк-manhattan-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/32554.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "1c54d4d4d4d45665023a208061298081",
+    "d4d6d6d6d6d6d66202de62a290691280",
+    "d6d696d6d6d6d2e279ce32e2f88d3100",
+    "9e969292d2929293fdcf31c2f8146801"
+   ]
+  },
+  {
+   "complex": "Versailles",
+   "page": "https://korter.kz/жк-versailles-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/16178.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "f0587035952d6d5c8f1300000000006e",
+    "d0f874b53dada52d0510000008000000",
+    "98f074372c29ad263100800008000000",
+    "b8f07424242e6c66300080000e200000"
+   ]
+  },
+  {
+   "complex": "Гасыр",
+   "page": "https://korter.kz/жк-гасыр-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/25863.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "bd1e8f4144c4891cc20230fe0200fd8e",
+    "349ea7c0d2c6d516430038ff0300ccf3",
+    "321fc3d2d3d3c44903007cf3030000fd",
+    "9b1fd1d2d2d2d61803307cd30d0000de"
+   ]
+  },
+  {
+   "complex": "Достык",
+   "page": "https://korter.kz/жк-достык-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/35465.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-DOSTYK",
+   "ratio": 1.329,
+   "fingerprints": [
+    "d4e19a7cbaf9cb78ffef8e7ef9012088",
+    "cceb1a7cfab86b5ffdcf1e7df80100bf",
+    "eed91afebab8aad9fdcf3efdfc4600ff",
+    "e0993b5a79b8a8adef0f3efdfcc60000"
+   ]
+  },
+  {
+   "complex": "Samal Park",
+   "page": "https://korter.kz/жк-samal-park-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/27022.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-SAMAL-PARK",
+   "ratio": 1.329,
+   "fingerprints": [
+    "c74727e7e7e7a825deff1f0f000000ff",
+    "c74726e3e2e2aa6ddeff1d2a000000ff",
+    "c70666e3e3626ae9df3f1d6b800000ff",
+    "8747e6e3e3e3636ebf3f1e4b80000004"
+   ]
+  },
+  {
+   "complex": "Капитал",
+   "page": "https://korter.kz/жк-капитал-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/25763.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "9bd29e9391969686f000061c23100002",
+    "9b819993959197a7f0000c19a1008000",
+    "998191119511173730001cb871408200",
+    "10115152505253360004a09ce3610000"
+   ]
+  },
+  {
+   "complex": "Soho 14",
+   "page": "https://korter.kz/soho-14-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/23448.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "febfbf3e2c2cb6b4dfcf87b4f0132000",
+    "bebf3f3e2c2e37f4bf8f97b6a0711800",
+    "bf3f7f6e6e6e7775af8f17a692715900",
+    "7f7f7f6f6e6677758f6757a752f11838"
+   ]
+  },
+  {
+   "complex": "Golden Park",
+   "page": "https://korter.kz/жк-golden-park-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/23759.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "ce0e07074f4787a580811008ae704108",
+    "060707474b47c78780101c022ff20100",
+    "0b1357535b575347802418022ff281a0",
+    "17171757dfd7d7570c301c012df2cfa1"
+   ]
+  },
+  {
+   "complex": "East Houses",
+   "page": "https://korter.kz/кг-east-houses-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/40377.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "03e6d61a393929a9004f808c71fcc344",
+    "a2c2973a2939292900cf000e21fcc340",
+    "63cb95b9a878282800c10f0690fcc7c9",
+    "e39dd3396979e928ff900f0230fe65e0"
+   ]
+  },
+  {
+   "complex": "Мизам",
+   "page": "https://korter.kz/жк-мизам-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/25783.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "b0f0e6e3db47c7c7ff77010100feff9f",
+    "b0f0e7f1d9e7cec7ff71010500c2ffb1",
+    "70d0e39199c1aec2fff000070080ff30",
+    "f0e261b19991ae8ffff000064000ffff"
+   ]
+  },
+  {
+   "complex": "Мансур",
+   "page": "https://korter.kz/жк-мансур-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/36680.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "28a378bf916a7a2fff1f27c0ba3483d5",
+    "2d217cbf9b697a6fff0e63c0fb348391",
+    "6561ee7b1af9ee5f7f0f41c079348201",
+    "6478ef5d1ab1e5971f47c080797c1583"
+   ]
+  },
+  {
+   "complex": "Aq Qala",
+   "page": "https://korter.kz/жк-aq-qala-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/28079.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "239669b2b6b6b2b5ff3f088200003c24",
+    "a286e83232b23230ff3e818380000024",
+    "b2aee8333a32333af73f00810000003e",
+    "23aee8332b333373663f00810400007e"
+   ]
+  },
+  {
+   "complex": "Премьер",
+   "page": "https://korter.kz/жк-premier-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/26352.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "c181253727632606f082071b20d404f8",
+    "41802476a3a26226f0830f1962dc82ec",
+    "40206477e3e36366f2030f19623c8200",
+    "00205273636b616f81034f19e01e6003"
+   ]
+  },
+  {
+   "complex": "Берекели",
+   "page": "https://korter.kz/жк-берекели-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/26461.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "41103d3943c5051bd647bdf0600cc301",
+    "41103b390105441b8647fdf1f004bb01",
+    "703a3a1983c056038f77fcf1f000ae01",
+    "303b3a489183d252877ffef1f2000ea9"
+   ]
+  },
+  {
+   "complex": "Шахар Towers",
+   "page": "https://korter.kz/жк-шахар-плаза-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/9838.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "0d052e2626f7d37dfbc73ff3082840ff",
+    "15152ea6a6e753f5eb177dd1092808fc",
+    "211eaaa6a7a75bd3e71f71d099280ff0",
+    "1a4f6da5a5a5b5bb873ef3525dc00ca0"
+   ]
+  },
+  {
+   "complex": "B-Group Plaza",
+   "page": "https://korter.kz/жк-b-group-plaza-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/22841.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "7609d0d4d4b94885e01c66c9000000ff",
+    "4315d49494dc694584166328000000d1",
+    "095496969654484c165b352100000000",
+    "5c94969696524ccd1fe47ba400006f00"
+   ]
+  },
+  {
+   "complex": "Taras",
+   "page": "https://korter.kz/жк-taras-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/29664.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-TARAS",
+   "ratio": 1.329,
+   "fingerprints": [
+    "66e3e171307849a300000000623023f3",
+    "e3d0e035a0e8f9490000001e60308af5",
+    "e3d0e0b4a0dae8c80000001f617c88e3",
+    "c190e0b4a2d8e8da0000001fc1fc6649"
+   ]
+  },
+  {
+   "complex": "Кыран",
+   "page": "https://korter.kz/жк-кыран-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/30109.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "66c8ab6a627addff6c8301006004f09f",
+    "628c21a2e3639efdc699a000600740ff",
+    "e12664a2e3e3be5a87186200e00400fd",
+    "2c656d61e1c15bbe1108f108e00006f0"
+   ]
+  },
+  {
+   "complex": "Nurbergen",
+   "page": "https://korter.kz/жк-nurbergen-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/34328.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "979f5b4b4b4b6ff96708a1c18000bf7f",
+    "93bf898b8b8b6f69170880c19100fffe",
+    "8fbda98b89ab976c176022c1dd00b73f",
+    "2eb8a989a9a985ef1c600bc2dd00167f"
+   ]
+  },
+  {
+   "complex": "Central Park",
+   "page": "https://korter.kz/жк-central-park-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/32266.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "ee0e3aaa8b1b39b9c3d7eb005cbcb04e",
+    "ce1a1b0b0b4979b8cba3c1249c7cf44e",
+    "8b2b1b1b5b4dd9ac9385d5241c7c3cd2",
+    "9a5b1b5d4dcd7c6495ac95641d36dcf0"
+   ]
+  },
+  {
+   "complex": "Adal Town",
+   "page": "https://korter.kz/жк-adal-town-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/32239.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-ADAL-TOWN",
+   "ratio": 1.329,
+   "fingerprints": [
+    "6194c686dcc686a6ffff40047cd0010d",
+    "26b6c767d6974747fff90006dec00003",
+    "26f6876716b3272ffff08006dec03002",
+    "36f7834316932763fee00304dff03380"
+   ]
+  },
+  {
+   "complex": "Medina Park",
+   "page": "https://korter.kz/жк-medina-park-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/34070.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "534f494d49494d4b80007e903b000ff4",
+    "736e2e2e2e6e2e4d0000ff44ff0041e7",
+    "6d6e6c2c2c6c2c2c0030df02a93d00ff",
+    "ababa9abababa9ab00bcff02fc000201"
+   ]
+  },
+  {
+   "complex": "20a Avenue",
+   "page": "https://korter.kz/жк-20a-avenue-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/34404.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "ac0e2f3bb9b3931a0301187864ff2802",
+    "8c1f2f317171919801181878665d6406",
+    "8e1f4b5252521051013838dce67dc518",
+    "9f7f7a70787971951830bcd8e77dd260"
+   ]
+  },
+  {
+   "complex": "Family Village",
+   "page": "https://korter.kz/family-village-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/36036.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "0e071b48c04ba1e0f9f8203285cf70ff",
+    "070319c8c14daac8ffe82033958750ff",
+    "030199c8c2cd98a8ffe822339187d8f9",
+    "0311d9d8daccdd61fc40237392075db0"
+   ]
+  },
+  {
+   "complex": "Asiya",
+   "page": "https://korter.kz/жк-asiya-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/30398.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "720bd9c8c949c9c9f10c96671be0f01c",
+    "628b99c8c8c8c888e00cb66717f0d8e8",
+    "2399b8c8c8c8c888c41ea7471379e8c0",
+    "0198a1ccdcdc8c8c4e3de343136cc0f0"
+   ]
+  },
+  {
+   "complex": "The Boon",
+   "page": "https://korter.kz/жк-the-boon-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/35782.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "bb1f179a9bdbd1dc8190783fff3f97de",
+    "3f1f0b9b9b8b9a8f00a05e7ffcffbec7",
+    "3f0b0b9b9b8b8a9760f04f7ffce33e83",
+    "1f3b1a1a1aaaaab110f2c77fffc0233c"
+   ]
+  },
+  {
+   "complex": "Апартамент отель Costa Blanca Aktau",
+   "page": "https://korter.kz/апартамент-отель-costa-blanca-aktau-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/36052.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "67678d8d979633ccfcc7c5782a1f010e",
+    "656c850d151f73efd6c78dfc2b1e0007",
+    "e165050d151bb153e2c32cfc293f1003",
+    "e506060c141b1391c28748fc697f3c40"
+   ]
+  },
+  {
+   "complex": "Алтын Уя",
+   "page": "https://korter.kz/жк-алтын-уя-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/26148.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "3088969c9836de73ffd03e0401032710",
+    "08300a1a9876defbfe805f0c00022711",
+    "08202b2ab87397dadec15f0c0003452b",
+    "28232a2a347333dfc0411f0a0811c367"
+   ]
+  },
+  {
+   "complex": "Sherqala",
+   "page": "https://korter.kz/жк-sherqala-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/25735.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "2e1f1b1b1a1ababa81988200000010f9",
+    "2e131a1b1b1b3a3889060000000010f8",
+    "1f173737373f3a7a1c068018040000bc",
+    "35353d35353d1d6d6405001802001001"
+   ]
+  },
+  {
+   "complex": "SK Towers",
+   "page": "https://korter.kz/жк-sk-towers-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/37833.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-SK-TOWERS",
+   "ratio": 1.329,
+   "fingerprints": [
+    "161e1e1e1e1454d587d0af926d740003",
+    "1e1e1a1e1e3c34958cf24fda6ff07641",
+    "1d3b1b3e1a3834b4c0b8479a67d07e00",
+    "9bba9bbb9b1a36b6a2cc033a679af610"
+   ]
+  },
+  {
+   "complex": "Fatima",
+   "page": "https://korter.kz/жк-fatima-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/38427.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "cfcbcd0e17569539ffbee7013802d900",
+    "8fc98c0f95959d317effc3007c03c820",
+    "8f8d8e0fb396beb47effc3007c1702f0",
+    "8d8c0e1f3394b63a7fff8100fc5300de"
+   ]
+  },
+  {
+   "complex": "Golden Sand Apartments",
+   "page": "https://korter.kz/жк-golden-sand-apartments-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/39210.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "ffffdfd7c4d4dd81f7ffe7000809d900",
+    "ffffced7c6d69cb0f7ffe0000099ff00",
+    "ffff8fd6c6d6de9cffffe0000099ff00",
+    "ffff9f96c6c69a92ffe74000009d04fd"
+   ]
+  },
+  {
+   "complex": "Ilan Tower",
+   "page": "https://korter.kz/жк-ilan-tower-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/39250.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "ce9e8eae2e2ebe8b8010000604000800",
+    "8a0e2e2a2e2e2a2b9000300604000800",
+    "1b2b0f2b2f2f0b2b003c200704000028",
+    "1b3b5f3f2f4f4b5b04220403040a000c"
+   ]
+  },
+  {
+   "complex": "Amir",
+   "page": "https://korter.kz/жк-amir-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/39513.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "b6b6342eaabcd8dcdcb96000fc976c01",
+    "bab0342e2bbcd5bcb4806080fcff7c00",
+    "767a756f637855b8fc936080fcff790e",
+    "747d7a6e636874bc4c126580fcff11ee"
+   ]
+  },
+  {
+   "complex": "Мұнара",
+   "page": "https://korter.kz/жк-мунара-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/39276.jpg",
+   "source": "korter.kz",
+   "complex_id": "AKT-MUNARA",
+   "ratio": 1.329,
+   "fingerprints": [
+    "c6a4326237a9f4f2f980050f4d707fe1",
+    "c222322236a1a4fe9d85428f7f007f7b",
+    "c26232b2362524f5900c628fbf00ff7f",
+    "6363b2b1b775646c1944220fbf00ffff"
+   ]
+  },
+  {
+   "complex": "Tolkyn Townhouse",
+   "page": "https://korter.kz/таунхаус-tolkyn-townhouse-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/39360.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "93611e878291b4c5b68fe360be001fe0",
+    "03615e878194839b3f87e160be001ff0",
+    "00781f17021292711fc7e0e43e00093f",
+    "c07e8f151715027a1fc7e0c43e01003f"
+   ]
+  },
+  {
+   "complex": "Bodrum Aparts",
+   "page": "https://korter.kz/жк-bodrum-aparts-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/39859.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "a73717141c1717170100e8c4b1000000",
+    "a73f17941c071f170100e8c280000000",
+    "27bf179d1e0f1f170000e8d220310000",
+    "773f539a16491e170000eed220fd0000"
+   ]
+  },
+  {
+   "complex": "Kausar",
+   "page": "https://korter.kz/клубныи-дом-kausar-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/40416.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "60ccccc7c0d8b838e7e040381fdcc123",
+    "d8c74cc5c1d8b83de3a040381f9ecc01",
+    "9e474ec781d8b83de00040381f1f9c01",
+    "86cf8fc68998be38608040181f179e89"
+   ]
+  },
+  {
+   "complex": "Aktau Terrace Avenue",
+   "page": "https://korter.kz/таунхаус-aktau-terrace-avenue-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/40606.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "853e3637b7b7a431ef9c132828102608",
+    "063d36373737a6ba8fd0053278186608",
+    "4d3a3735252526e21ff30472683a146d",
+    "7b32276726266226de332c6468361067"
+   ]
+  },
+  {
+   "complex": "Амина",
+   "page": "https://korter.kz/жк-амина-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/40883.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "f8e8e9abb383b335ff000000b1e700c6",
+    "c0cce9292323b3944000000000f70086",
+    "c0c4e879715103f50000000000f7000e",
+    "c4c0c859515155710020000000e3f704"
+   ]
+  },
+  {
+   "complex": "Жаннур",
+   "page": "https://korter.kz/жк-жаннур-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/41562.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "e173efaf2d4909198067efdaeed081fe",
+    "31f56dad2d8da91943f7cf9a6ed881ee",
+    "b1eb4f2f2f9dad0947e7cebb6fd8800a",
+    "b2eb4e2f6eacacacf3efcab947f88023"
+   ]
+  },
+  {
+   "complex": "Асемай",
+   "page": "https://korter.kz/жк-асемаи-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/43408.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "b22e4eb22a1e2791362f58260604f8ff",
+    "2b0ebfb32b1e0511277d98a78307f8ed",
+    "2b8a991b4b5f2f116f5d9847850378fc",
+    "4b9a595b4b4b4f6a5fb899460407f0f8"
+   ]
+  },
+  {
+   "complex": "Асемай 2",
+   "page": "https://korter.kz/жк-асемаи-2-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/43417.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "171544c4c44676560c367fe3bb0200cf",
+    "1714c4d4944656163c377fc3ff0300de",
+    "1554d45455d5d7d23e77ffc1ff010000",
+    "56d49494949595d367e9ff81ff010100"
+   ]
+  },
+  {
+   "complex": "Aulet",
+   "page": "https://korter.kz/жк-aulet-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/43430.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "c085128d8de464acffff04000b900004",
+    "cc0613acaccc66acffdf000009300044",
+    "06063a8e2e0ce6aeffff0010ad500000",
+    "060b5a4e6ecce6c7df3f00006d103000"
+   ]
+  },
+  {
+   "complex": "IzMir Plaza",
+   "page": "https://korter.kz/жк-izmir-plaza-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/45525.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "5515d555f551654fc834cb328cb007c2",
+    "765d575d4754655f4c308d321c8035c3",
+    "375d371c471c444524320d321c003003",
+    "9bd6b39cc3b890e476990ef31c04f007"
+   ]
+  },
+  {
+   "complex": "Avangard",
+   "page": "https://korter.kz/жк-avangard-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/46606.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "fcd785c7774d9163f3e8a21f28004eba",
+    "efa786c656cf957df064a31dea00cc3f",
+    "a5a4a4e435ce5115f8a6211dcd029407",
+    "25252525258b9634cc21711e4d02908e"
+   ]
+  },
+  {
+   "complex": "Латифа",
+   "page": "https://korter.kz/жк-латифа-актау",
+   "image": "https://storage.googleapis.com/bd-kz-01/buildings-v2/840x630/46692.jpg",
+   "source": "korter.kz",
+   "complex_id": null,
+   "ratio": 1.329,
+   "fingerprints": [
+    "d6ce5e5e5a5a87b9ffffc2450000000c",
+    "d6ca5ada5ad2a3bcff9fe1c60000a00e",
+    "97cc168ed69195e3ff9b61d600002000",
+    "0ddd8d8f8d9d95437e914c52000000a0"
+   ]
+  },
+  {
+   "complex": "ESG Plaza",
+   "page": "https://m.krisha.kz/complex/show/aktau/esgplaza/",
+   "image": "https://krisha-photos.kcdn.online/00/1ff490267dce1d7992c69dd87747a6c9cd02b9/photo-750x470.jpg",
+   "source": "Krisha",
+   "complex_id": "AKT-ESG-PLAZA",
+   "ratio": 1.593,
+   "fingerprints": [
+    "83b3fa63589890da1f9fa0c00b5d0022",
+    "83b3f8638c94b49a1fb7a0c00fd88000",
+    "9b7df9c18cb4b1353f5760c00fb9a000",
+    "53fdf9e3ae3233353753e0c00f9bb800"
+   ]
+  }
+ ]
+}

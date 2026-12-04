@@ -26,7 +26,7 @@ def test_start_explains_how_to_use_the_bot():
 
 
 def test_an_unreadable_screenshot_is_explained(monkeypatch):
-    monkeypatch.setattr(telegram_bot, "_photo_data_url", lambda file_id, token: (_ for _ in ()).throw(OSError("down")))
+    monkeypatch.setattr(telegram_bot, "_photo_bytes", lambda file_id, token: (_ for _ in ()).throw(OSError("down")))
     _, reply, kind = telegram_bot.answer(update(photo=True), REGISTRY, {}, "token")
     assert kind == "photo_failed" and "текст" in reply
 
@@ -100,7 +100,7 @@ def test_voice_stickers_and_other_files_get_a_hint(bot, extra):
 
 
 def test_a_screenshot_sent_as_a_file_is_read(bot, monkeypatch):
-    monkeypatch.setattr(telegram_bot, "_photo_data_url", lambda file_id, token: "data:image/png;base64,AAAA")
+    monkeypatch.setattr(telegram_bot, "_photo_bytes", lambda file_id, token: b"\x89PNGAAAA")
     monkeypatch.setattr(telegram_bot.ocr, "recognise", lambda data_url: AD)
     message = {"chat": {"id": 7}, "from": {}, "document": {"file_id": "d", "mime_type": "image/jpeg"}}
     assert telegram_bot.reply_for({"message": message}, REGISTRY, {}, "t").kind == "photo"
@@ -123,3 +123,19 @@ def test_a_report_of_an_already_reported_ad_says_so(bot):
     kind = telegram_bot.handle({"callback_query": {"id": "1", "data": data, "message": {"chat": {"id": 7}}}}, REGISTRY, {}, "t",
                                on_signal=lambda text, channel: "duplicate")
     assert kind == "signal_duplicate" and "уже передано" in bot[-1][1]["text"]
+
+
+def test_a_photo_of_another_complex_is_named_with_the_catalogue_link(bot, monkeypatch):
+    from pathlib import Path
+    from adal import renders
+    from adal.jpeg_dc import grey_eighth
+    jpeg = (Path(__file__).parent / "fixtures" / "synthetic_baseline.jpg").read_bytes()
+    w, h, px = grey_eighth(jpeg)
+    library = [{"complex": "Чужой ЖК", "complex_id": "AKT-ELSE", "page": "https://example.org/else", "image": "https://example.org/1.jpg",
+                "source": "example.org", "ratio": w / h, "fingerprints": renders.crops(renders.Grey(w, h, px))}]
+    monkeypatch.setattr(telegram_bot.renders, "load_library", lambda: library)
+    monkeypatch.setattr(telegram_bot, "_photo_bytes", lambda file_id, token: jpeg)
+    monkeypatch.setattr(telegram_bot.ocr, "recognise", lambda data_url: AD)
+    message = {"chat": {"id": 7}, "from": {}, "photo": [{"file_id": "p"}]}
+    reply = telegram_bot.reply_for({"message": message}, REGISTRY, {}, "t")
+    assert reply.kind == "photo" and "«Чужой ЖК»" in reply.text and "https://example.org/else" in reply.text

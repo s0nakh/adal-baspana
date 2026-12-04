@@ -25,6 +25,7 @@ from adal.monitor import Scan, load_feed
 from datetime import datetime, timedelta, timezone
 
 from adal import audit, hfsync, state
+from adal.renders import from_data_url, load_library as load_renders
 from adal.act_satellite import load_plots, plot_hashes, summary as satellite_summary, with_satellite
 from adal.act import UnsignedActError, build as build_act, fingerprint, manifest, verify_page as verify_act_page
 from adal.pqsign import SigningKeyError, published_key, sign_if_configured
@@ -276,6 +277,7 @@ def act_entries(wanted: str) -> list[dict]:
 
 
 SATELLITE = load_plots()
+RENDERS = load_renders()
 
 
 def act_manifest(entries: list[dict]) -> str:
@@ -530,7 +532,8 @@ class Handler(BaseHTTPRequestHandler):
                 return
             try:
                 data = json.loads(self.rfile.read(length).decode("utf-8"))
-                self._json({"text": ocr.recognise(str(data.get("image", "")))})
+                image = str(data.get("image", ""))
+                self._json({"text": ocr.recognise(image), "render": from_data_url(image, RENDERS)})
             except ocr.OcrError as error:
                 self._json({"error": str(error)}, 400)
             except ValueError:

@@ -14,7 +14,7 @@ import time
 import urllib.request
 from dataclasses import dataclass
 
-from adal import ocr, state
+from adal import ocr, renders, state
 from adal.chat import detect_lang, respond
 from adal.match import Complex
 from adal.privacy import mask
@@ -86,12 +86,15 @@ def _call(method: str, payload: dict, bot_token: str, raw: bool = False):
     return body if raw else json.loads(body)
 
 
-def _photo_data_url(file_id: str, bot_token: str) -> str:
+def _photo_bytes(file_id: str, bot_token: str) -> bytes:
     info = _call("getFile", {"file_id": file_id}, bot_token)["result"]
     if int(info.get("file_size") or 0) > MAX_PHOTO_BYTES:
         raise ocr.OcrError("photo too large")
     with urllib.request.urlopen(f"{API}/file/bot{bot_token}/{info['file_path']}", timeout=TIMEOUT_S) as response:
-        data = response.read(MAX_PHOTO_BYTES + 1)
+        return response.read(MAX_PHOTO_BYTES + 1)
+
+
+def _data_url(data: bytes) -> str:
     kind = "png" if data[:4] == b"\x89PNG" else "jpeg"
     return f"data:image/{kind};base64," + base64.b64encode(data).decode()
 
@@ -221,10 +224,11 @@ def reply_for(update: dict, registry: list[Complex], feed: dict, bot_token: str,
         image = document.get("file_id")             # a screenshot sent "as a file"
     if not image and not text and any(message.get(k) for k in ("voice", "audio", "video", "video_note", "sticker", "animation", "document")):
         return Reply(chat_id, UNSUPPORTED[lang], "unsupported")
-    from_photo = False
+    from_photo, photo = False, b""
     if image:
         try:
-            ocr_text = ocr.recognise(_photo_data_url(image, bot_token))
+            photo = _photo_bytes(image, bot_token)
+            ocr_text = ocr.recognise(_data_url(photo))
             text = (text + "\n" + ocr_text).strip()
             from_photo = True
         except (ocr.OcrError, OSError, KeyError, ValueError):
@@ -238,6 +242,11 @@ def reply_for(update: dict, registry: list[Complex], feed: dict, bot_token: str,
     reply = render(blocks)
     if from_photo:
         reply = ("📷 <i>Текст распознан с картинки (Deepseek OCR).</i>" if lang == "ru" else "📷 <i>Мәтін суреттен танылды (Deepseek OCR).</i>") + "\n\n" + reply
+    if photo:                                       # whose picture is it? (catalogue fingerprints, adal/renders.py)
+        ad_complex = next((b.get("complex_id") for b in blocks if b.get("type") == "verdict"), None)
+        found = renders.notice(renders.match_jpeg(photo, renders.load_library()), ad_complex, lang)
+        if found:
+            reply += f"\n\n{html.escape(found['text'])}\n<a href=\"{html.escape(found['link']['url'])}\">{html.escape(found['link']['label'])}</a>"
     risky = check and any(b.get("type") == "verdict" and b.get("risk") in ("red", "yellow") for b in blocks)
     keyboard = {"inline_keyboard": [[{"text": REPORT_BUTTON[lang], "callback_data": "report:" + _draft(text)}]]} if risky else None
     return Reply(chat_id, reply + "\n\n<i>" + NOTE[lang] + "</i>", "photo" if from_photo else ("check" if check else "question"), keyboard)
