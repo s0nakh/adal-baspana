@@ -516,3 +516,7 @@ tools/       build_dataset.py · llm_cost.py · check_links.py · deploy_vercel.
 | **Format** | solo participant |
 | **City** | Aktau |
 | **Case** | 1 “Checking a residential complex before purchase” |
+
+## ©
+
+© 2026 Sophia Akhmetova (s0nakh), DataRigLab. All rights reserved: the code is open for viewing; copying or use only with the author's written permission. Terms in [LICENSE](LICENSE).

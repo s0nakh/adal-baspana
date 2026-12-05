@@ -1,0 +1,27 @@
+Copyright (c) 2026 Sophia Akhmetova (GitHub: s0nakh). DataRigLab. All rights reserved.
+
+Авторские права (c) 2026 София Ахметова (GitHub: s0nakh). DataRigLab. Все права защищены.
+
+RU
+
+Этот репозиторий опубликован для ознакомления: его можно открывать и читать, а также
+ссылаться на него с указанием автора. Без письменного разрешения автора запрещается
+копировать код целиком или частями, изменять его, распространять, встраивать в другие
+продукты, разворачивать как сервис и использовать в коммерческих или государственных
+проектах. Разрешение: через GitHub-профиль автора (github.com/s0nakh).
+
+Сторонние компоненты остаются под своими лицензиями: dilithium-py в adal/_vendor/dilithium_py
+(MIT, файл LICENSE в той же папке); данные из открытых источников принадлежат их
+правообладателям (список в README, раздел об ИИ и сторонних компонентах).
+
+EN
+
+This repository is published for viewing only: you may open and read it and refer to it
+with attribution. Without the author's written permission you may not copy the code in
+whole or in part, modify it, distribute it, include it in other products, run it as a
+service, or use it in commercial or government projects. To ask for permission, contact
+the author through github.com/s0nakh.
+
+Third-party components keep their own licenses: dilithium-py in adal/_vendor/dilithium_py
+(MIT, see the LICENSE file in that folder); data from open sources belongs to its owners
+(listed in the README, AI and third-party section).
